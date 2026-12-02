@@ -6,15 +6,15 @@ There are five scored tasks. Participants do Task 1 in both Gmail and InboxToTas
 
 | Task | Where it runs | What to capture |
 | --- | --- | --- |
-| 1. Prepare an email task list | Gmail and InboxToTask | Both final lists, time, answer-key scores, and review behavior. |
-| 2. Handle a changed deadline | InboxToTask | Whether the update appeared, whether the participant noticed it, and the saved deadline. |
+| 1. Prepare an email task list | Gmail and InboxToTask | Both final lists, time, answer-key scores, review behavior, and paired organization/mental-effort ratings. |
+| 2. Handle a changed deadline | InboxToTask | Whether the update appeared, whether the participant noticed it, and saved deadline. |
 | 3. Add a meeting to Calendar | InboxToTask | Correct event, time, help, and any fallback. |
 | 4. Mark a task done and bring it back | InboxToTask | Completion and reopening outcomes, first place looked, and help. |
 | 5. Turn an informational email into a task | InboxToTask | Whether the participant finds the email, creates one Active task, and saves the requested date and time. |
 
 ## Study design
 
-Recruit 5–8 college students outside the team. Each participant completes two conditions on a computer using different matched fictional inboxes. Compare Gmail with a blank task log (manual) against the hosted InboxToTask workflow (assisted). Before each InboxToTask session, save a copy of the starting suggestions. During analysis, compare those suggestions with the answer key and the participant’s final list to identify errors introduced by the system and errors corrected during review. Participants do not complete a separate AI-only round. Practice-session data is excluded from study results.
+Recruit 5–8 college students outside the team. Each participant completes two conditions on a computer using different matched fictional inboxes. Compare Gmail with a blank task log (manual) against the hosted InboxToTask workflow (assisted). This is a small comparative usability and user-experience study of task-list accuracy, interaction, and selected app functions; it is not a comparison of Gemini, Copilot, or other AI products, and it does not include a separate AI-only condition. Before each InboxToTask session, save a copy of the starting suggestions. During analysis, compare those suggestions with the answer key and the participant’s final list to identify errors introduced by the system and errors corrected during review. Practice-session data is excluded from study results. Assess both interface/discoverability issues (where participants look, what they click, and where they hesitate) and functional/system issues (whether the app surfaces, saves, updates, or verifies the correct result). Keep these codes separate.
 
 Assign IDs in session order. Use the scheduled row if a participant reschedules. If someone withdraws, mark their row accordingly and record the actual assignments in the sheet. For fewer than eight participants, use the first available rows in order.
 
@@ -35,7 +35,7 @@ Assign IDs in session order. Use the scheduled row if a participant reschedules.
 - Restore the assigned fictional inboxes and app state using #101. Keep auto-scan on throughout the InboxToTask block. Let the initial scan finish before Task 1 and compare starting suggestions with the expected setup for that inbox. Resolve reset/configuration differences before starting and document any deviations. Preserve genuine model mistakes in the starting-output snapshot; do not silently correct them to match the answer key. If a required follow-up target is unavailable, handle it using that task’s setup/N/A rules after capturing Task 1. Use the same task scope and reference time across inboxes (#62–#64).
 - The facilitator key identifies four distinct targets per inbox: the task whose deadline changes, the Calendar meeting, the task to complete and reopen, and the informational email used to create a reminder. Write the exact follow-up reply, old and new deadlines, expected Calendar event, and the Passive conversion target. Include a matched informational email in each inbox that requires no action. Keep both update replies out of the starting inboxes: R01 changes the task deadline and R02 changes the Calendar meeting time (use the corresponding matched replies for Inbox B). Prepare them as scripts or unsent drafts, not delivered messages. Verify that the original threads show their original deadline and meeting time before each participant starts.
 - Open a blank task log for the manual round with action, owner, due date/time, and conditions. Prepare the questionnaire (#61), the facilitator script (#59), and the private study data sheet described in [data_dictionary.md](data_dictionary.md).
-- Review the consent form (#60). Store signed copies in the team's private shared consent folder and keep them separate from coded results. Confirm that the folder and approved consent form are available before recruiting sessions. Participants use fictional inboxes, with no personal inbox connected.
+- Review and update the consent form (#60) to disclose task scores/questionnaires, the timestamped behavior log, and screen-only recording. Offer separate opt-in choices for the behavior log and video; never record either without the participant’s consent. Store signed copies and any recordings in the team's private shared folder, separate from coded results and outside the public repository. Confirm the approved form and storage location before recruiting. Participants use fictional inboxes, with no personal inbox connected.
 
 ## Run the session
 
@@ -43,11 +43,17 @@ Ask participants to work at their normal pace. Restart the same stopwatch for ea
 
 Start prompted activities on “Begin” and stop when the participant finishes, stops trying, or reaches the agreed task limit. Exclude setup, facilitator verification, and follow-up questions. For Task 2, record reply-to-update delay separately from the prompted handling duration. Start participant interaction timing after the update appears and the facilitator reads the task prompt. Spontaneous noticing is not a scored requirement. Keep the same task limits and update observation windows for every participant, with equal limits for both Task 1 conditions. The session record must name the limits used. Agree on them before the first scored session.
 
-Allow neutral think-aloud prompts such as “What are you looking for?” Record help that identifies a control or answer. Leave survey answers and interview questions untimed.
+Allow neutral think-aloud prompts such as “What are you looking for?” Record help that identifies a control or answer. Leave survey answers and interview questions untimed. For each app task, preserve the first unaided attempt before offering help. If the participant cannot proceed, use the same assistance ladder for everyone: one neutral prompt; then a brief standardized explanation of the relevant feature without indicating the control; then, if still needed, point out the control. Record the stage at which the task succeeds. This separates discoverability from whether the feature works once understood.
+
+### Screen recording and behavior observation
+
+If the participant opts in to the behavior log, record task behavior for both conditions using a timestamped observer log. If the participant separately opts in to video, capture a screen-only recording with the cursor visible; do not capture webcam or audio. Use participant IDs in filenames. Before recording, close unrelated tabs/apps, disable notifications, and verify that only the fictional study account is visible. Stop recording if personal information appears. If the participant declines either option, continue without that data source and use only the task scores and survey they agreed to provide.
+
+For each notable interaction, log task and timestamp, screen/control area used, observed action (for example search, open source, edit, save, backtrack, repeat click, or wait), result, and whether it was independent or followed help. Record what happened, not an inferred mental state. Keep interface/discoverability observations separate from app/system behavior and content errors. If a test build provides click-event telemetry, pilot it first and retain only timestamps and control identifiers; do not log email body/subject text, addresses, or keystrokes. Treat screen videos and event logs as research data, restrict access to the study team, and delete them under the period approved in the consent form.
 
 ### Welcome and consent
 
-Explain voluntary participation, what is recorded, and how to think aloud. Assign the study ID after consent. Follow the assigned order above. Use neutral prompts such as “What would you try next?” If you point to a tab, control, or answer, document the help and record the outcome as completed with help if the participant succeeds.
+Explain voluntary participation, what is recorded, the separate screen-recording choice, and how to think aloud. Assign the study ID after consent. Follow the assigned order above. Use neutral prompts such as “What would you try next?” If you point to a tab, control, or answer, document the help and record the outcome as completed with help if the participant succeeds.
 
 ### Task 1. Prepare an email task list
 
@@ -170,6 +176,15 @@ Ask immediately after Gmail Task 1 and immediately after InboxToTask Task 1:
 
 These are the same question and response options in both rounds. Save both ratings. Subtract Gmail from InboxToTask to calculate the paired satisfaction difference. For example, Gmail 3 and InboxToTask 5 gives +2. If either is missing, leave the difference blank.
 
+#### Organization and mental effort
+
+After each Task 1 round, ask the same two exploratory ratings, referring to the condition just completed (“the Gmail-and-task-log process” or “InboxToTask”). Use 1–7: 1 Strongly disagree, 4 Neither agree nor disagree, 7 Strongly agree.
+
+1. “This process helped me keep email-related tasks organized.”
+2. “This process reduced the mental effort needed to remember what I need to do from email.”
+
+Save each raw response by condition. Compare paired participant ratings and summarize medians; report these as study-specific exploratory items, not as a validated cognitive-load scale or part of UMUX-Lite. Keep wording and order the same for every participant so condition differences remain interpretable.
+
 #### UMUX-Lite usability questionnaire
 
 Ask after all scored InboxToTask activities, before optional exploration. Use the two standard statements, substituting the product name:
@@ -183,7 +198,7 @@ Save both raw ratings. For this study, report their average on the 1–7 scale. 
 
 #### Interview after both rounds
 
-Ask what helped, what slowed them down, when they trusted or checked a suggestion, and how they decided the list was ready. Ask for concrete examples. Include “If you dismissed a suggestion and changed your mind, where would you look for it, and what would you expect Restore to do?” Record consented quotes and notes for later analysis of trust, usefulness, and friction.
+Ask what helped, what slowed them down, when they trusted or checked a suggestion, and how they decided the list was ready. Ask for concrete examples. Include “If you dismissed a suggestion and changed your mind, where would you look for it, and what would you expect Restore to do?” Also ask: “What, if anything, made it harder to stay organized or remember what you needed to do?” and “Can you describe one moment when the interface or a feature affected that?” Record consented quotes and notes for later analysis of trust, usefulness, cognitive effort, and friction. The same prompts should be used for everyone; do not vary wording between participants to probe different ideas.
 
 ### Exploration after scored work
 
@@ -215,7 +230,7 @@ Write the final answer keys and lock these rules before scored sessions. Match f
 | Changed deadline | Record reply send time, update appearance, whether it was noticed, final deadline, duplicate status, and assistance. Report how often the update surfaced and how often participants handled it among sessions where it surfaced. |
 | Completion and reopening | Record whether each state change succeeded independently or with help, where the participant first looked, and the final task state. |
 | Calendar | Use the correctness checks and outcomes in Task 3 above. Record correctness, elapsed seconds, assistance, prefill corrections, perceived success, approval expectation, and omissions. Report Calendar rescheduling separately if run. |
-| UMUX-Lite and satisfaction | Save raw responses. Average the two 1–7 usability ratings. Compare each participant’s two 1–5 satisfaction ratings using InboxToTask minus Gmail. Report individual responses and group medians. |
+| UMUX-Lite, satisfaction, organization, and mental effort | Save raw responses. Average the two 1–7 UMUX-Lite ratings. Compare each participant’s paired 1–5 satisfaction ratings and paired exploratory organization/mental-effort ratings across Gmail and InboxToTask. Report individual responses and group medians; do not label the two added items a validated scale. |
 | Passive conversion | Record independent success, success with help, unsuccessful, or N/A, plus seconds, saved task title/date/time, duplicates, prefill corrections, and expectations about the original message. |
 | Interview and think-aloud | Record coded notes and consented quotes. Two teammates code for trust, usefulness, and friction, reconcile disagreements, and document revisions to the codebook. |
 
@@ -252,7 +267,7 @@ Compare each participant’s Gmail and InboxToTask action coverage, extras, dead
 
 Score the archived starting suggestions against the answer key using the same action and field rules as the final list. If starting suggestions are identical across sessions, score that set once per inbox. If they differ, compare each participant’s final list with their own starting set. Report corrected errors, errors left in place, and missing actions. Mark unavailable snapshots explicitly.
 
-Task success, elapsed time, UMUX-Lite, and the satisfaction item cover the rubric’s quantitative measures. Use interview and observation notes to explain trust, usefulness, and friction. Two teammates review ambiguous scoring and qualitative themes and reconcile disagreements.
+Task success, elapsed time, UMUX-Lite, satisfaction, and the two paired exploratory ratings cover the planned quantitative measures. Summarize screen-observed actions and click sequences descriptively; with 5–8 participants, do not treat click counts as evidence of cognitive load by themselves. Use open-ended survey responses, interviews, and observations to explain trust, usefulness, organization, mental effort, and friction. Code interface/discoverability issues separately from app/system/function issues. Two teammates review ambiguous scoring and qualitative themes and reconcile disagreements.
 
 Use the same finalized answer keys, timing rules, facilitator script, and scoring guide throughout scored sessions. The shared sheet and data dictionary must include all five tasks and the Calendar follow-up. Record any deviations and exclude practice-session data from study results.
 
@@ -262,7 +277,7 @@ This section is for facilitators, not participants. Keep expected answers out of
 
 ### What this study tests
 
-This is a Track A comparative usability study with objective task scoring. Task 1 compares the participant's final list, elapsed time, and satisfaction in Gmail and InboxToTask. Tasks 2–5 assess whether people can manage changes, Calendar events, task states, and informational messages in InboxToTask. Observations and interviews identify confusion, trust, usefulness, and friction to guide improvements. The answer key makes outcomes measurable; it does not make the whole study a model benchmark.
+This is a Track A comparative usability study with objective task scoring. Task 1 compares the participant's final list, elapsed time, and satisfaction in Gmail and InboxToTask. Tasks 2–5 assess whether people can manage changes, Calendar events, task states, and informational messages in InboxToTask. Consented screen-only recording and a timestamped behavior log add evidence about what participants click, where they search, and where they backtrack or hesitate. Task scores and post-task ratings measure outcomes; interviews and open responses explain them. Code issues as interface/discoverability, app/system/function, content/task understanding, or other, and note the evidence for each. Do not infer mental state from a click alone. The answer key makes outcomes measurable; it does not make the whole study a model benchmark. Before the first attempt, do not teach the task-specific control. If a participant gets stuck, use the shared assistance ladder and report unaided and with-help results separately, so a feature can still be assessed after its purpose is understood.
 
 Separately, the starting-output snapshot reveals extraction/filter mistakes. Compare it with the participant's final decisions to see whether review corrected or preserved those mistakes. Report system failures separately from participant difficulties. With 5–8 participants, report findings as evidence from a small study, not proof that the product always improves productivity. Yesterday's pilot/practice session is excluded from scored results.
 
@@ -377,13 +392,13 @@ Use the private shared sheet or copy these fields into a local sheet before test
 
 **Update rows:** participant ID; R01/R02; sent time; appeared time; noticed time if observed; explicit prompt given time if applicable; final task deadline or event time; duplicate; proposal/manual workaround; outcome.
 
-**Surveys:** satisfaction Gmail 1–5; satisfaction app 1–5; UMUX-Lite capabilities 1–7; UMUX-Lite ease 1–7; interview notes/consented quotes. Use the exact questionnaire wording above. Missing answers stay blank.
+**Surveys:** satisfaction Gmail 1–5; satisfaction app 1–5; organization Gmail/app 1–7; mental-effort Gmail/app 1–7; UMUX-Lite capabilities 1–7; UMUX-Lite ease 1–7; open-ended response about organization/remembering; interview notes/consented quotes. Use the exact questionnaire wording above. Missing answers stay blank. **Behavior log:** condition; task; timestamp; control/screen area; action; observed result; help stage; interface/system/content code; recording reference if separately consented.
 
 **Reset:** data saved; R01 removed; R02 removed or not sent; original threads restored; app records/scan settings restored; Calendar cleared; exploration removed; next starting output verified; runner initials.
 
 ### Reporting the results
 
-Report Task 1 paired list accuracy, extra actions, time and satisfaction. Report Tasks 2–5 by independent success, success with help, unsuccessful and unavailable counts, with observed times. Report update-delivery failures alongside handling outcomes; do not hide them by reporting only successful deliveries. Average each participant's two UMUX-Lite ratings on the stated 1–7 scale, then summarize group responses. Use concrete observations and short consented quotes to explain the numbers. Open-ended answers have no correct answer and are not graded against this key.
+Report Task 1 paired list accuracy, extra actions, time and satisfaction. Report Tasks 2–5 by independent success, success with help, unsuccessful and unavailable counts, with observed times. Report update-delivery failures alongside handling outcomes; do not hide them by reporting only successful deliveries. Average each participant's two UMUX-Lite ratings on the stated 1–7 scale, then summarize group responses. Use concrete behavior-log observations and short consented quotes to explain the numbers. Report counts or examples of searches, source checks, backtracks, repeated actions, and help stages by task and condition where captured. Open-ended answers have no correct answer and are not graded against this key. Do not change question wording or reorder survey items across participants; condition order is already counterbalanced by the schedule.
 
 ## Inbox B expected answers
 

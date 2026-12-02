@@ -1011,3 +1011,40 @@ Branch `sania/cp4-study-protocol` adds the study protocol with the Gmail compari
 ## CP4 protocol update — November 20
 
 Updated participant prompts, answer keys for both inboxes, exact deadline and Calendar reply scripts, prompted update handling, Calendar rescheduling, scoring guidance, and reset instructions.
+
+## CP4 study click log and re-send — December 2
+
+Branch `mzheng/study-click-log`, based on `main` at `188dd91`. It is not pushed or merged, and nothing has been deployed.
+
+- **Study click log (web):** [`studyLog.ts`](app/web/src/studyLog.ts), installed in `main.tsx`, does nothing unless the app is opened with `?study=P01&inbox=A`. In study mode it keeps click rows in the browser's localStorage only, with no backend or migration.
+  - **Each row:** time, seconds since start, pointer or keyboard, screen (`h1`), selected tabs, dialog, task card (`article` `h3`), control type and label, and state. Window hidden/shown/blur/focus rows and F9 facilitator marks are logged too.
+  - **Privacy:** it never reads input values or typed text (field text is skipped under a clicked caption), and email addresses in labels become `[address]`.
+  - **Sessions:** it drops the parameters from the address bar and survives the Google sign-in redirect. A new participant code starts a fresh log and keeps the earlier one as the previous log.
+  - **Failures:** a storage failure leaves the app running without the log.
+  - **Export:** a CSV with a UTF-8 BOM from Settings › Study log ([`StudyLogPanel.tsx`](app/web/src/StudyLogPanel.tsx)), via Download, Copy log, Download previous log, or Ctrl+Shift+L. End study session removes the rows. CSV fields are quoted and formula-like labels are prefixed.
+  - **Review:** reviewed read-only by a Fable agent, whose findings were applied: typed text via labels, addresses, mount safety, wiped rows, the empty page column, card/screen/mark/blur rows, and the BOM.
+- **Study materials:**
+  - Both inboxes, the Inbox B email files and answer key, and the protocol were redated two weeks later for a re-send on Dec 2–3. The "retrieved Nov 20" source dates and "decided Nov 17" decision dates were left as they are.
+  - New [`resend_cleanup.md`](../Checkpoint%204/docs/study_materials/resend_cleanup.md) removes the November copies first, using app controls only.
+  - The facilitator script was rewritten to match the Nov 20 protocol and the click log.
+  - The protocol's duplicate run-sheet prompts now point to one wording each.
+  - The CP4 plan has a Dec 2 status note.
+- **Verified:**
+  - `node --experimental-strip-types --test ../tests/study-log.test.mjs`: 12 pass, and the test is added to `npm.cmd test`.
+  - After the review fixes, the browser check confirmed:
+    - no typed text and no address in the rows;
+    - card, screen, dialog, mark and blur/focus rows recorded;
+    - a real mouse click recorded as `pointer`.
+  - `corepack pnpm exec tsc --noEmit` and `corepack pnpm build` pass.
+  - In a local Vite browser on the sign-in page:
+    - with no study link, nothing is stored;
+    - with `?study=P03&inbox=A`, the parameters are removed and rows are recorded;
+    - simulated tabs and dialog are read correctly, and a date field's value was not stored;
+    - the session resumed after a reload;
+    - Ctrl+Shift+L produced `P03-A-2026-12-02.csv` with a guarded formula label;
+    - no console errors.
+- **Not verified:**
+  - The Settings › Study log panel, which needs a signed-in account.
+  - Clicks on the real signed-in dashboard.
+  - Anything on the live site.
+  - The cleanup steps and the reset's Restore original step on a study account.

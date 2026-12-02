@@ -2,6 +2,11 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App'
 import './index.css'
+import { installStudyLog } from './studyLog'
+
+// Study click log: does nothing unless opened with a study link (see studyLog.ts).
+// A failure here must never stop the app from mounting.
+try { installStudyLog() } catch { /* the app runs without the log */ }
 
 // Vite replaces DEV at build time, so production bundles do not contain this
 // dashboard even if VITE_STORAGE_ENABLED was accidentally enabled at deployment.

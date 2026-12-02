@@ -23,8 +23,11 @@ import { Brand } from "./AppChrome"
 import RulesEditor from "./RulesEditor"
 import { calendarEventsEnabled } from "./TaskCalendarControl"
 import { ContextLimitInputs, SaveFailure, useGmailState, useSettingsSave } from "./settingsForm"
+import StudyLogPanel from "./StudyLogPanel"
+import { studyLogSession } from "./studyLog"
 
-export type SettingsSection = "sources" | "processing" | "connections" | "retention"
+// "study" is listed only in study mode (studyLog.ts).
+export type SettingsSection = "sources" | "processing" | "connections" | "retention" | "study"
 
 // The designed settings screen for a signed-in account. It edits the same saved
 // scan settings as onboarding and the workspace form, through scan_settings_save.
@@ -146,6 +149,7 @@ export default function RealSettingsScreen({
     ["processing", "Consent & context"],
     ["connections", "Connections"],
     ["retention", "Data & retention"],
+    ...(studyLogSession() ? [["study", "Study log"] as [SettingsSection, string]] : []),
   ]
 
   const saveBar = (
@@ -366,6 +370,7 @@ export default function RealSettingsScreen({
               </p>
             </>
           )}
+          {section === "study" && <StudyLogPanel />}
         </section>
       </main>
       {leaving && (

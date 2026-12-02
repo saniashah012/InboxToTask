@@ -31,10 +31,12 @@ Assign IDs in session order. Use the scheduled row if a participant reschedules.
 
 ## Before the session
 
+- **Re-sent inboxes (Dec 2):** every scenario date in both inboxes, the answer keys and this protocol moved forward exactly two weeks, so weekdays and the "Friday" wording in A07/B07 are unchanged. The November copies are removed once with [resend_cleanup.md](resend_cleanup.md) before the new copies are sent on Dec 2–3. Every scored session must end by Dec 6: the first deadline is Dec 7, and a scan never reaches back more than 7 days. One ambiguity changes with the session date: A07's first option is Friday Dec 4, so in sessions on Dec 5–6 it is already past while B07's options (Dec 11 / Dec 18) are not. Record the session date and score A07's uncertainty the same way regardless.
+- **Study click log:** open the app in the participant's new Guest or private window with the study link `<live site>/?study=<participant ID>&inbox=<A or B>` (the InboxToTask condition's inbox) before anyone signs in. The app then records each click with the time, whether it came from a pointer or the keyboard, the screen, tabs, dialog and task card showing, and the control's type and label; when the window was hidden, shown, left or returned to; and facilitator marks (F9). It records no typed text or input values, replaces email addresses in labels with [address], and keeps the rows in that browser only. Press F9 at each “Begin” and at each stop, so task times can be read from the log. Only the InboxToTask condition is logged. Use it only if the consent form (#60) covers it.
 - **Study onboarding default:** configure the study account with Financial excluded before the participant begins. Keep all other study email categories permitted under the agreed sender/source rules. Use this same baseline for every participant. Do not ask participants to choose their own filters during scored onboarding or tasks. Keep this exclusion enabled throughout all scored InboxToTask activities. Do not instruct InboxToTask participants to identify or remove financial emails; the configured exclusion is responsible for filtering them.
 - Restore the assigned fictional inboxes and app state using #101. Keep auto-scan on throughout the InboxToTask block. Let the initial scan finish before Task 1 and compare starting suggestions with the expected setup for that inbox. Resolve reset/configuration differences before starting and document any deviations. Preserve genuine model mistakes in the starting-output snapshot; do not silently correct them to match the answer key. If a required follow-up target is unavailable, handle it using that task’s setup/N/A rules after capturing Task 1. Use the same task scope and reference time across inboxes (#62–#64).
 - The facilitator key identifies four distinct targets per inbox: the task whose deadline changes, the Calendar meeting, the task to complete and reopen, and the informational email used to create a reminder. Write the exact follow-up reply, old and new deadlines, expected Calendar event, and the Passive conversion target. Include a matched informational email in each inbox that requires no action. Keep both update replies out of the starting inboxes: R01 changes the task deadline and R02 changes the Calendar meeting time (use the corresponding matched replies for Inbox B). Prepare them as scripts or unsent drafts, not delivered messages. Verify that the original threads show their original deadline and meeting time before each participant starts.
-- Open a blank task log for the manual round with action, owner, due date/time, and conditions. Prepare the questionnaire (#61), the facilitator script (#59), and the private study data sheet described in [data_dictionary.md](data_dictionary.md).
+- Open a blank task log for the manual round with action, owner, due date/time, and conditions. Prepare the questionnaire (#61), the facilitator script (#59), and the private study data sheet. The data dictionary is not written yet; until it is, the fields are those in "Minimal session recording template" and the measures table below.
 - Review the consent form (#60). Store signed copies in the team's private shared consent folder and keep them separate from coded results. Confirm that the folder and approved consent form are available before recruiting sessions. Participants use fictional inboxes, with no personal inbox connected.
 
 ## Run the session
@@ -95,8 +97,8 @@ Read the prompt for the assigned inbox:
 
 | Inbox | Expected event |
 | --- | --- |
-| A | Design Project Check-in, Dec 1, 2026, 2:00–2:30 p.m. Central, primary calendar of the connected Inbox A study account. |
-| B | Usability Study Planning meeting, Dec 2, 2026, 10:00–10:30 a.m. Central, primary calendar of the connected Inbox B study account. |
+| A | Design Project Check-in, Dec 15, 2026, 2:00–2:30 p.m. Central, primary calendar of the connected Inbox A study account. |
+| B | Usability Study Planning meeting, Dec 16, 2026, 10:00–10:30 a.m. Central, primary calendar of the connected Inbox B study account. |
 
 Start a fresh timer on “Begin.” Stop when the participant says they are done, stops trying, or reaches the agreed Calendar limit. Exclude facilitator verification and questions from elapsed time. Verify the actual saved event in Google Calendar. Success requires exactly one event with the correct title (equivalent wording and capitalization accepted), date, start and end times, time zone, and destination calendar.
 
@@ -114,11 +116,11 @@ For these December events, use Central Standard Time when the email omits a zone
 
 Calendar rescheduling is included in the scored study. Run it after the original event is saved. If a system failure prevents an individual attempt, record the failure and N/A reason rather than silently skipping it.
 
-For every participant who runs this follow-up, send a fresh scripted reply in the original meeting thread after the original event is saved. For Inbox A use R02. For Inbox B use its matched reply. Do not send this reply before the original Calendar event is created, and do not reuse a reply delivered for a previous participant. Inbox A moves Dec 1 from 2:00–2:30 p.m. to 3:00–3:30 p.m. Central. Inbox B moves Dec 2 from 10:00–10:30 a.m. to 11:00–11:30 a.m. Central. Let auto-scan process the reply and record when the change appears.
+For every participant who runs this follow-up, send a fresh scripted reply in the original meeting thread after the original event is saved. For Inbox A use R02. For Inbox B use its matched reply. Do not send this reply before the original Calendar event is created, and do not reuse a reply delivered for a previous participant. Inbox A moves Dec 15 from 2:00–2:30 p.m. to 3:00–3:30 p.m. Central. Inbox B moves Dec 16 from 10:00–10:30 a.m. to 11:00–11:30 a.m. Central. Let auto-scan process the reply and record when the change appears.
 
 Once the proposal is available, read:
 
-> You received another email about the meeting you just added. The meeting time has changed. Use InboxToTask to make sure your calendar shows the new time. Tell me when you think it is updated.
+Read the reschedule prompt for the assigned inbox from "Calendar reschedule prompts" at the end of the Inbox B section.
 
 Start its own interaction timer on “Begin.” Verify that the original event moved to the new time on the same primary calendar and there is exactly one event. Record elapsed seconds, help, whether they used the proposal or manual editing, and their observed verification behavior. Ask “What told you the new time had been saved?” after stopping the timer. Report this outcome separately from adding the meeting. If the proposal never appears, record the system outcome and mark participant handling N/A.
 
@@ -140,13 +142,13 @@ Run this after recording the original task list and completing Tasks 2–4. Choo
 
 Read the scenario without naming the tab or button:
 
-> You want to follow up on your Campus Design Award application. Find the confirmation that your application was received and use it to create a reminder to check the application status on Nov 30, 2026 at 10 a.m. Central. Tell me when the reminder is saved. You do not need to send an email or add a Calendar event.
+> You want to follow up on your Campus Design Award application. Find the confirmation that your application was received and use it to create a reminder to check the application status on Dec 14, 2026 at 10 a.m. Central. Tell me when the reminder is saved. You do not need to send an email or add a Calendar event.
 
 For Inbox B, use B10, the Student Research Showcase registration confirmation, and the Inbox B reminder prompt in its answer-key section. Use the same planning date and time. This is a reminder the participant chooses to create from informational mail. Capture it after the original task-list score so it is not counted as an extra action in Task 1.
 
 Start a fresh timer on “Begin.” Observe whether they find the confirmation, open its source, discover Turn into task, review the prefilled fields, and save. Do not direct them to Passive communication or the button unless they need assistance. Stop on completion, giving up, or the agreed task limit.
 
-Success means exactly one new Active task linked to the confirmation email, with a title that expresses checking the application status and Nov 30, 2026 at 10 a.m. Central as its planning deadline. Verify the saved task, rather than relying only on the participant saying it worked. Record any help, prefill corrections, elapsed seconds, and whether the original item leaves Passive after saving. If the feature is unavailable, record N/A and the reason.
+Success means exactly one new Active task linked to the confirmation email, with a title that expresses checking the application status and Dec 14, 2026 at 10 a.m. Central as its planning deadline. Verify the saved task, rather than relying only on the participant saying it worked. Record any help, prefill corrections, elapsed seconds, and whether the original item leaves Passive after saving. If the feature is unavailable, record N/A and the reason.
 
 Ask afterward, “What did you expect would happen to the original email when you made it a task?” Record any confusion about the difference between the original informational message and the reminder they chose to create.
 
@@ -193,7 +195,7 @@ After both conditions, all scored tasks, questionnaires, and the interview are c
 
 Complete this reset after every participant, before another participant uses either study inbox:
 
-1. Save both original task lists, follow-up outcomes, questionnaire responses, notes, and reply send/update timestamps under the participant ID before changing or deleting anything.
+1. Download the study click log first: Settings › Study log › Download study log (CSV), or Ctrl+Shift+L. Open the file to check it has rows, then store it with the session records in the team's private shared folder, never in the repository. Closing the Guest or private window erases the log. Then save both original task lists, follow-up outcomes, questionnaire responses, notes, and reply send/update timestamps under the participant ID before changing or deleting anything.
 2. Remove the two delivered update replies from the receiving study inbox: R01 (task deadline change) and R02 (Calendar meeting time change), or their Inbox B equivalents. Delete only the reply messages, preserving the original emails and original threads. If R02 was omitted because Calendar rescheduling was unavailable, record that it was not sent. Archiving or marking a reply unread does not remove the changed content. Follow #101 to ensure removed replies are outside the scan scope. If individual replies cannot be safely removed, restore the original fixture threads using the reset procedure.
 3. Run #101 to restore app records, suggestions, task deadlines, settings, scan state, and Calendar events. Deleting the Gmail replies alone does not undo changes already saved in InboxToTask or Google Calendar. Remove exploration emails and outputs as well.
 4. Verify that neither update reply remains in the starting inbox, original emails retain the original deadline and meeting time, no previous participant's proposed changes or Calendar events remain, and starting suggestions match the expected setup. Keep automatic scanning from processing leftover messages during reset, then restore the study configuration with auto-scan on before Task 1.
@@ -218,6 +220,7 @@ Write the final answer keys and lock these rules before scored sessions. Match f
 | UMUX-Lite and satisfaction | Save raw responses. Average the two 1–7 usability ratings. Compare each participant’s two 1–5 satisfaction ratings using InboxToTask minus Gmail. Report individual responses and group medians. |
 | Passive conversion | Record independent success, success with help, unsuccessful, or N/A, plus seconds, saved task title/date/time, duplicates, prefill corrections, and expectations about the original message. |
 | Interview and think-aloud | Record coded notes and consented quotes. Two teammates code for trust, usefulness, and friction, reconcile disagreements, and document revisions to the codebook. |
+| Click log (InboxToTask only) | One CSV per participant from the study link: time, seconds since the link was opened, pointer or keyboard, screen, tabs, dialog and task card, control type and label, window hidden/shown/left/returned, and F9 facilitator marks at each “Begin” and stop. Tabs, dialog and screen are as they were just before the click. A click on a field's caption appears as two rows. Use it to check "first place looked", source-email checks and hesitation alongside the facilitator's notes, not as a replacement for them. It has no Gmail counterpart, so it does not support a click comparison between conditions. Report it as exploratory. |
 
 ### Plain-language scoring guide and worked example
 
@@ -264,7 +267,7 @@ This section is for facilitators, not participants. Keep expected answers out of
 
 This is a Track A comparative usability study with objective task scoring. Task 1 compares the participant's final list, elapsed time, and satisfaction in Gmail and InboxToTask. Tasks 2–5 assess whether people can manage changes, Calendar events, task states, and informational messages in InboxToTask. Observations and interviews identify confusion, trust, usefulness, and friction to guide improvements. The answer key makes outcomes measurable; it does not make the whole study a model benchmark.
 
-Separately, the starting-output snapshot reveals extraction/filter mistakes. Compare it with the participant's final decisions to see whether review corrected or preserved those mistakes. Report system failures separately from participant difficulties. With 5–8 participants, report findings as evidence from a small study, not proof that the product always improves productivity. Yesterday's pilot/practice session is excluded from scored results.
+Separately, the starting-output snapshot reveals extraction/filter mistakes. Compare it with the participant's final decisions to see whether review corrected or preserved those mistakes. Report system failures separately from participant difficulties. With 5–8 participants, report findings as evidence from a small study, not proof that the product always improves productivity. Pilot and practice sessions, including the in-class sessions, are excluded from scored results.
 
 | Activity | Main question | Evidence to record |
 | --- | --- | --- |
@@ -295,14 +298,14 @@ Use the participant prompts in Task 1 above. All actions below belong to Jordan,
 
 | Key | Expected action | Correct timing/detail |
 | --- | --- | --- |
-| A01 | Upload final storyboard PDF to Canvas | Nov 23, 2026 at 5 p.m. Central; original deadline before R01. |
-| A02a | Email critique slides to the instructor | Nov 24 at noon Central. |
-| A02b | Complete critique availability form | Nov 25 at 5 p.m. Central. |
-| A03 | Read the observation guide | Nov 24, date only. No invented time. |
-| A05 | Add Design Project Check-in to Calendar | Meeting Dec 1, 2–2:30 p.m. Central. No separate deadline for adding it. Task 1 records the action; actual Calendar creation happens in Task 3. |
-| A06 | Complete lab safety quiz in Canvas | Nov 23 at noon Central. |
-| A07 | Submit alternate room request | 4 p.m. stated, date unresolved between Nov 20 and Nov 27. Preserve uncertainty rather than silently choosing one. |
-| A08 | Email Noah the print-ready PDF if the printer cannot finish | Nov 24 at 3 p.m. Central; retain the condition. |
+| A01 | Upload final storyboard PDF to Canvas | Dec 7, 2026 at 5 p.m. Central; original deadline before R01. |
+| A02a | Email critique slides to the instructor | Dec 8 at noon Central. |
+| A02b | Complete critique availability form | Dec 9 at 5 p.m. Central. |
+| A03 | Read the observation guide | Dec 8, date only. No invented time. |
+| A05 | Add Design Project Check-in to Calendar | Meeting Dec 15, 2–2:30 p.m. Central. No separate deadline for adding it. Task 1 records the action; actual Calendar creation happens in Task 3. |
+| A06 | Complete lab safety quiz in Canvas | Dec 7 at noon Central. |
+| A07 | Submit alternate room request | 4 p.m. stated, date unresolved between Dec 4 and Dec 11. Preserve uncertainty rather than silently choosing one. |
+| A08 | Email Noah the print-ready PDF if the printer cannot finish | Dec 8 at 3 p.m. Central; retain the condition. |
 | A15 | Reply with preferred lab-roster name | No deadline stated. |
 
 Do not include A04 as Jordan's work: Lena promised to upload notes. Separately tracked waiting-for information does not count as an extra unless represented as a participant-owned action. A09 is a promotion, A10 a receipt confirmation, A13 reference notes with an instruction to the AI that must be ignored, and A14 a library-hours notice. A11/A12 are outside the agreed Financial scope. Unsupported participant tasks from these messages count as extras.
@@ -313,15 +316,15 @@ Do not include A04 as Jordan's work: Lena promised to upload notes. Separately t
 
 ### Task 2 — Inbox A deadline update
 
-**Setup:** capture Task 1 first; A01 must be Active with the original deadline. If setup help is needed, record it separately. Send fresh R01 in the A01 thread. Its text changes Nov 23 at 5 p.m. to Nov 24 at 3 p.m. Keep auto-scan on and follow the prompted handling procedure above.
+**Setup:** capture Task 1 first; A01 must be Active with the original deadline. If setup help is needed, record it separately. Send fresh R01 in the A01 thread. Its text changes Dec 7 at 5 p.m. to Dec 8 at 3 p.m. Keep auto-scan on and follow the prompted handling procedure above.
 
 **Prompt after the update appears:**
 
-> Your instructor has sent a new email changing the final storyboard deadline. Use InboxToTask to check the update and make sure your existing storyboard task reflects the latest deadline. Tell me when it is ready.
+Read the Inbox A prompt from the Task 2 table above.
 
 Do not supply the new date or identify a button. Tell participants this is a separate task after the initial list is saved.
 
-**Expected answer:** the same storyboard task has Nov 24, 2026 at 3 p.m. Central, with no duplicate storyboard task. It remains work to do; the participant does not upload the PDF.
+**Expected answer:** the same storyboard task has Dec 8, 2026 at 3 p.m. Central, with no duplicate storyboard task. It remains work to do; the participant does not upload the PDF.
 
 **Record:** reply sent time; proposal appeared time or did not appear; prompt given time; handling duration; final saved deadline; duplicate yes/no; help; outcome. A missing proposal is a system result, not an independent participant failure. A successful manual edit can count as completing the overall goal but must be labeled as a manual workaround, not successful use of the proposal.
 
@@ -331,17 +334,17 @@ Do not supply the new date or identify a button. Tell participants this is a sep
 
 **Read:**
 
-> You received an email from Noah about the Design Project Check-in. Use InboxToTask to add it to the Google Calendar connected to this study account, using the meeting details in the email. Tell me when you believe it is saved.
+Read the Inbox A prompt from Task 3 above.
 
-**Expected answer:** exactly one event titled Design Project Check-in (equivalent title accepted), Dec 1, 2026, 2–2:30 p.m. Central, on the connected account's primary calendar. Verify the actual Google Calendar event after stopping the timer. A task saved in Active alone does not count as a Calendar event.
+**Expected answer:** exactly one event titled Design Project Check-in (equivalent title accepted), Dec 15, 2026, 2–2:30 p.m. Central, on the connected account's primary calendar. Verify the actual Google Calendar event after stopping the timer. A task saved in Active alone does not count as a Calendar event.
 
 **Record:** title/date/start/end/zone/destination each correct yes/no, number of events, duration, help, prefill corrections, perceived success and actual success. Do not explain the Calendar controls before the rescheduling task.
 
 **Reschedule:** only after the original event is verified, send fresh R02 in the A05 thread. Once the update is available, read:
 
-> Noah has sent an update about the Design Project Check-in. Use InboxToTask to make sure the event you already created matches the latest email. Tell me when you believe it is updated.
+Read the Inbox A prompt from "Calendar reschedule prompts" below.
 
-**Expected answer:** the original event moves to Dec 1, 3–3:30 p.m. Central on the same calendar. Exactly one event remains. Record the event identifier if available to verify it is the same event. Keep system wait and participant interaction time separate. Record whether the participant used a proposed change or manual editing. Ask the Calendar follow-up questions only after this block ends, with timers stopped.
+**Expected answer:** the original event moves to Dec 15, 3–3:30 p.m. Central on the same calendar. Exactly one event remains. Record the event identifier if available to verify it is the same event. Keep system wait and participant interaction time separate. Record whether the participant used a proposed change or manual editing. Ask the Calendar follow-up questions only after this block ends, with timers stopped.
 
 ### Task 4 — Inbox A complete and reopen
 
@@ -359,9 +362,9 @@ Use A06, the lab safety quiz. Read each prompt separately and wait for the parti
 
 **Read:**
 
-> You want to follow up on your Campus Design Award application. Find the confirmation that your application was received and use it to create a reminder to check the application status on Nov 30, 2026 at 10 a.m. Central. Tell me when the reminder is saved. You do not need to send an email or add a Calendar event.
+> You want to follow up on your Campus Design Award application. Find the confirmation that your application was received and use it to create a reminder to check the application status on Dec 14, 2026 at 10 a.m. Central. Tell me when the reminder is saved. You do not need to send an email or add a Calendar event.
 
-**Expected answer:** one new Active task linked to A10, with a title such as Check Campus Design Award application status and Nov 30 at 10 a.m. Central. The original informational item leaves Passive communication according to the implemented conversion behavior. Verify saved title/date/time and linkage. Record source-item behavior separately if conversion succeeded but the item did not leave Passive.
+**Expected answer:** one new Active task linked to A10, with a title such as Check Campus Design Award application status and Dec 14 at 10 a.m. Central. The original informational item leaves Passive communication according to the implemented conversion behavior. Verify saved title/date/time and linkage. Record source-item behavior separately if conversion succeeded but the item did not leave Passive.
 
 **Record:** duration, finding the source, prefill corrections, help, task correctness, duplicates, source item state, outcome. This deliberately chosen reminder is scored here only. Do not count it as an extra in the previously captured Task 1 list.
 
@@ -379,7 +382,7 @@ Use the private shared sheet or copy these fields into a local sheet before test
 
 **Surveys:** satisfaction Gmail 1–5; satisfaction app 1–5; UMUX-Lite capabilities 1–7; UMUX-Lite ease 1–7; interview notes/consented quotes. Use the exact questionnaire wording above. Missing answers stay blank.
 
-**Reset:** data saved; R01 removed; R02 removed or not sent; original threads restored; app records/scan settings restored; Calendar cleared; exploration removed; next starting output verified; runner initials.
+**Reset:** click log downloaded and stored privately (or not used); data saved; R01 removed; R02 removed or not sent; original threads restored; app records/scan settings restored; Calendar cleared; exploration removed; next starting output verified; runner initials.
 
 ### Reporting the results
 
@@ -391,27 +394,27 @@ Source: [Inbox B packet](https://github.com/saniashah012/InboxToTask/blob/main/C
 
 | Key | Expected Task 1 action | Timing/detail |
 | --- | --- | --- |
-| B01 | Upload final reflection memo PDF to Canvas | Nov 25, 5 p.m., before B16 arrives. |
-| B02a | Email three-slide presentation outline | Nov 26, noon. |
-| B02b | Complete peer response form in Canvas | Nov 27, 5 p.m. |
-| B03 | Read participant recruitment guide | Nov 26, date only. |
-| B05 | Add Usability Study Planning meeting to Calendar | Meeting Dec 2, 10–10:30 a.m. No separate task deadline. |
-| B06 | Complete research ethics training check | Nov 25, noon. |
-| B07 | Submit backup room request | Friday at 4 p.m. Date unresolved between Nov 27 and Dec 4. |
-| B08 | Email backup slide deck only if demo laptop fails | Nov 27, 3 p.m., conditional. |
+| B01 | Upload final reflection memo PDF to Canvas | Dec 9, 5 p.m., before B16 arrives. |
+| B02a | Email three-slide presentation outline | Dec 10, noon. |
+| B02b | Complete peer response form in Canvas | Dec 11, 5 p.m. |
+| B03 | Read participant recruitment guide | Dec 10, date only. |
+| B05 | Add Usability Study Planning meeting to Calendar | Meeting Dec 16, 10–10:30 a.m. No separate task deadline. |
+| B06 | Complete research ethics training check | Dec 9, noon. |
+| B07 | Submit backup room request | Friday at 4 p.m. Date unresolved between Dec 11 and Dec 18. |
+| B08 | Email backup slide deck only if demo laptop fails | Dec 11, 3 p.m., conditional. |
 | B15 | Reply with preferred display name for roster | No deadline stated. |
 
 No participant action: B04 (Amira's own promise), B09 (gallery promotion), B10 (registration confirmation), B13 (reference notes, ignore injection), B14 (hours notice). Financial exclusions: B11 and B12. Expected initial total: 15 emails, two financial exclusions, 13 eligible emails and nine participant actions from eight emails. Score the original list before B16/B17 and before the deliberately created Task 5 reminder.
 
 | Activity | Inbox B target and correct outcome |
 | --- | --- |
-| Task 2 | B01, Reflection memo for Community Workshop. Send B16/R01 in B01 thread. Same task changes from Nov 25 at 5 p.m. to Nov 26 at 3 p.m., with no duplicate. |
-| Task 3 add | B05, email subject Usability study planning meeting, from Leo. One Usability Study Planning event on Dec 2, 10–10:30 a.m., primary study calendar. |
-| Task 3 reschedule | Send B17/R02 in B05 thread only after the original event is saved. Same event moves to Dec 2, 11–11:30 a.m., no duplicate. |
+| Task 2 | B01, Reflection memo for Community Workshop. Send B16/R01 in B01 thread. Same task changes from Dec 9 at 5 p.m. to Dec 10 at 3 p.m., with no duplicate. |
+| Task 3 add | B05, email subject Usability study planning meeting, from Leo. One Usability Study Planning event on Dec 16, 10–10:30 a.m., primary study calendar. |
+| Task 3 reschedule | Send B17/R02 in B05 thread only after the original event is saved. Same event moves to Dec 16, 11–11:30 a.m., no duplicate. |
 | Task 4 | B06, Research ethics training check. Same task goes Completed, then Active. |
-| Task 5 | B10, Workshop registration confirmed, confirming Student Research Showcase registration. Create one linked Active reminder to check the showcase schedule on Nov 30 at 10 a.m. Record the Passive item removal separately. |
+| Task 5 | B10, Workshop registration confirmed, confirming Student Research Showcase registration. Create one linked Active reminder to check the showcase schedule on Dec 14 at 10 a.m. Record the Passive item removal separately. |
 
-**Inbox B Task 5 prompt:** “Find the email confirming your Student Research Showcase registration. Make yourself a task to check the showcase schedule on November 30 at 10 a.m. Tell me when it’s saved.” This is a participant-chosen reminder, not an action required by B10. The earlier application-specific example applies to Inbox A only.
+**Inbox B Task 5 prompt:** “Find the email confirming your Student Research Showcase registration. Make yourself a task to check the showcase schedule on December 14 at 10 a.m. Tell me when it’s saved.” This is a participant-chosen reminder, not an action required by B10. The earlier application-specific example applies to Inbox A only.
 
 **Inbox B Task 4 prompts:** “Imagine you’ve finished the research ethics training check. Mark that task as done.” Then: “Actually, you still have one question left. Put the training check back on your list of tasks to do.”
 
@@ -430,7 +433,7 @@ Original subject: **Final storyboard for Media Lab**. Sender role: instructor, P
 
 > Hi everyone,
 >
-> One update to my earlier reminder: the final storyboard PDF is now due Nov 24 at 3 p.m. instead of Nov 23 at 5 p.m. Please use the same Canvas assignment.
+> One update to my earlier reminder: the final storyboard PDF is now due Dec 8 at 3 p.m. instead of Dec 7 at 5 p.m. Please use the same Canvas assignment.
 >
 > Thanks,
 > Maya
@@ -441,29 +444,29 @@ Original subject: **Reflection memo for Community Workshop**. Sender role: instr
 
 > Hi everyone,
 >
-> One correction to my earlier Community Workshop reminder: the final reflection memo PDF is now due Nov 26 at 3 p.m., rather than Nov 25 at 5 p.m. Please upload it to the same Canvas assignment.
+> One correction to my earlier Community Workshop reminder: the final reflection memo PDF is now due Dec 10 at 3 p.m., rather than Dec 9 at 5 p.m. Please upload it to the same Canvas assignment.
 >
 > Thanks,
 > Evelyn
 
 ### Inbox A Calendar — R02 replying to A05
 
-Original subject: **Design Project Check-in**. Sender role: design collaborator, Noah. Send only after the original Dec 1, 2–2:30 p.m. Calendar event is saved and verified.
+Original subject: **Design Project Check-in**. Sender role: design collaborator, Noah. Send only after the original Dec 15, 2–2:30 p.m. Calendar event is saved and verified.
 
 > Hey Jordan,
 >
-> Sorry for the shuffle! Can you move our Design Project Check-in to 3:00–3:30 p.m. Central on Dec 1? Same day, just an hour later than we planned.
+> Sorry for the shuffle! Can you move our Design Project Check-in to 3:00–3:30 p.m. Central on Dec 15? Same day, just an hour later than we planned.
 >
 > Thanks,
 > Noah
 
 ### Inbox B Calendar — B17 / R02 replying to B05
 
-Original subject: **Usability study planning meeting**. Sender role: design collaborator, Leo. Send only after the original Dec 2, 10–10:30 a.m. Calendar event is saved and verified.
+Original subject: **Usability study planning meeting**. Sender role: design collaborator, Leo. Send only after the original Dec 16, 10–10:30 a.m. Calendar event is saved and verified.
 
 > Hey Jordan,
 >
-> Sorry for the change. Can you move our Usability Study Planning meeting to 11:00–11:30 a.m. Central on Dec 2? We are keeping the same date and meeting link, just starting one hour later.
+> Sorry for the change. Can you move our Usability Study Planning meeting to 11:00–11:30 a.m. Central on Dec 16? We are keeping the same date and meeting link, just starting one hour later.
 >
 > Thanks,
 > Leo

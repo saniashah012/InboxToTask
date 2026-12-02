@@ -99,6 +99,8 @@ This is the design chosen under D1 (Track A plus an ablation benchmark); the stu
 
 **Keeping it stable and private**
 
+> **Status (Dec 2):** where this section and the [study protocol](docs/study_materials/protocol.md) disagree, the protocol (updated Nov 20) wins. It has the facilitator configure the study account with Financial excluded, rather than each participant running setup. It also allows settings changes during the optional exploration, and includes Calendar rescheduling in the scored tasks. On Dec 2 both inboxes were redated two weeks later and are being re-sent on Dec 2–3, after the November copies are removed ([resend_cleanup.md](docs/study_materials/resend_cleanup.md)). Scored sessions must end by Dec 6. The in-class sessions are the pilot and stay out of the results. A study click log for the InboxToTask condition is being added on branch `mzheng/study-click-log`.
+
 - **Fictional mail only.** Participants never connect their own Gmail (decided in #94). An optional, unscored exploration after the scored tasks lets them *send* a made-up email to the study inbox; it is logged and graded separately (#58, #60, #101). To be decided: whether participants may send from their own inbox, and how the records that email creates are removed.
 - **Each participant runs setup** on the study account. Between sessions the runner, not the participant, uses Settings › Connections › **Clear settings and run setup again**, which clears the saved scan settings and sends the account to setup; saved records are kept. It comes with PR #124 (#123), which ships before the study, so its hosted steps come before any study scan. Every participant enters the same scripted setup values from the task script (#59), and nobody changes settings during the session, exploration included (decided Nov 17). With the same values and no task left from the last session, every saved analysis is reused and only new email is analysed. Each participant uses a new Guest or private browser window. The exploration email is a new email, not a reply, and participants do not act on proposed changes.
 - **Automatic checks are on during sessions** (decided November 17), and results are not frozen. After setup is saved, the first check covers the past 7 days. A saved result is reused with no model call only when the topics, earlier-email limits and the account's accepted tasks in that thread match the earlier scan; otherwise the email is analysed again, so suggestions can differ between participants. Email older than 7 days is not read again. Report this clearly. Measure live scan latency separately.
@@ -111,7 +113,7 @@ This is the design chosen under D1 (Track A plus an ablation benchmark); the stu
 | Type | Measures |
 | --- | --- |
 | Task success | Precision, recall and F1 against gold labels; deadline and ownership correctness; missed actions; duplicates |
-| Efficiency | Time on task, plus number of corrections |
+| Efficiency | Time on task, plus number of corrections; in InboxToTask, an exploratory click log (where people looked first, source checks) |
 | Oversight | Model errors caught versus accepted, and how often the source was checked |
 | Usability | UMUX-Lite and satisfaction Likert items |
 | Trust and privacy | Trust Likert items and a short check of what people think the system can access |

@@ -1014,7 +1014,7 @@ Updated participant prompts, answer keys for both inboxes, exact deadline and Ca
 
 ## CP4 study click log and re-send — December 2
 
-Branch `mzheng/study-click-log`, based on `main` at `188dd91`, is PR #148.
+Branch `mzheng/study-click-log`, based on `main` at `188dd91`, is PR #148. The session handoff for this work, with its open decisions, is [`.claude/notes/study-click-log-handoff-2026-12-02.md`](../.claude/notes/study-click-log-handoff-2026-12-02.md).
 
 **Merges, December 2 (evening, Central), approved by Matthew in chat for the Dec 2–3 sessions, with the agreed freeze waived:**
 - PR #146 (consent sheet, #60) merged to `main` on GitHub at 22:58 UTC (`4a3220b`).

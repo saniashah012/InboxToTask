@@ -129,7 +129,7 @@ Connecting asks Google only for identity and read-only Gmail access; Calendar ac
 requested separately. The app stores tokens encrypted. Consent is a separate step: a new account
 starts without consent and paused, and no scan runs until the user accepts the disclosure. No
 table stores full email bodies. The app keeps sender, subject, the structured result and
-evidence quotes up to 600 characters, which expire after 30 days.
+evidence quotes up to 600 characters, which are hidden after 30 days.
 
 ### 3.6 Human review
 
@@ -165,8 +165,7 @@ The code has no vector store, no tool-calling agent and no step that removes per
 information before an email reaches the model; we searched the code for each. The team's CP4
 plan gives the reasons. Exact lookup of earlier thread messages replaces retrieval.
 Having no tools limits what an instruction hidden in an email could do. Data minimization
-replaces sanitization: rules and private topics decide what is sent, and only short, expiring
-excerpts are stored. The effect of these choices was not measured.
+replaces sanitization: rules and private topics decide what is sent, and only sender, subject, the structured result and short excerpts are stored. The effect of these choices was not measured.
 ## 4. Evaluation Design
 
 ### 4.1 Research questions
@@ -266,8 +265,58 @@ Connect the findings back to the literature in Section 2.
 
 ## 6. Limitations & Ethics
 
-TODO (~450 words): safety, bias, hallucinations, privacy, sample size, the use of fictional
-mail, and features that were not built.
+### 6.1 Study design
+
+This informal class study did not go through IRB review; the team used a consent sheet instead.
+The sheet identifies participants by an ID rather than a name, makes the click log, screen
+recording and exploration separate opt-ins, and keeps signed forms outside the repository.
+
+The protocol plans five to eight college students from outside the team (§4.3), enough for
+exploratory comparison only (§4.6). This convenience sample of college students is likely
+comfortable with new software, so the results may not transfer to people with heavier email
+loads or less technical experience.
+
+Participants work only in fictional inboxes of about 15 to 20 emails and never connect their own
+Gmail. This protects privacy but does not test the volume, noise or personal content of
+a real inbox.
+
+Suggestions are generated live. Automatic checks stay on during sessions and the model runs
+with default sampling, so participants given the same inbox may see different suggestions and
+different errors. The AI-only baseline is therefore scored per participant when snapshots differ
+(§4.2).
+
+### 6.2 Privacy and data handling
+
+Connecting grants identity and read-only Gmail access (§3.5). Read-only Gmail is a restricted
+scope that needs Google verification and a security assessment before public use. The team's
+records state that the app runs in Google's testing mode; the plan lists adding the study
+accounts as test users and reassessing verification before anyone else is admitted.
+
+No step removes personal information before an email reaches Gemini (§3.10). The cleaned body
+and the sender are sent as they are, and no provider data terms are recorded. The database
+stores no full bodies, but it keeps sender, subject, a summary of up to 500 characters and
+evidence excerpts of up to 600 characters, all as plain text. After 30 days, excerpts are hidden
+from the user, not deleted. Deletion needs a cleanup function that is off unless a deployment
+switch is set and a daily schedule is installed by hand; the team's records say cleanup is off
+and unscheduled. The shipped disclosure also differs from the code: it calls the 30-day limit
+expiry, mentions only manual scans although opt-in automatic checks also send content, and keeps
+some records "until account deletion", which the app does not offer.
+
+### 6.3 Model safety
+
+The design guards against prompt injection and hallucination; the study tests them only through
+an injection email in each inbox and the snapshot scoring (§4.2, §4.4). The prompt marks email
+text as untrusted data, the request declares no tools, and the backend rejects evidence quotes
+not found in the email and unsupported follow-ups (§3.4). These checks confirm that a quote
+exists, not that the model read it correctly. A real quote paired with a wrong deadline or owner
+passes, and the user's approval is the last check (§3.6).
+
+### 6.4 Features not built
+
+Scanning with the app closed is not built; checks run only in an open browser (§3.7). Users
+cannot delete their account or export their data in the app. They can disconnect Google, which
+revokes the grant, and delete individual scanned emails. Removing the account itself requires an
+administrator.
 
 ## 7. Conclusion
 

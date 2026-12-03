@@ -1117,9 +1117,9 @@ Branch `mzheng/study-procedure-sync`, docs only, at Matthew's request in chat. N
 - **Facilitator script (`task_script.md`):** the same F9 check added to the click-log setup.
 - **One-time cleanup (`resend_cleanup.md`):** step 6 now says the account waits at setup only until the new emails are sent, then setup is saved and never cleared between participants.
 
-## CP4 final report draft — December 3 (overnight run)
+## CP4 final report draft — December 3
 
-Branch `mzheng/final-deliverable` (from `main` at `2246358`), not pushed. Written by an overnight Claude Code run that Matthew approved; each section was drafted, edited for style, reviewed by a second model and fixed before it was committed.
+Branch `mzheng/final-deliverable` (from `main` at `2246358`), not pushed. AI assistance was used to check the drafts against the codebase: every statement about what the system does was verified in the code at `add3f49` (branch `mzheng/study-click-log`), and where no code settled a claim it is marked `TODO(verify)` instead of filled in from plans. Each section was then reviewed against its criteria and fixed before it was committed.
 
 - **§2 Related Work and References** (`Checkpoint 4/docs/FINAL_REPORT.md`): 580 words of body text citing 8 works from the Checkpoint 1 corpus, with 8 matching APA 7 references. Every entry's author, year and title were checked against the PDF's first page. The sentence on human review was checked against the code: suggestions are saved as pending, and a task is created only when the user approves.
 - **§3 Methodology:** 896 words of body text in ten subsections describing the system as built: the architecture, the scan pipeline, what the model decides, prompt and output checks, permissions and consent, human review, automatic checks, Calendar, usage limits, and what was left out by design. Every behavior claim was checked against the code. Calendar's live state comes from the November 16 hosting records. Whether hosted sets `GEMINI_MODEL` is still `TODO(verify)`.

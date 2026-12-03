@@ -1022,7 +1022,7 @@ Branch `mzheng/study-click-log`, based on `main` at `188dd91`, is PR #148. The s
 - The one conflict, in `protocol.md`, kept "the data dictionary is not written yet" and took #147's consent bullet. The protocol now says the click log is the behavior-log telemetry and is used only with the participant's opt-in.
 - The consent sheet gained separate opt-in boxes for the click log and a screen-only recording, worded to match what `studyLog.ts` records.
 - PR #148 merged to `main` at 23:01 UTC (`7d406e1`), which also marked #147 (`39feb54`) and #114 (`be4f7e4`) merged. CI passed on the branch tip first. Vercel production redeployed from `7d406e1`.
-- **Live check (production, signed out):** opening the site with `?study=P00&inbox=A` removed the parameters from the address bar and recorded rows in localStorage, with no console errors. The test rows were deleted afterwards. The Settings › Study log panel while signed in is still not checked: download one CSV from a study account before the first participant.
+- **Live check (production, signed out):** opening the site with `?study=P00&inbox=A` removed the parameters from the address bar and recorded rows in localStorage, with no console errors. The test rows were deleted afterwards. The Settings › Study log panel while signed in was checked later on Dec 2, except for a real file save; see "Study log panel signed in — December 2". Download one CSV in Chrome before the first participant.
 
 - **Study click log (web):** [`studyLog.ts`](app/web/src/studyLog.ts), installed in `main.tsx`, does nothing unless the app is opened with `?study=P01&inbox=A`. In study mode it keeps click rows in the browser's localStorage only, with no backend or migration.
   - **Each row:** time, seconds since start, pointer or keyboard, screen (`h1`), selected tabs, dialog, task card (`article` `h3`), control type and label, and state. Window hidden/shown/blur/focus rows and F9 facilitator marks are logged too.
@@ -1079,8 +1079,26 @@ Done by a Claude session at Matthew's request in chat ("run setup on account A",
 - **Financial skips:** "2 skipped by topic words" appears in each account's activity (A on its re-save check, B on its first batch), and A11/A12 and B11/B12 appear nowhere in the app. The activity shows counts, not which emails.
 - **Tested on the live accounts:**
   - A suggestion cannot become a task without a due date ("Add a due date before adding this task."), even with Timing set to Unspecified. 07 and 15 need a participant-chosen planning date.
-  - "Turn into task" is offered on A10 in Passive (B10 not checked).
+  - "Turn into task" is offered on A10 and B10 in Passive (B10 checked later that evening; see the next section).
   - Add to calendar prefills A05 as Dec 15, 2:00–2:30 and B05 as Dec 16, 10:00–10:30, "Times are in Central Time", on each account's primary calendar. On A the event was created, seen in Google Calendar (titled with the task wording, not the meeting name) and removed through Move to Suggestions › Remove event; on B the dialog was cancelled.
   - Clearing setup and saving identical values again does not re-analyse: A's next check showed "13 reused without a model call", 0 model calls, no duplicates.
 - **Left in place:** both accounts have setup saved, automatic checks on, 9 suggestions, 5 Passive, Active 0, Completed 0, and no study Calendar events. R01/R02 and B16/B17 not sent. Starting-suggestion copies (#67) are in private, untracked notes.
 - **Script change in the same commit:** the facilitator script no longer clears setup between participants; setup stays saved, and the session-start check is the dashboard counts against the saved starting copy.
+
+### Study log panel signed in — December 2 (about 8:45–8:50 PM, Central)
+
+Branch `mzheng/study-log-check` (this record only). Done by a Claude session at Matthew's request in chat, on production in the desktop app's built-in browser, signed in as study account B. No code, migration, function or hosted setting changed. A Fable agent reviewed this record against the code; its corrections are included.
+
+- **Study mode:** opened with `?study=P99&inbox=B` (a test ID). The parameters were removed from the address bar; Settings › Study log showed "Participant P99, Inbox B, started … 10 rows recorded in this browser only."
+- **Rows on the real signed-in dashboard:** load, visible, focus, tab clicks with screen and tab path (for example "Passive communication › Unread"), the account menu, Settings, the Study log section and the F9 facilitator mark. A hidden/visible pair was logged later, when the pane briefly lost visibility. No email address appeared in any label.
+- **Download study log (CSV):** the file was captured in the page instead of saved, by intercepting the link click. Name `P99-B-2026-12-02.csv`; header plus 10 rows. The panel's own buttons were not logged.
+- **Copy log:** blocked in the built-in browser (cause not determined: clipboard permission or pane focus); the panel showed "Copy was blocked. Use Download instead." Not tried in a Chrome Guest window.
+- **End study session:** Cancel kept the rows; End and remove rows cleared every study-log key and showed "Study mode has ended in this browser"; after a reload Settings has no Study log section.
+- **Findings for analysing the CSV, not blocking the study:**
+  - The `label` column includes a tab's badge number ("Passive communication5", "Unread4"), because `ownText` joins text nodes with no separator. Strip trailing counts before grouping.
+  - The `tabs` column keeps the count when a tab also shows "· N new" or "N update" (`tabName` strips only a trailing number). Not seen in this check, but expected once the reply emails are scanned.
+  - Window focus was logged twice 8 ms apart once, with no blur between; seen only in the built-in browser. Pair each blur with the next focus.
+- **Not tested:** saving the CSV to disk (the download was intercepted in the page), anything in a Chrome Guest window, Ctrl+Shift+L on the live site (tested offline earlier) and Download previous log. Download one CSV in Chrome before the first participant.
+- **B10:** "Turn into task" is offered in the details of "Workshop registration confirmed" (not clicked).
+- **Read marks:** opening a Passive item's details marks it read. Read marks, "New" marks and unread dots are kept only in the browser's localStorage per user (`readMarks.ts`, `newItems.ts`); nothing is stored server-side, and signing out does not clear them. A participant's new Guest window therefore starts with every Passive item Unread, provided every Guest window from the previous session was closed (Chrome erases Guest data only when the last one closes). The script's reset step now says so. A10 and B10, opened during the evening's checks, were set back to Unread in the built-in browser.
+- **Accounts left as before:** A and B each have 9 suggestions, 5 Passive, Active 0, setup saved and automatic checks on (all 5 Passive Unread in the built-in browser; read marks are per browser). The built-in browser is signed in to the app as A.

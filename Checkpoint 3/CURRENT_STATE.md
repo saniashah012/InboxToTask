@@ -1014,7 +1014,13 @@ Updated participant prompts, answer keys for both inboxes, exact deadline and Ca
 
 ## CP4 study click log and re-send — December 2
 
-Branch `mzheng/study-click-log`, based on `main` at `188dd91`. It is pushed as PR #148 and not merged, and nothing has been deployed. The session handoff for this work, with its open decisions, is [`.claude/notes/study-click-log-handoff-2026-12-02.md`](../.claude/notes/study-click-log-handoff-2026-12-02.md).
+Branch `mzheng/study-click-log`, based on `main` at `188dd91`, is PR #148. The session handoff for this work, with its open decisions, is [`.claude/notes/study-click-log-handoff-2026-12-02.md`](../.claude/notes/study-click-log-handoff-2026-12-02.md).
+
+**Merges, December 2 (evening, Central), approved by Matthew in chat for the Dec 2–3 sessions, with the agreed freeze waived:**
+- PR #146 (consent sheet, #60) merged to `main` on GitHub at 22:58 UTC (`4a3220b`).
+- `main`, PR #114 (Calendar study task) and PR #147 (protocol: assistance ladder, organization and mental-effort ratings, behavior-log and screen-recording rules) were merged into this branch, so merging #148 lands them too. #114 could not merge alone because it was behind `main`.
+- The one conflict, in `protocol.md`, kept "the data dictionary is not written yet" and took #147's consent bullet. The protocol now says the click log is the behavior-log telemetry and is used only with the participant's opt-in.
+- The consent sheet gained separate opt-in boxes for the click log and a screen-only recording, worded to match what `studyLog.ts` records.
 
 - **Study click log (web):** [`studyLog.ts`](app/web/src/studyLog.ts), installed in `main.tsx`, does nothing unless the app is opened with `?study=P01&inbox=A`. In study mode it keeps click rows in the browser's localStorage only, with no backend or migration.
   - **Each row:** time, seconds since start, pointer or keyboard, screen (`h1`), selected tabs, dialog, task card (`article` `h3`), control type and label, and state. Window hidden/shown/blur/focus rows and F9 facilitator marks are logged too.

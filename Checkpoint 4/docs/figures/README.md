@@ -14,3 +14,12 @@ Planned figures:
 - Latency distribution per email and per scan
 - Cost per email and per accepted task
 - Error categories from the failure analysis
+
+## Current figures
+
+- [architecture.md](architecture.md): Figure 1, components and data flow as described in §3 of
+  the report. The source is a Mermaid flowchart inside the file, with a table of the code path
+  behind each component. To regenerate it, edit the Mermaid block. No install is needed to view
+  it: GitHub renders Mermaid in Markdown, or paste the block into https://mermaid.live and
+  export PNG or SVG from there. Keep the figure in step with §3: no component or arrow that §3
+  does not describe.

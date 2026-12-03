@@ -81,11 +81,11 @@ connect Gmail, run scans and write Calendar events. SQL functions in the databas
 leases, budgets and saved results, so every caller passes the same checks. The model is Google
 Gemini. The settings file names `gemini-3.8-flash` with a low thinking level, one attempt per
 model call and an 8,192-token output limit; it calls these initial settings, not tuned for
-accuracy. An environment variable can override the model name. Figure 1 shows the components.
+accuracy. An environment variable can override the model name.
 
 TODO(verify): whether the hosted project sets `GEMINI_MODEL`; the code allows it and the deployment records do not say.
 
-Figure 1 (architecture) is added in task 4.
+Figure 1 ([figures/architecture.md](figures/architecture.md)) shows the components and data flow.
 
 ### 3.2 From Gmail to a pending suggestion
 
@@ -129,11 +129,11 @@ Connecting asks Google only for identity and read-only Gmail access; Calendar ac
 requested separately. The app stores tokens encrypted. Consent is a separate step: a new account
 starts without consent and paused, and no scan runs until the user accepts the disclosure. No
 table stores full email bodies. The app keeps sender, subject, the structured result and
-evidence quotes of up to 600 characters, which expire after 30 days.
+evidence quotes up to 600 characters, which expire after 30 days.
 
 ### 3.6 Human review
 
-Suggestions are stored as pending and become tasks only when the user approves them. The user
+Pending suggestions become tasks only when the user approves them. The user
 can edit a suggestion or restore its scanned values, dismiss or restore it, and complete a task.
 Each move can be undone. A Passive email can be turned into a task by hand. When the model
 cannot tell which task a proposed change belongs to, the user picks the task or dismisses the
@@ -143,7 +143,7 @@ change. The user marks Waiting-for items resolved.
 
 Automatic checks are off by default and run in the browser only while the app is open: on
 opening, then 60 seconds after the last check finished, or sooner while a backlog remains. The
-database has no scheduled job and scanning requires a signed-in user, so nothing runs with the
+database has no scheduled scan job and scanning requires a signed-in user, so nothing runs with the
 app closed.
 
 ### 3.8 Calendar
@@ -163,7 +163,7 @@ calls and refuses a request over 60,000 characters, or over 150,000 bytes with r
 
 The code has no vector store, no tool-calling agent and no step that removes personal
 information before an email reaches the model; we searched the code for each. The team's CP4
-plan gives the reasons. Exact lookup of earlier messages in the same thread replaces retrieval.
+plan gives the reasons. Exact lookup of earlier thread messages replaces retrieval.
 Having no tools limits what an instruction hidden in an email could do. Data minimization
 replaces sanitization: rules and private topics decide what is sent, and only short, expiring
 excerpts are stored. The effect of these choices was not measured.

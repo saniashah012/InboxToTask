@@ -1116,3 +1116,11 @@ Branch `mzheng/study-procedure-sync`, docs only, at Matthew's request in chat. N
   - Reset step 5 now says to close every Guest or private window, including any opened for Gmail or Calendar.
 - **Facilitator script (`task_script.md`):** the same F9 check added to the click-log setup.
 - **One-time cleanup (`resend_cleanup.md`):** step 6 now says the account waits at setup only until the new emails are sent, then setup is saved and never cleared between participants.
+
+## CP4 final report draft — December 3 (overnight run)
+
+Branch `mzheng/final-deliverable` (from `main` at `2246358`), not pushed. Written by an overnight Claude Code run that Matthew approved; each section was drafted, edited for style, reviewed by a second model and fixed before it was committed.
+
+- **§2 Related Work and References** (`Checkpoint 4/docs/FINAL_REPORT.md`): 580 words of body text citing 8 works from the Checkpoint 1 corpus, with 8 matching APA 7 references. Every entry's author, year and title were checked against the PDF's first page. The sentence on human review was checked against the code: suggestions are saved as pending, and a task is created only when the user approves.
+- **Verified:** word count and the match between citations and references, both by script; relative links resolve; a second review passed (02:52).
+- **Not verified:** nothing in this section depends on the study data.

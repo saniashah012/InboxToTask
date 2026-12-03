@@ -1056,3 +1056,15 @@ Branch `mzheng/study-click-log`, based on `main` at `188dd91`, is PR #148. The s
   - Clicks on the real signed-in dashboard.
   - Anything on the live site.
   - The cleanup steps and the reset's Restore original step on a study account.
+
+### Study inbox cleanup and re-send — December 2 (evening, Central)
+
+Done by a Claude session at Matthew's request in chat, on the two study accounts and from the test sender. No code, migration, function or setting on the hosted project changed; the changes are study-account data and sent email.
+
+- **Cleanup**, following [`resend_cleanup.md`](../Checkpoint%204/docs/study_materials/resend_cleanup.md) with app controls only, in the desktop app's built-in browser. Matthew signed in to each account, with the 2FA code from its holder.
+  - **Study account A**, before: Suggestions 6, Active 7, Completed 0, Dismissed 0, Passive 3, Waiting for 3. The two tasks made from Passive emails went back to Passive and the other five to Dismissed; then every stored email was deleted from InboxToTask. Gmail: 17 November study threads from the test sender, including the R01/R02 replies, moved to Trash. Calendar: one study event (lab safety quiz, Nov 24) deleted by hand.
+  - **Study account B**, before: Suggestions 9, Active 0, Completed 0, Dismissed 0, Passive 5. Every stored email deleted from InboxToTask. Gmail: 15 November study threads moved to Trash. Calendar: no study events.
+  - **Both:** every list shows 0, and Settings › Connections › Clear settings and run setup again was done once, so both open at setup step 1. Google account notices and a teammate's Nov 12 test email were left in each inbox.
+- **Found:** both accounts' Google access had expired ("reconnect required"; A's last check Nov 26, B's Nov 20), so no scan had run since. Because of it the app could not remove A's Calendar event itself. Each account must reconnect Google during setup.
+- **Re-send:** the redated A01–A15 and B01–B15 from the packets on `main` were sent through the Gmail connector from the test sender, each in its own thread. Checked in each study inbox: 15 of 15 arrived in A and 15 of 15 in B. R01/R02 and B16/B17 were not sent. Their reply thread IDs are kept in a private, untracked note, not in this repository.
+- **Not done yet:** the cleanup's check of running setup once and seeing every list stay empty (it needs the Google reconnect); setup with the scripted values, the starting-suggestion snapshot against the answer keys, the A11/A12 and B11/B12 skip check, and the reset back to setup before the first participant.

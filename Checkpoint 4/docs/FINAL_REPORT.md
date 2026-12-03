@@ -1,4 +1,4 @@
-# InboxToTask: [Final title]
+# InboxToTask: Human-Reviewed Extraction of Tasks from Email with a Large Language Model
 
 > **Skeleton, not a report.** Nothing below is a finding yet. Delete this note and every
 > `TODO` before submission. Target: 3,500–4,500 words. Word budgets are suggestions that
@@ -7,7 +7,7 @@
 **Authors:** Matthew Zheng, Yuchen Zhang, Hua Tong, Sania Shah\
 **Course:** IS 492: Generative AI & Human-AI Systems, Fall 2026, University of Illinois Urbana-Champaign\
 **Repository:** <https://github.com/saniashah012/InboxToTask>\
-**Live application:** TODO
+**Live application:** TODO: live URL (not recorded in any committed file)
 
 ## Abstract
 
@@ -15,7 +15,44 @@ TODO (~150 words): the problem, the system, the evaluation, the main numbers, th
 
 ## 1. Introduction
 
-TODO (~350 words): why email-to-action work matters, and the core contributions.
+Much of the work people are asked to do arrives by email. Requests, promises and deadlines
+come in the same inbox as announcements and conversation, and the reader has to find them,
+decide whose they are and copy them into a calendar or to-do list. Whittaker and Sidner (1996)
+found that inboxes used this way held outstanding tasks, and that failed filing left
+important messages overlooked. Kern et al. (2024) found that high email load predicted
+later strain. Wording also decides ownership: "Can you send the slides by Thursday?" asks the reader to
+act, while "I will send the slides by Thursday" is someone else's commitment that the reader
+may need to follow up.
+
+Earlier tools addressed parts of this problem. Bellotti et al. (2003) turned the email client
+into a task manager, but users still identified the tasks themselves. Faulring et al. (2010)
+and Mukherjee et al. (2020) automated task detection, and Azarbonyad et al. (2019) showed that
+a trained commitment detector loses accuracy on a new email corpus. Automation adds
+risk once a system can act for the user. Geninatti Cossatin et al. (2026) found that a
+medium-autonomy system, which drafted actions for users to confirm, best balanced productivity
+with users' preference for control, and Mitchell et al. (2026) argue that a human in the loop
+does not by itself guarantee effective oversight.
+
+InboxToTask takes the medium-autonomy approach. A general-purpose large language model reads
+the user's filtered Gmail messages and suggests tasks; each suggestion is stored as pending and becomes
+a task only when the user accepts it.
+
+This report makes three contributions:
+
+1. The InboxToTask system, a web application that connects to Gmail, extracts suggested tasks
+   with a large language model and keeps every suggestion pending until the user reviews it
+   (Section 3, Figure 1).
+2. A within-subject study design and its materials: two matched fictional inboxes, a
+   counterbalanced order, and a task script for comparing work by hand with the combined
+   workflow, with unreviewed model output scored as a baseline (Section 4).
+3. An evaluation harness that checks the extraction pipeline's output for a fictional inbox
+   against an answer key. By default it makes no model calls and only prepares inputs; the answer-key
+   check needs a live run. The test suites use fake Gmail and Google responses.
+
+TODO(data): headline finding from the scored sessions (#76)
+
+Sections 2 to 7 cover related work, the system, the evaluation design, results, limitations
+and ethics, and conclusions.
 
 ## 2. Related Work
 

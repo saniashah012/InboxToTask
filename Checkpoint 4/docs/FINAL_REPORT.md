@@ -169,8 +169,94 @@ replaces sanitization: rules and private topics decide what is sent, and only sh
 excerpts are stored. The effect of these choices was not measured.
 ## 4. Evaluation Design
 
-TODO (~600 words): protocol, participants and datasets, baselines (human-only, AI-only,
-combined), ablation variables, metrics, thresholds set in advance, and analysis methods.
+### 4.1 Research questions
+
+The study asks three questions from the team's CP4 plan. Does the combined workflow find tasks
+more accurately or faster than working by hand, and how does it compare with unreviewed AI
+output? Do people catch the model's mistakes, or do they over-trust it? Do people understand
+what the system can access? No questionnaire items exist yet for trust or access understanding.
+
+TODO(data): trust and access-understanding items (#61)
+
+### 4.2 Design and conditions
+
+This is a small comparative usability study with a within-subject design. Each participant
+completes two conditions, each with a different one of two matched fictional inboxes, A and B.
+An eight-row assignment table crosses condition order with inbox, so each of the four
+combinations appears twice. The [study protocol](study_materials/protocol.md) gives the full
+procedure.
+
+In the human-only condition, the participant reads the inbox in Gmail and dictates each action.
+The facilitator types exactly what is dictated into a log with the action, owner, due date and
+any condition, and the participant corrects it. In the combined condition, the participant
+reviews suggestions in the hosted InboxToTask app, and the saved Active tasks are the final
+list. Financial mail is out of scope in both: InboxToTask excludes it through setup, and Gmail
+participants are told to leave it out.
+
+AI-only is a scored baseline rather than a participant condition. Before each InboxToTask
+session, the facilitator saves the starting suggestions. This snapshot, the model's unreviewed
+output, is scored against the answer key with the same rules as the final lists: once per inbox
+if it is identical across sessions, otherwise per participant. No errors are planted or
+corrected.
+
+TODO(verify): how the facilitator captures the starting snapshot (protocol.md does not say; the app has no export of suggestions)
+
+### 4.3 Participants
+
+The protocol plans to recruit five to eight college students from outside the team. Consent
+requires participants to be 18 or older.
+
+### 4.4 Tasks and answer keys
+
+Participants prepare a task list (Task 1) in both conditions. Tasks 2 to 5 follow it in
+InboxToTask only: handling a reply that changes a deadline, adding a meeting to Calendar and
+rescheduling it, marking a task done and bringing it back, and turning an informational email
+into a task with a requested date. The inboxes include hard cases such as an ambiguous date, a
+conditional action, two actions in one email, someone else's promise and a prompt injection.
+Each answer key lists nine participant actions. The protocol requires the keys and matching
+rules to be locked before scored sessions.
+
+### 4.5 Metrics and scoring
+
+Final actions are matched to the key by meaning and owner, and each gold action matches once.
+Extra and duplicate rows are false positives, and missed actions are false negatives. From these
+we compute precision, recall and F1 on the final saved list. Owner, due date and condition are
+scored separately for matched actions; a stale date after a change is a deadline error. Time
+runs from "Begin" to completion, stop or timeout. Corrections count once per changed field or
+decision, and source checks once per deliberate verification. Each error in the starting
+snapshot is coded as caught, accepted or unresolved. Tasks 2 to 5 are coded as independent
+success, success with help, unsuccessful, or not applicable. Questionnaires collect a 1–5
+satisfaction rating after each Task 1, two exploratory 1–7 items on organization and mental
+effort, and UMUX-Lite once for InboxToTask.
+
+### 4.6 Analysis plan
+
+For each participant we compute paired differences between conditions in coverage, extras,
+deadline accuracy, satisfaction and time, and report group medians with the individual
+differences, ties and timeouts. Faster time counts as better only alongside accuracy. Wilcoxon
+signed-rank tests on the paired scores are planned as exploratory, with an effect size
+reported. With five to eight participants, the results are evidence from a small study, not
+proof. Two teammates will code the interviews for trust, usefulness and friction, then
+reconcile their codes.
+
+TODO(verify): which effect size (none named in protocol.md or CP4_PLAN.md)
+
+TODO(data): codebook (#79)
+
+### 4.7 Pilot
+
+The in-class sessions are the pilot and are excluded from scored results.
+
+### 4.8 Ablation design (planned)
+
+An offline benchmark is planned for the extraction pipeline. Its dataset is about 70 labeled
+fictional cases, roughly 40 for development and 30 held out. The variables are the prompt (rule
+examples or stored few-shot examples), the context (the message alone or with its thread), the
+thinking level (low or medium), and the current model against one alternative. Each setting runs
+three times. The metrics are precision, recall and F1; deadline, ownership and update-target
+accuracy; tokens; latency; and cost per email and per accepted task.
+
+TODO(data): ablation runs (#75)
 
 ## 5. Results & Discussion
 

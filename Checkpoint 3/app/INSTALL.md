@@ -173,6 +173,35 @@ Sign-in and connecting Gmail work without this; only step 7 needs it.
 - In Testing mode, Google lets only listed test users sign in or connect, and Gmail grants expire after seven days. Reconnect Gmail when that happens.
 - To stop testing, remove the app's access on your Google account's **Third-party apps & services** page, or delete the two projects.
 
+### 5.7a Optional: add Calendar to the Gmail project
+
+Calendar is optional. It is off unless the backend has `ENABLE_CALENDAR_EVENTS=true` and the web build has `VITE_CALENDAR_EVENTS_ENABLED=true`; without both, tasks offer only the calendar-file download. Per [the backend guide](supabase/README.md), hosted has had the endpoint deployed with `ENABLE_CALENDAR_EVENTS` set since November 16, but the production web build does not offer Calendar, so the live site has no Calendar events. The [Google setup guide](supabase/GOOGLE_AUTH.md) describes hosted Calendar as switched off. Do this only if you turn Calendar events on.
+
+1. In the **Gmail project**, open **APIs & Services > Library**, search for **Google Calendar API** and choose **Enable**. The Gmail client is reused; no second client is needed. Source: [GOOGLE_AUTH.md](supabase/GOOGLE_AUTH.md) says to enable the Calendar API in this project; the code calls `https://www.googleapis.com/calendar/v3/calendars/primary/events` (`supabase/functions/_shared/calendar-event.mjs:5`).
+2. Under **Data Access**, also add `https://www.googleapis.com/auth/calendar.events.owned`. The app requests this scope only when the user ticks Calendar (`supabase/functions/_shared/google-connection.mjs:5`, `:78`). Step 4 of 5.3 does not add this scope. A user who connected Gmail without Calendar authorizes it later through the app's separate Calendar connect action (`google-connection.mjs:233`); until then Calendar requests fail with `GOOGLE_CALENDAR_SCOPE_REQUIRED` ([Calendar behavior](../docs/calendar-behavior.md)).
+3. Set `ENABLE_CALENDAR_EVENTS=true` in `supabase/functions/.env`, apply migration `20261113000000_calendar_events`, and set `VITE_CALENDAR_EVENTS_ENABLED=true` in `web/.env`.
+4. Whether Google's consent-screen verification state for `calendar.events.owned` matters in Testing mode is (unverified); no committed doc says.
+
+### 5.7b Checklist: what the app needs from Google Cloud
+
+This restates 5.1 to 5.7a in one place. Variable names only; values stay in private `.env` files.
+
+| Need | Detail | Source |
+| --- | --- | --- |
+| APIs, sign-in project | None to enable; sign-in uses OAuth only | 5.1 above |
+| APIs, Gmail project | Gmail API; Google Calendar API only if Calendar is on | 5.3, 5.7a |
+| Consent screen | **External**, publishing status **Testing**, your test account listed as a test user in both projects | 5.1, 5.3 (docs record Testing mode as a decision; see `Checkpoint 3/docs/safety_privacy.md`, "Gaps from production practice") |
+| Sign-in scopes | `openid`, `userinfo.email`, `userinfo.profile` | 5.1 |
+| Gmail scopes | `openid`, `userinfo.email`, `gmail.readonly`; plus `calendar.events.owned` for Calendar | 5.3, 5.7a; code `_shared/google-connection.mjs:4-5` |
+| Sign-in redirect URI | Local: `http://127.0.0.1:54321/auth/v1/callback`. Hosted: `https://<your-project-ref>.supabase.co/auth/v1/callback` (unverified; this is Supabase's standard Auth callback pattern, not stated in a committed doc) | 5.2 |
+| Gmail redirect URI | Local: `http://127.0.0.1:54321/functions/v1/google_callback`. Hosted: `https://<your-project-ref>.supabase.co/functions/v1/google_callback` (unverified pattern) | 5.4 |
+| Authorized JavaScript origins | None | 5.2 |
+| Sign-in client values | `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID` and `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET`, held by Supabase Auth (`supabase/.env` locally; hosted Auth provider settings, unverified) | 5.2 |
+| Gmail client values | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, held by Edge Functions (`supabase/functions/.env` locally; Supabase secrets when hosted, unverified) | 5.4 |
+| Other Edge Function settings | `GOOGLE_CALLBACK_URL`, `GOOGLE_RETURN_URL`, `APP_ORIGINS`, `GOOGLE_TOKEN_KEYS`, `GOOGLE_TOKEN_ACTIVE_KEY`, `ENABLE_GOOGLE_CONNECTION`, `GEMINI_API_KEY` | 5.5, 5.6 |
+| Web app | Only `VITE_*` names (for example `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`). No Google secret or key belongs in the web app | 5.6, Hosted deployment |
+| Known limit | Testing-mode Gmail grants expire after seven days | 5.7 |
+
 ## 6. Run the app
 
 First check what is already using the ports:

@@ -16,7 +16,7 @@ git -C "C:\Users\mzhen\Desktop\School\IS492\IS-492-Project" status -sb
 git -C "C:\Users\mzhen\Desktop\School\IS492\IS-492-Project" log --oneline -3
 gh pr view 148 --repo saniashah012/InboxToTask --json state,mergeable,reviewDecision
 ```
-Expect branch `mzheng/study-click-log` at `734af78`. The only uncommitted changes should be `Checkpoint 3/app/web/src/RealDashboard.tsx` and `real-dashboard.css`, plus `.claude/`.
+Expect branch `mzheng/study-click-log` at the Dec 3 "Gmail checks in the study reset" commit, pushed (after the browser-profile docs and the Waiting-for change). The only uncommitted changes should be untracked `.claude/` drafts.
 
 ### Status
 - [x] Click log built, tested and reviewed (Fable, read-only); review fixes applied
@@ -71,3 +71,6 @@ Expect branch `mzheng/study-click-log` at `734af78`. The only uncommitted change
 - The in-class sessions are the pilot; keep their data out of the results.
 - Pre-existing trailing whitespace at `Inbox_B_Email_Packet.md:101` and `inbox_b/emails/09-…md:9` (not introduced here).
 - Scratch scripts (`redate.py`, `align_*.py`) live in the old session's scratchpad and may be gone. Rerunning the redate isn't needed.
+
+### Open on Dec 3: this branch and `main` disagree
+PR #148 is merged, and `main` has since taken #153 and #154 (Dec 2, 21:16 and 21:20), which this branch does not contain. #154 keeps setup saved between participants and uses Guest windows. This branch's Dec 2 21:53 commit uses a Chrome profile per study account and still says "Clear settings and run setup again". Both edit `task_script.md`, `protocol.md` and `resend_cleanup.md`, so merging needs the user to choose. The likely result is Chrome profiles together with saved setup. The Dec 3 Gmail checks don't depend on either approach.

@@ -281,9 +281,44 @@ export function endStudySession() {
   active = null
 }
 
-function record(kind: StudyEventKind, target: Partial<StudyTarget> | null) {
-  if (!active || !store) return
-  if (!appendEvent(store, active, kind, target, new Date())) failed = true
+function record(kind: StudyEventKind, target: Partial<StudyTarget> | null): boolean {
+  if (!active || !store) return false
+  if (appendEvent(store, active, kind, target, new Date())) return true
+  failed = true
+  return false
+}
+
+let markTimer: ReturnType<typeof setTimeout> | undefined
+
+// Brief corner badge after F9 so the facilitator can see the mark was saved. Plain
+// DOM, since the listener runs outside React. It takes no clicks and is hidden from
+// screen readers so it does not interrupt the participant.
+function showMarkBadge(saved: boolean) {
+  try {
+    let badge = document.getElementById("study-mark-badge")
+    if (!badge) {
+      badge = document.createElement("div")
+      badge.id = "study-mark-badge"
+      badge.setAttribute("aria-hidden", "true")
+      badge.setAttribute("data-study-log-ignore", "")
+      Object.assign(badge.style, {
+        position: "fixed", right: "12px", bottom: "12px", zIndex: "2147483647", pointerEvents: "none",
+        padding: "6px 10px", borderRadius: "6px", font: "600 13px/1.2 system-ui, sans-serif",
+        color: "#fff", boxShadow: "0 2px 8px rgba(0,0,0,.25)", transition: "opacity .2s",
+      })
+      document.body.appendChild(badge)
+    }
+    const marks = store ? loadEvents(store).filter((e) => e.kind === "mark").length : 0
+    // Marks alternate: odd presses are a "Begin", even presses the matching stop.
+    const starting = marks % 2 === 1
+    const task = Math.ceil(marks / 2)
+    badge.textContent = !saved ? "Mark NOT saved: download the log now"
+      : starting ? `● Task ${task} started (mark ${marks})` : `■ Task ${task} ended (mark ${marks})`
+    badge.style.background = !saved ? "#b42318" : starting ? "#1f7a3a" : "#344054"
+    badge.style.opacity = "1"
+    clearTimeout(markTimer)
+    markTimer = setTimeout(() => { if (badge) badge.style.opacity = "0" }, saved ? 2500 : 5000)
+  } catch { /* the badge is a convenience; the mark itself is already handled */ }
 }
 
 // Called once before React mounts. Without a stored or requested session it does
@@ -321,7 +356,7 @@ export function installStudyLog(): StudySession | null {
       // Facilitator mark at each "Begin" and stop, so task times can be read from the
       // log. F9 has no default action in Chrome or Edge.
       event.preventDefault()
-      record("mark", { label: "facilitator mark" })
+      showMarkBadge(record("mark", { label: "facilitator mark" }))
     } else if (event.ctrlKey && event.shiftKey && !event.altKey && event.key.toLowerCase() === "l") {
       event.preventDefault()
       downloadStudyLog()

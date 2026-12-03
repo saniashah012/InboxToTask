@@ -9,7 +9,7 @@
 .rd-sort-note { color:var(--muted); font-size:.85rem; }
 .rd-wording { color:var(--muted); font-size:.8rem; font-style:italic; overflow-wrap:anywhere; }
 .rd-waiting-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
-.waiting-row.rd-resolved { opacity:.65; }
+.waiting-row.rd-resolved h3 { color:var(--muted, #6b7280); }
 .rd-change-table { width:100%; border-collapse:collapse; margin:12px 0; font-size:.9rem; }
 .rd-change-table th, .rd-change-table td { text-align:left; vertical-align:top; padding:8px; border-bottom:1px solid var(--soft-line); overflow-wrap:anywhere; }
 .rd-change-table thead th { color:var(--muted); font-weight:600; }

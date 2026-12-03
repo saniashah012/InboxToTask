@@ -81,6 +81,10 @@ Calendar's `20261113000000_calendar_events.sql` (`20261106020000` on Sania's bra
 since November 16 and sorts after every earlier migration. It was applied on hosted on November 16, with Calendar switched off. It redefines `google_connection_service`, so review that
 against the Gmail flow before applying it.
 
+## CP4 questionnaire scoring — December 2, 2026
+
+Issue #98 implementation is on `huat2-dev/questionnaire-score-98`; PR review by its assigned reviewer is still required before merge. The Node script and CSV schema are documented in [`Checkpoint 3/app/study/README.md`](<Checkpoint 3/app/study/README.md>), with the chart-ready JSON format described there. Six targeted tests pass; no participant response data has been processed. See the matching entry in [`Checkpoint 3/CURRENT_STATE.md`](<Checkpoint 3/CURRENT_STATE.md>).
+
 ## Local runtime
 - All nine migrations above are applied locally without reset. Calendar's was not then; it was
   applied to the local stack on November 15 (see [current state](<Checkpoint 3/CURRENT_STATE.md>)).

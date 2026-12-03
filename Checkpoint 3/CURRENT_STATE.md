@@ -1,5 +1,14 @@
 # Current implementation and verification state
 
+## December 2, 2026: questionnaire scoring script (#98)
+
+Branch `huat2-dev/questionnaire-score-98`.
+
+- Added [`score-questionnaire.mjs`](app/study/score-questionnaire.mjs), which reads a coded, one-row-per-participant CSV and writes a chart-ready JSON summary. It calculates the protocol's UMUX-Lite mean on the 1–7 scale, Likert distributions, and paired Gmail versus InboxToTask differences for satisfaction, organization, and mental effort. Missing responses remain missing; non-coded IDs and out-of-range values are rejected. Unknown columns, including open-text responses, are omitted from the output.
+- Added input/scoring instructions in [`app/study/README.md`](app/study/README.md), a dedicated npm test command, and hand-calculated coverage in [`tests/score-questionnaire.test.mjs`](tests/score-questionnaire.test.mjs).
+- **Verified:** `npm run test:study-questionnaire` (6 passed); CLI smoke run with synthetic data wrote the expected 5.5 UMUX mean and 71.65 transformed score; `git diff --check` clean.
+- No real participant data was used. The script has not been run on study responses. This branch has not yet been reviewed or merged.
+
 Updated the evening of November 12, 2026 (Central), after the CP4 study release: PRs #103–#111
 and #35 merged to `main` (latest `6ae3356`), with hosted migrations and function deploys
 recorded in [November 12](#november-12-2026-cp4-study-release) below. Older sections keep their

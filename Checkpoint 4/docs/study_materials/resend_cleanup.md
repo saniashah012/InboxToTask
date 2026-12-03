@@ -16,7 +16,7 @@ Do this once per study account, in the order below, all in the InboxToTask app. 
 
 ## Steps for each study account
 
-Sign in to the study account in a new Guest or private window, and open InboxToTask.
+Use the study account's own Chrome profile (see "Browser profiles" in the task script), and open InboxToTask.
 
 1. **Write down what is there.** Note the counts shown for Suggestions, Active, Completed, Dismissed, Passive communication and Waiting for, and take a screenshot. Leave settings as they are for now.
 

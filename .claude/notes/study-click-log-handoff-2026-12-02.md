@@ -16,7 +16,7 @@ git -C "C:\Users\mzhen\Desktop\School\IS492\IS-492-Project" status -sb
 git -C "C:\Users\mzhen\Desktop\School\IS492\IS-492-Project" log --oneline -3
 gh pr view 148 --repo saniashah012/InboxToTask --json state,mergeable,reviewDecision
 ```
-Expect branch `mzheng/study-click-log` at `734af78`. The only uncommitted changes should be `Checkpoint 3/app/web/src/RealDashboard.tsx` and `real-dashboard.css`, plus `.claude/`.
+Expect branch `mzheng/study-click-log` one commit past `5349863` (browser-profile docs and the Waiting-for change, not pushed). The only uncommitted changes should be untracked `.claude/` drafts.
 
 ### Status
 - [x] Click log built, tested and reviewed (Fable, read-only); review fixes applied

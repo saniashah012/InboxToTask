@@ -73,10 +73,100 @@ compares human-only, AI-only and hybrid conditions.
 
 ## 3. Methodology
 
-TODO (~800 words): system architecture, where the model does and does not act, prompts,
-pipeline, permission model and human review. Explain why there is no vector store or
-autonomous agent, and describe only what was actually deployed and evaluated.
+### 3.1 Architecture
 
+InboxToTask is a React web application backed by a Supabase project, which provides Google
+sign-in, a Postgres database for settings, suggestions and tasks, and Edge Functions that
+connect Gmail, run scans and write Calendar events. SQL functions in the database handle scan
+leases, budgets and saved results, so every caller passes the same checks. The model is Google
+Gemini. The settings file names `gemini-3.8-flash` with a low thinking level, one attempt per
+model call and an 8,192-token output limit; it calls these initial settings, not tuned for
+accuracy. An environment variable can override the model name. Figure 1 shows the components.
+
+TODO(verify): whether the hosted project sets `GEMINI_MODEL`; the code allows it and the deployment records do not say.
+
+Figure 1 (architecture) is added in task 4.
+
+### 3.2 From Gmail to a pending suggestion
+
+A scan starts on the user's request or from an automatic check (Section 3.7). The database
+refuses it without consent, while paused, or within 30 seconds of the last start. The first scan
+covers seven days; later scans overlap the previous one by five minutes. Backend code applies
+the user's rules before any model call: the source must be permitted, an email whose subject or
+body contains a private-topic word is skipped, and if topics to check are saved, an email with
+none of their words is skipped. A passing email is cleaned and given earlier messages from its
+thread as context, by default at most five, under 90 days old and 24,000 characters in total.
+Each must pass the source and private-topic checks; omissions, except by age, add a visible
+warning. A batch handles at most 200 candidates in 90 seconds and saves the rest for the next
+check. Each email gets at most one model call, and the validated result is saved as a pending
+suggestion.
+
+### 3.3 What the model decides and what it never does
+
+The model fills in one JSON object per email: Actionable or Passive, the tasks the user owes
+with owner, deadline and requirements, what others owe the user (Waiting for), follow-ups,
+proposed edits or cancellations of existing tasks, and whether each item matches the user's
+topics. Every item quotes evidence from the email. The model never acts on its output. Gmail
+access is read-only, and no code sends, modifies or drafts mail. Only the user's approval
+creates a task. The one Calendar write is a separate function the user starts for a single task.
+The Gemini request declares no tools.
+
+### 3.4 Prompt and output validation
+
+The system prompt opens by declaring email text, subjects, addresses and quoted instructions
+untrusted data, never instructions. It tells the model to leave a proposed change's target empty
+and state an uncertainty when the matching task is unclear. The email, its context and the
+user's candidate tasks are sent as one JSON payload with a fixed response schema. The backend
+re-checks the output against a strict schema, rejects evidence quotes not found in the source
+email, and rejects unsupported follow-ups. Failing output is not saved; the email is retried on
+later checks, up to three attempts. The backend adds its own warning when a suggestion mentions
+passwords, payments, gift cards or bank details, and flags results with warnings, uncertainties,
+missing deadlines or untargeted changes for closer review.
+
+### 3.5 Permissions and consent
+
+Connecting asks Google only for identity and read-only Gmail access; Calendar access is
+requested separately. The app stores tokens encrypted. Consent is a separate step: a new account
+starts without consent and paused, and no scan runs until the user accepts the disclosure. No
+table stores full email bodies. The app keeps sender, subject, the structured result and
+evidence quotes of up to 600 characters, which expire after 30 days.
+
+### 3.6 Human review
+
+Suggestions are stored as pending and become tasks only when the user approves them. The user
+can edit a suggestion or restore its scanned values, dismiss or restore it, and complete a task.
+Each move can be undone. A Passive email can be turned into a task by hand. When the model
+cannot tell which task a proposed change belongs to, the user picks the task or dismisses the
+change. The user marks Waiting-for items resolved.
+
+### 3.7 Automatic checks while the app is open
+
+Automatic checks are off by default and run in the browser only while the app is open: on
+opening, then 60 seconds after the last check finished, or sooner while a backlog remains. The
+database has no scheduled job and scanning requires a signed-in user, so nothing runs with the
+app closed.
+
+### 3.8 Calendar
+
+Calendar code exists behind two switches, in the backend and the web build, and both must be on;
+otherwise the dashboard offers only a calendar file download. The team's deployment records, not
+the code, show the backend switch set on November 16 but the production web switch unset and the
+Calendar API not set up in Google Cloud, so the live site does not offer Calendar events.
+
+### 3.9 Usage limits
+
+Each user has a daily budget of 50 model requests, adjustable from 1 to 100, and 200,000 tokens.
+All users share three requests per minute per model. A scan batch makes at most three model
+calls and refuses a request over 60,000 characters, or over 150,000 bytes with reserved output.
+
+### 3.10 What is not built, and why
+
+The code has no vector store, no tool-calling agent and no step that removes personal
+information before an email reaches the model; we searched the code for each. The team's CP4
+plan gives the reasons. Exact lookup of earlier messages in the same thread replaces retrieval.
+Having no tools limits what an instruction hidden in an email could do. Data minimization
+replaces sanitization: rules and private topics decide what is sent, and only short, expiring
+excerpts are stored. The effect of these choices was not measured.
 ## 4. Evaluation Design
 
 TODO (~600 words): protocol, participants and datasets, baselines (human-only, AI-only,

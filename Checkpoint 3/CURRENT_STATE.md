@@ -1105,3 +1105,14 @@ Branch `mzheng/study-log-check` (this record only). Done by a Claude session at 
 - **Real download in Chrome (about 9:13 PM):** Matthew opened production in Chrome with `?study=P98&inbox=A` (a test ID), signed in as study account A, and downloaded from Settings › Study log. `P98-A-2026-12-02.csv` was saved to disk with the header and 6 rows: load, the account menu (expanded=false/true/false), Settings, and Study log. Screen, tab path, control and state were filled in; the download click itself was not logged. The name uses the local date (Dec 2) while row times are UTC (Dec 3), as designed.
   - **Not confirmed:** whether it was a Guest window. There was a single load row and the dashboard appeared 2 seconds later, so the account was already signed in when the study link opened. If it was a normal profile, the P98 session stays on in that browser until End study session.
   - **No F9 mark in the file:** F9 was either not pressed or not received. Check it once in the study browser before the first participant; on some laptops F9 needs the Fn key.
+
+### Study procedure docs brought in line — December 2 (night, Central)
+
+Branch `mzheng/study-procedure-sync`, docs only, at Matthew's request in chat. No code, migration or hosted setting changed.
+
+- **Protocol (`protocol.md`):**
+  - Session setup now says setup stays saved, so there is no fresh initial scan; check the dashboard counts and compare the starting suggestions.
+  - The click-log bullet adds a one-time F9 check on the study computer (Fn+F9 on some laptops), done with a test link and Ctrl+Shift+L.
+  - Reset step 5 now says to close every Guest or private window, including any opened for Gmail or Calendar.
+- **Facilitator script (`task_script.md`):** the same F9 check added to the click-log setup.
+- **One-time cleanup (`resend_cleanup.md`):** step 6 now says the account waits at setup only until the new emails are sent, then setup is saved and never cleared between participants.

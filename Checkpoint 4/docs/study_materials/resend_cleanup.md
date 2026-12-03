@@ -42,7 +42,7 @@ Sign in to the study account in a new Guest or private window, and open InboxToT
    - Gmail's inbox has none of the old study emails.
    - Calendar has no study events.
 
-   Then **Clear settings and run setup again** once more, so the account is left at setup.
+   Then **Clear settings and run setup again** once more, so the account waits at setup until the new emails are sent. After the send, run setup once with the scripted values and keep it saved (see "After both accounts are clean"); never clear it between participants.
 
 7. **Log it.** In the private session log, record the account (A or B), the date and time, who did it, the counts from step 1, and anything refused or unexpected. Then update [current state](<../../../Checkpoint 3/CURRENT_STATE.md>) in the next commit, as the repository rules require for changes made to the hosted project.
 

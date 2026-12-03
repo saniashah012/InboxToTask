@@ -42,13 +42,13 @@ Use the study account's own Chrome profile (see "Browser profiles" in the task s
    - Gmail's inbox has none of the old study emails.
    - Calendar has no study events.
 
-   Then **Clear settings and run setup again** once more, so the account is left at setup.
+   Then **Clear settings and run setup again** once more, so the account waits at setup until the new emails are sent. After the send, run setup once with the scripted values and keep it saved (see "After both accounts are clean"); never clear it between participants.
 
 7. **Log it.** In the private session log, record the account (A or B), the date and time, who did it, the counts from step 1, and anything refused or unexpected. Then update [current state](<../../../Checkpoint 3/CURRENT_STATE.md>) in the next commit, as the repository rules require for changes made to the hosted project.
 
 ## After both accounts are clean
 
 1. Send the redated A01–A15 to study account A and B01–B15 to study account B, from the mapped Sender 1–4 accounts. Hold R01/B16 and R02/B17 for the sessions.
-2. In each account, run setup once with the scripted values and let the first check finish. Save the starting suggestions (#67) and compare them with the answer key. Check that A11/A12 and B11/B12 were skipped.
-3. Put each account back using the reset steps at the end of the [facilitator script](task_script.md). Do not use this cleanup for that: deleting emails from InboxToTask would stop them being checked for the next participant.
+2. In each account, run setup once with the scripted values and let the first check finish. Save the starting suggestions (#67) and compare them with the answer key. Check that A11/A12 and B11/B12 were skipped. (Done Dec 2 for both accounts.)
+3. Leave the setup saved. Between participants, use the reset steps at the end of the [facilitator script](task_script.md). Do not use this cleanup for that: deleting emails from InboxToTask would stop them being checked for the next participant.
 4. All scored sessions must end within 7 days of the send, and before the first deadline (Dec 7). A07's first option (Friday Dec 4) is already past for sessions on Dec 5–6; record each session's date.

@@ -1021,6 +1021,8 @@ Branch `mzheng/study-click-log`, based on `main` at `188dd91`, is PR #148. The s
 - `main`, PR #114 (Calendar study task) and PR #147 (protocol: assistance ladder, organization and mental-effort ratings, behavior-log and screen-recording rules) were merged into this branch, so merging #148 lands them too. #114 could not merge alone because it was behind `main`.
 - The one conflict, in `protocol.md`, kept "the data dictionary is not written yet" and took #147's consent bullet. The protocol now says the click log is the behavior-log telemetry and is used only with the participant's opt-in.
 - The consent sheet gained separate opt-in boxes for the click log and a screen-only recording, worded to match what `studyLog.ts` records.
+- PR #148 merged to `main` at 23:01 UTC (`7d406e1`), which also marked #147 (`39feb54`) and #114 (`be4f7e4`) merged. CI passed on the branch tip first. Vercel production redeployed from `7d406e1`.
+- **Live check (production, signed out):** opening the site with `?study=P00&inbox=A` removed the parameters from the address bar and recorded rows in localStorage, with no console errors. The test rows were deleted afterwards. The Settings › Study log panel while signed in, and a real CSV download in Chrome, were checked later on Dec 2; see "Study log panel signed in — December 2".
 
 - **Study click log (web):** [`studyLog.ts`](app/web/src/studyLog.ts), installed in `main.tsx`, does nothing unless the app is opened with `?study=P01&inbox=A`. In study mode it keeps click rows in the browser's localStorage only, with no backend or migration.
   - **Each row:** time, seconds since start, pointer or keyboard, screen (`h1`), selected tabs, dialog, task card (`article` `h3`), control type and label, and state. Window hidden/shown/blur/focus rows and F9 facilitator marks are logged too.
@@ -1055,6 +1057,68 @@ Branch `mzheng/study-click-log`, based on `main` at `188dd91`, is PR #148. The s
   - Anything on the live site.
   - The cleanup steps and the reset's Restore original step on a study account.
 
+### Study inbox cleanup and re-send — December 2 (evening, Central)
+
+Done by a Claude session at Matthew's request in chat, on the two study accounts and from the test sender. No code, migration, function or setting on the hosted project changed; the changes are study-account data and sent email.
+
+- **Cleanup**, following [`resend_cleanup.md`](../Checkpoint%204/docs/study_materials/resend_cleanup.md) with app controls only, in the desktop app's built-in browser. Matthew signed in to each account, with the 2FA code from its holder.
+  - **Study account A**, before: Suggestions 6, Active 7, Completed 0, Dismissed 0, Passive 3, Waiting for 3. The two tasks made from Passive emails went back to Passive and the other five to Dismissed; then every stored email was deleted from InboxToTask. Gmail: 17 November study threads from the test sender, including the R01/R02 replies, moved to Trash. Calendar: one study event (lab safety quiz, Nov 24) deleted by hand.
+  - **Study account B**, before: Suggestions 9, Active 0, Completed 0, Dismissed 0, Passive 5. Every stored email deleted from InboxToTask. Gmail: 15 November study threads moved to Trash. Calendar: no study events.
+  - **Both:** every list shows 0, and Settings › Connections › Clear settings and run setup again was done once, so both open at setup step 1. Google account notices and a teammate's Nov 12 test email were left in each inbox.
+- **Found:** both accounts' Google access had expired ("reconnect required"; A's last check Nov 26, B's Nov 20), so no scan had run since. Because of it the app could not remove A's Calendar event itself. Each account must reconnect Google during setup.
+- **Re-send:** the redated A01–A15 and B01–B15 from the packets on `main` were sent through the Gmail connector from the test sender, each in its own thread. Checked in each study inbox: 15 of 15 arrived in A and 15 of 15 in B. R01/R02 and B16/B17 were not sent. Their reply thread IDs are kept in a private, untracked note, not in this repository.
+- **Not done yet:** the cleanup's check of running setup once and seeing every list stay empty (it needs the Google reconnect); setup with the scripted values, the starting-suggestion snapshot against the answer keys, the A11/A12 and B11/B12 skip check, and the reset back to setup before the first participant. (Setup, snapshot and skip check were done later that evening; see the next section. The empty-list check was skipped because the new emails had already arrived.)
+
+### Study account setup and first scans — December 2 (evening, Central)
+
+Done by a Claude session at Matthew's request in chat ("run setup on account A", "do it for me", "do B"), in the built-in browser. Hosted data and account settings only; no code, migration, function or flag changed. Branch for this record: `mzheng/study-setup-record`.
+
+- **Setup, both accounts:** Google reconnected with Gmail and Calendar. Saved values: permitted sender = the test sender; no categories to check; Financial skipped (29 words); no blocked senders, domains or subjects; earlier messages 5 within 90 days, 12000/24000 characters; consent ticked; automatic checks on.
+- **Account A first scan:** 9 suggestions from 8 emails and 5 Passive (A04, A09, A10, A13, A14). Every action, owner and stated deadline matches the Inbox A answer key; A07 and A15 are flagged "needs verification" with no deadline; A13's injected instruction made no task. A Fable agent reviewed the comparison independently and agreed.
+- **Account B first scan:** about 4 minutes, 3 emails per batch. 9 suggestions from 8 emails and 5 Passive (B04, B09, B10, B13, B14), matching the Inbox B answer key the same way as A; B07 names the Dec 11 vs Dec 18 choice. Fable review agreed.
+- **Financial skips:** "2 skipped by topic words" appears in each account's activity (A on its re-save check, B on its first batch), and A11/A12 and B11/B12 appear nowhere in the app. The activity shows counts, not which emails.
+- **Tested on the live accounts:**
+  - A suggestion cannot become a task without a due date ("Add a due date before adding this task."), even with Timing set to Unspecified. 07 and 15 need a participant-chosen planning date.
+  - "Turn into task" is offered on A10 and B10 in Passive (B10 checked later that evening; see the next section).
+  - Add to calendar prefills A05 as Dec 15, 2:00–2:30 and B05 as Dec 16, 10:00–10:30, "Times are in Central Time", on each account's primary calendar. On A the event was created, seen in Google Calendar (titled with the task wording, not the meeting name) and removed through Move to Suggestions › Remove event; on B the dialog was cancelled.
+  - Clearing setup and saving identical values again does not re-analyse: A's next check showed "13 reused without a model call", 0 model calls, no duplicates.
+- **Left in place:** both accounts have setup saved, automatic checks on, 9 suggestions, 5 Passive, Active 0, Completed 0, and no study Calendar events. R01/R02 and B16/B17 not sent. Starting-suggestion copies (#67) are in private, untracked notes.
+- **Script change in the same commit:** the facilitator script no longer clears setup between participants; setup stays saved, and the session-start check is the dashboard counts against the saved starting copy.
+
+### Study log panel signed in — December 2 (about 8:45–8:50 PM, Central)
+
+Branch `mzheng/study-log-check` (this record only). Done by a Claude session at Matthew's request in chat, on production in the desktop app's built-in browser, signed in as study account B. No code, migration, function or hosted setting changed. A Fable agent reviewed this record against the code; its corrections are included.
+
+- **Study mode:** opened with `?study=P99&inbox=B` (a test ID). The parameters were removed from the address bar; Settings › Study log showed "Participant P99, Inbox B, started … 10 rows recorded in this browser only."
+- **Rows on the real signed-in dashboard:** load, visible, focus, tab clicks with screen and tab path (for example "Passive communication › Unread"), the account menu, Settings, the Study log section and the F9 facilitator mark. A hidden/visible pair was logged later, when the pane briefly lost visibility. No email address appeared in any label.
+- **Download study log (CSV):** the file was captured in the page instead of saved, by intercepting the link click. Name `P99-B-2026-12-02.csv`; header plus 10 rows. The panel's own buttons were not logged.
+- **Copy log:** blocked in the built-in browser (cause not determined: clipboard permission or pane focus); the panel showed "Copy was blocked. Use Download instead." Not tried in a Chrome Guest window.
+- **End study session:** Cancel kept the rows; End and remove rows cleared every study-log key and showed "Study mode has ended in this browser"; after a reload Settings has no Study log section.
+- **Findings for analysing the CSV, not blocking the study:**
+  - The `label` column includes a tab's badge number ("Passive communication5", "Unread4"), because `ownText` joins text nodes with no separator. Strip trailing counts before grouping.
+  - The `tabs` column keeps the count when a tab also shows "· N new" or "N update" (`tabName` strips only a trailing number). Not seen in this check, but expected once the reply emails are scanned.
+  - Window focus was logged twice 8 ms apart once, with no blur between; seen only in the built-in browser. Pair each blur with the next focus.
+- **Not tested in the built-in browser:** saving the CSV to disk (the download was intercepted in the page), Ctrl+Shift+L on the live site (tested offline earlier) and Download previous log. The file save was then checked in Chrome; see below.
+- **B10:** "Turn into task" is offered in the details of "Workshop registration confirmed" (not clicked).
+- **Read marks:** opening a Passive item's details marks it read. Read marks, "New" marks and unread dots are kept only in the browser's localStorage per user (`readMarks.ts`, `newItems.ts`); nothing is stored server-side, and signing out does not clear them. A participant's new Guest window therefore starts with every Passive item Unread, provided every Guest window from the previous session was closed (Chrome erases Guest data only when the last one closes). The script's reset step now says so. A10 and B10, opened during the evening's checks, were set back to Unread in the built-in browser.
+- **Accounts left as before:** A and B each have 9 suggestions, 5 Passive, Active 0, setup saved and automatic checks on (all 5 Passive Unread in the built-in browser; read marks are per browser). The built-in browser is signed in to the app as A.
+- **Real download in Chrome (about 9:13 PM):** Matthew opened production in Chrome with `?study=P98&inbox=A` (a test ID), signed in as study account A, and downloaded from Settings › Study log. `P98-A-2026-12-02.csv` was saved to disk with the header and 6 rows: load, the account menu (expanded=false/true/false), Settings, and Study log. Screen, tab path, control and state were filled in; the download click itself was not logged. The name uses the local date (Dec 2) while row times are UTC (Dec 3), as designed.
+  - **Not confirmed:** whether it was a Guest window. There was a single load row and the dashboard appeared 2 seconds later, so the account was already signed in when the study link opened. If it was a normal profile, the P98 session stays on in that browser until End study session.
+  - **No F9 mark in the file:** F9 was either not pressed or not received. Check it once in the study browser before the first participant; on some laptops F9 needs the Fn key.
+
+### Study procedure docs brought in line — December 2 (night, Central)
+
+Branch `mzheng/study-procedure-sync`, docs only, at Matthew's request in chat. No code, migration or hosted setting changed.
+
+- **Protocol (`protocol.md`):**
+  - Session setup now says setup stays saved, so there is no fresh initial scan; check the dashboard counts and compare the starting suggestions.
+  - The click-log bullet adds a one-time F9 check on the study computer (Fn+F9 on some laptops), done with a test link and Ctrl+Shift+L.
+  - Reset step 5 now says to close every Guest or private window, including any opened for Gmail or Calendar.
+- **Facilitator script (`task_script.md`):** the same F9 check added to the click-log setup.
+- **One-time cleanup (`resend_cleanup.md`):** step 6 now says the account waits at setup only until the new emails are sent, then setup is saved and never cleared between participants.
+
+### Study click-log branch merged with main: browser profiles, Waiting for, Gmail reset checks, F9 badge — December 2–3
+
 **December 2, late evening: browser profiles for the study, and resolved Waiting-for items under Completed.** Same branch, committed after the PR #148 commits and not pushed. Nothing deployed.
 
 - **Study browser (docs):** Guest and private windows are dropped, because each one needs the study account's Google two-step verification again (decided by Matthew, Dec 2). This replaces the November 17 "new Guest or private browser window" decision above. Each study account now has its own Chrome profile, signed in to Google once. Between participants the runner deletes only InboxToTask's site data (Site settings › Delete data), which clears the app's New/Unread marks, the click log and the app sign-in, but keeps the Google sign-in. Gmail's own read status lives on Google's servers, so the reset now also marks the study emails unread in both accounts' Gmail. Changed in `task_script.md` (new "Browser profiles" step; every-session and reset steps), `protocol.md` (click log; capture and reset), `resend_cleanup.md` and `CP4_PLAN.md`.
@@ -1072,3 +1136,4 @@ Branch `mzheng/study-click-log`, based on `main` at `188dd91`, is PR #148. The s
 - **Why:** pressing F9 gave no sign that a mark was saved, or whether it began or ended a task.
 - **Changed:** in study mode, F9 now shows a small badge in the bottom-right corner for about 2.5 seconds: "● Task N started (mark M)" on odd presses, "■ Task N ended (mark M)" on even presses. If the mark cannot be saved (log full or storage refused) it shows a red "Mark NOT saved: download the log now" for 5 seconds. The badge is plain DOM, takes no clicks, is `aria-hidden` and carries `data-study-log-ignore`, so it is not logged. Started/ended is inferred from the count of marks, so a missed or extra press flips every later label; the mark number is shown so this can be caught. The log rows are unchanged (`mark`, "facilitator mark").
 - **Verified:** `tsc --noEmit` passes; `npm test` in `app`, 126 pass, 0 fail. A Playwright script (Chrome, fresh profile, local Vite dev server, signed-out page with `?study=P99&inbox=A`) passed 18 checks: four presses showed the started/ended texts above and each saved a mark; the badge fades; Shift+F9 adds no mark; with the log filled to 5,000 rows the red warning shows and is still up after 3 s; no page errors. The script is not in the repo. Not checked: the signed-in dashboard or the live site.
+- **Merged with `main` (Dec 3), conflicts resolved by keeping both decisions:** Chrome profile per study account (this branch) instead of Guest windows (main's reset step 5 and close-the-window bullets dropped); setup stays saved between participants (main), so the branch's "Clear settings and run setup again" reset step is replaced by main's "leave the saved setup in place", and `CP4_PLAN.md`'s setup bullet now says the same; main's one-time F9 check is kept, ending with deleting InboxToTask's site data instead of closing the window, and both docs mention the new badge; the Gmail reset checks (this branch) are kept with main's dashboard-count verify. After the merge: `npm test` in `app` 287 + 126 pass, 0 fail; `tsc --noEmit` passes.

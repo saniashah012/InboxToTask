@@ -1,6 +1,6 @@
 # InboxToTask Gmail scanning handoff
 
-**December 4 ablation (#75):** On local branch `sania/issue-75-benchmark` (from `9000c20`, not pushed), the 225-call ablation ran and was adjudicated; results, adjudication record, charts and report §4.8/§5.4 drafts are committed there. The report is now over the 4,500-word limit and needs condensing. See the [current-state entry](<Checkpoint 3/CURRENT_STATE.md#ablation-benchmark-75--december-4-2026>).
+**December 4 ablation (#75):** On local branch `sania/issue-75-benchmark` (from `9000c20`, not pushed), the 225-call ablation ran and was adjudicated; results, adjudication record, charts and report §4.8/§5.4 drafts are committed there. The condensed benchmark text keeps the report body at 4,351 words excluding references and tables, but a whole-file count is 5,071; confirm which count the 4,500 limit uses. See the [current-state entry](<Checkpoint 3/CURRENT_STATE.md#ablation-benchmark-75--december-4-2026>).
 
 **December 4 survey update:** On branch `sania/cp4-fourth-survey-response`, based on fetched `origin/main` at `011d48e`, one new real post-task form response was added to the de-identified numeric summary (four distinct IDs total). The report and two questionnaire charts now use n=4 and UMUX-Lite mean/median 6.75/7; paired task-time data remain n=3. The report is 4,422 words. Raw free-text responses remain in Google Sheets. Chart tests (9), syntax, SVG XML and calculation checks passed; see [current state](<Checkpoint 3/CURRENT_STATE.md>). No merge or deployment.
 

@@ -239,7 +239,7 @@ reported. Only two valid pairs (P03, P05) remain, so they are reported individua
 
 ### 4.7 Pilot
 
-The in-class sessions are the pilot and are excluded from scored results ([protocol](study_materials/protocol.md)).
+The [protocol](study_materials/protocol.md) (analysis section) excludes pilot and in-class sessions from scored results.
 
 ### 4.8 Ablation benchmark
 
@@ -268,7 +268,7 @@ logs and questionnaire summary are committed. Saved lists have not been graded.
 | P05 | A | B | 6:00 | 3:00 timer; 4:32 log | 1:28–3:00 | 4/5 → 5/5 |
 | P07 | A | B | Missing | 3:57 (marks: about 8:35) | N/A | 2/5 → missing |
 
-P03 saved 5:51 (60.1%). P05's timer gave 3:00, but its log shows 4:32 of visible activity (first suggestion opened to last task added) around a seven-minute hidden-tab gap when the facilitator explained the Scan button; whether the timer paused is not recorded, so the saving lies between 1:28 and 3:00. P07's 3:57 matches no log interval. The sheet records no time limit or stop reason. Manual mark presses may be missing or extra; clicks and tab visibility are logged automatically. Satisfaction rose +3 (P03) and +1 (P05). P01 is unpaired (§4.3); its 2:10 ends before it acted at 3:59 on a suggestion it left pending by choice. List precision, recall and F1 remain unscored.
+P03 saved 5:51 (60.1%). P05's timer gave 3:00, but its log shows 4:32 of visible activity (first suggestion opened to last task added) around a seven-minute hidden-tab gap when, per facilitator notes, Scan was explained; whether the timer paused is not recorded, so the saving lies between 1:28 and 3:00. P07's 3:57 matches no log interval. The sheet records no time limit or stop reason. Manual mark presses may be missing or extra; clicks and tab visibility are logged automatically. Satisfaction rose +3 (P03) and +1 (P05). P01 is unpaired (§4.3); its 2:10 ends before it acted at 3:59 on a suggestion it left pending by choice. List precision, recall and F1 remain unscored.
 
 ### 5.2 Questionnaire and follow-up tasks
 

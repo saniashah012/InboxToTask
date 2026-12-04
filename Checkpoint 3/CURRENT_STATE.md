@@ -1384,3 +1384,8 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
   - Its §4.7 finding is wrong: `protocol.md` line 285 does exclude the in-class sessions.
   - Body: 4,495 words.
 - **Open question for Matthew:** were the four December 3 sessions the in-class sessions? If so, §4.7 (in-class sessions are the pilot and excluded) contradicts §5, which reports them.
+- **Review 13 (Fable, on f7d6f18): CHANGES NEEDED.** §5.4 recomputed exactly. Its only blocker is §4.7.
+  - §4.7 now attributes the pilot exclusion to the protocol's analysis section (`protocol.md` line 285: "Pilot and practice sessions, including the in-class sessions, are excluded from scored results").
+  - §5.1 attributes the Scan explanation to the facilitator notes.
+  - Body: 4,494 words.
+  - **Still blocks merging #169:** Matthew's answer on whether the four December 3 sessions were the in-class sessions. The question was sent through the review session.

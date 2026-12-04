@@ -7,20 +7,16 @@
 
 ## Abstract
 
-Requests, promises and deadlines arrive by email mixed in with everything else, and the reader
-has to find them and decide whose they are. InboxToTask is a web application that reads a
-user's filtered Gmail messages with a large language model (Gemini) and suggests tasks with an
-owner, a deadline and an evidence quote. Each suggestion stays pending until the user accepts
-it, and backend checks reject quotes that are not in the email. An optional Calendar step writes
-one event only when the user confirms it. We designed a within-subject usability study with two
-matched fictional inboxes. It compares task lists made by hand in Gmail with lists made by
-reviewing InboxToTask's suggestions, and scores the model's unreviewed suggestions as an AI-only
-baseline. By December 4, four participants had session records and all four had submitted the post-task
-questionnaire. In the three paired time records, the app round was faster by a median 5:51
-(60.1% within participant); paired process satisfaction improved by a median three points on
-the 1–5 scale. P01's log shows only eight Active tasks after its app round. Four questionnaire
-respondents averaged 6.75/7 on the protocol's UMUX-Lite items. Final list accuracy and verified Calendar
-outcomes remain unavailable.
+Requests, promises and deadlines arrive by email mixed in with everything else. InboxToTask is a
+web application that reads a user's filtered Gmail messages with a large language model (Gemini)
+and suggests tasks with an owner, a deadline and an evidence quote. Each suggestion stays pending
+until the user accepts it, backend checks reject quotes that are not in the email, and an optional
+Calendar step writes an event only on confirmation. A within-subject usability study with two
+matched fictional inboxes compares task lists made by hand in Gmail with lists made by reviewing
+the app's suggestions. Four participants had session records and returned the post-task
+questionnaire. In three paired time records the app round was faster by a median 5:51, and
+process satisfaction rose by a median three points on a 1–5 scale. UMUX-Lite averaged 6.75/7.
+List accuracy, the AI-only baseline and the ablation results remain unavailable.
 
 ## 1. Introduction
 
@@ -37,7 +33,7 @@ pending until a user accepts them.
 This report makes three contributions:
 
 1. A Gmail-connected, evidence-linked task suggestion system with human approval (§3).
-2. A counterbalanced study using matched fictional inboxes and an unreviewed AI baseline (§4).
+2. A within-subject study design using matched fictional inboxes and an unreviewed AI baseline (§4).
 3. An answer-key evaluation harness; it prepares inputs offline, while scoring model output
    requires a live run. Tests use fake Gmail and Google responses.
 
@@ -191,7 +187,9 @@ what the system can access.
 This is a small comparative usability study with a within-subject design. Each participant
 completes two conditions, each with a different one of two matched fictional inboxes, A and B.
 An eight-row assignment table crosses condition order with inbox, so each of the four
-combinations appears twice. The [study protocol](study_materials/protocol.md) gives the full
+combinations appears twice. The sessions run departed from it: P01 and P07 used the app on the
+inbox the table gives to Gmail, and all four IDs are Gmail-first rows, so order may be
+confounded with condition. The [study protocol](study_materials/protocol.md) gives the full
 procedure.
 
 In the human-only condition, the participant reads the inbox in Gmail and dictates each action.
@@ -238,7 +236,7 @@ decision, and source checks once per deliberate verification. Each error in the 
 snapshot is coded as caught, accepted or unresolved. Tasks 2 to 5 are coded as independent
 success, success with help, unsuccessful, or not applicable. Questionnaires collect a 1–5
 satisfaction rating after each Task 1, two exploratory 1–7 items on organization and mental
-effort, and UMUX-Lite once for InboxToTask. A post-task form repeats UMUX-Lite and an overall
+effort, and UMUX-Lite (Lewis et al., 2013) once for InboxToTask. A post-task form repeats UMUX-Lite and an overall
 satisfaction rating and adds four optional open questions (Appendix D). This study did not
 administer the ten SUS questions, so a SUS score cannot be calculated.
 
@@ -249,8 +247,7 @@ deadline accuracy, satisfaction and time, and report group medians with the indi
 differences, ties and timeouts. Faster time counts as better only alongside accuracy. Wilcoxon
 signed-rank tests on the paired scores were planned as exploratory, with an effect size
 reported. The currently available three complete time and satisfaction pairs support only
-descriptive comparisons; no significance test is reported. Even a completed five-to-eight-person
-sample would be evidence from a small study, not proof. Two teammates will code the interviews for trust, usefulness and friction, then
+descriptive comparisons; no significance test is reported. Two teammates will code the interviews for trust, usefulness and friction, then
 reconcile their codes.
 
 ### 4.7 Pilot
@@ -259,11 +256,11 @@ The in-class sessions are the pilot and are excluded from scored results.
 
 ### 4.8 Ablation benchmark
 
-Separately from the study, we varied one setting at a time on the 15 labeled held-out fictional
-emails, never used for tuning: the configured prompt versus one with few-shot examples, LOW
-versus MEDIUM thinking, and gemini-3.8-flash versus gemini-3.6-flash. Each variant runs three
-times (225 calls). No held-out case has earlier thread messages, so the message-only variant
-measures run-to-run noise, not context. Matches use provisional title scoring, adjudicated by
+Separately from the study, five variants run on the 15 labeled held-out fictional emails, never
+used for tuning: the configured baseline, a few-shot prompt, MEDIUM rather than LOW thinking,
+gemini-3.6-flash rather than gemini-3.8-flash, and message-only input. Each runs three times
+(225 calls). No held-out case has earlier thread messages, so message-only measures run-to-run
+noise, not context. Matches use provisional title scoring, adjudicated by
 hand. We report precision, recall, F1, deadline and owner accuracy, failed calls, tokens,
 latency and estimated cost. Results were still running at this version.
 
@@ -272,6 +269,8 @@ latency and estimated cost. Results were still running at this version.
 The December 3 records include four sessions, three complete paired Task 1 times
 and ratings, four post-task forms received by December 4, and app logs for P01, P03, P05
 and P07. The complete saved lists and starting-suggestion snapshots have not been graded.
+Times and ratings come from the facilitator's private recording sheet; only the click logs and
+questionnaire summary are committed.
 
 ### 5.1 Task-list preparation
 
@@ -288,9 +287,7 @@ satisfaction gains were +3, +3 and +1 points (median +3). P07's app round took 3
 without a Gmail time, it has no paired saving. P01's log shows eight Active tasks after its
 app round, with one starting suggestion still pending. Its 2:10 time therefore does not
 represent a completed nine-task list. The other logs support nine moves, but counts do not
-establish correct actions, deadlines or conditions. P03's photographed Gmail list includes an
-informational gallery item and requires two-grader action and field adjudication against
-the emails visible during that round. Final precision, recall, F1, deadline accuracy
+establish correct actions, deadlines or conditions. Final precision, recall, F1, deadline accuracy
 and paired list-accuracy scores remain unavailable.
 
 ### 5.2 Questionnaire and follow-up tasks
@@ -298,9 +295,12 @@ and paired list-accuracy scores remain unavailable.
 Four questionnaire respondents had UMUX-Lite item means of 6.5 (two responses) and
 7 (two responses), giving a group mean and median of 6.75/7. All four gave 5/5
 overall app satisfaction and selected “Agree” on the separate organization/cognitive-load item.
-The [UMUX-Lite chart](figures/umux-lite.svg) and [rating distribution](figures/likert.svg)
-use the [de-identified score summary](study_materials/results/questionnaire-summary-2026-12-04.json).
-Paired organization and mental-effort ratings were not present in the available records. SUS was not administered and cannot be scored.
+Both charts use the [de-identified score summary](study_materials/results/questionnaire-summary-2026-12-04.json).
+Paired organization and mental-effort ratings were not present in the available records.
+
+![UMUX-Lite item means by respondent](figures/umux-lite.svg)
+
+![Distribution of post-task ratings](figures/likert.svg)
 
 P01's log shows approval of a proposed storyboard deadline edit; its saved value needs
 checking. The sheet reports 0:45 for this activity. P05's deadline update took 0:56,
@@ -310,15 +310,16 @@ the source and approved a deadline edit in 1:03, but the saved deadline and dupl
 state need verification. P07's 8:17 deadline row does not separate system waiting
 from handling. P01 clicked Add to Google Calendar and later saw Manage event; its log
 does not verify the saved event time. P01 inspected a later meeting-change proposal without
-approving it. P03's Calendar add was not checked in Google Calendar; P07 encountered
+approving it. P03 opened the event in Google Calendar three times; its link reads Dec 17,
+3:00–3:30 p.m., and the saved time is unchecked against the key. P07 encountered
 a disabled Save control. A verified Calendar success rate is unavailable.
 
 P03 and P05 completed and reopened a task (0:22/0:12 and 0:31/0:36,
 respectively). P07's reopening put the task in Suggestions rather than Active and
 did not meet that goal. P01 clicked Complete, but its log does not show reopening the task.
 For Task 5, P03 converted the assigned informational
-email into an Active task, with saved fields unverified. P05 converted a different
-Passive message from the assigned source; P07's log shows no requested conversion.
+email into an Active task, with saved fields unverified. P05 converted "Study center
+holiday hours", not the assigned email; P07's log shows no requested conversion.
 Form answers and notes describe difficulty finding Passive communication or Create
 Task, understanding Scan, locating updates across Active and Suggestions, and confirming saved changes. These are paraphrased
 observations, not reconciled interview themes.
@@ -338,11 +339,10 @@ This informal class study did not go through IRB review; the team used a consent
 The sheet identifies participants by an ID rather than a name, makes the click log, screen
 recording and exploration separate opt-ins, and keeps signed forms outside the repository.
 
-The protocol planned five to eight college students from outside the team (§4.3). The
-available analysis has only four session rows, three complete paired time and satisfaction
-records, and four post-task forms (§5). This convenience sample is too small for causal or
+With four sessions and three complete pairs (§5), against five to eight planned, this
+convenience sample is too small for causal or
 population claims and may not represent people with heavier email loads or less technical
-experience.
+experience. Order may also be confounded with condition (§4.2).
 
 Participants work only in fictional inboxes of 15 emails each and never connect their own
 Gmail. This protects privacy but does not test the volume, noise or personal content of
@@ -423,6 +423,10 @@ Kern, M., Ohly, S., Ďuranová, L., & Friedrichs, J. (2024). Drowning in emails:
 email classes and work stressors as antecedents of high email load and implications for
 well-being. *Frontiers in Psychology, 15*, Article 1439070.
 https://doi.org/10.3389/fpsyg.2024.1439070
+
+Lewis, J. R., Utesch, B. S., & Maher, D. E. (2013). UMUX-LITE: When there's no time for the SUS.
+In *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems* (pp. 2099–2102).
+Association for Computing Machinery. https://doi.org/10.1145/2470654.2481287
 
 Mitchell, M., Ghosh, A., & Passi, S. (2026). *AI agents push humans out of the loop*
 (arXiv:2608.23642). arXiv. https://doi.org/10.48550/arXiv.2608.23642

@@ -1199,3 +1199,25 @@ Branch `mzheng/final-report-loop` (from `main` at `011d48e`), worktree `.claude/
   - There is no LICENSE file (D6).
 - **Ablation:** running uncommitted in `.claude/worktrees/issue-75` (96 of 225 calls at 00:24 Central). No results are in the report.
 - **Not run:** tests, because only Markdown changed.
+- **Merged `main` at `9000c20`** (the fourth post-task survey response) into the branch at `24d0e37`. The report edits survived the merge. Both new `CURRENT_STATE` entries are kept.
+- **Rubric review 2 (Fable, at `24d0e37`): changes needed.** Text fixes made in this commit:
+  - The Abstract is cut to about 150 words, and it now says the AI-only baseline and the ablation results are unavailable.
+  - Contribution 2 no longer says "counterbalanced".
+  - §4.2 and §6.1 say the sessions departed from the assignment table. P01 and P07 used the app on the inbox the table gives to Gmail, and all four IDs are Gmail-first rows, so order may be confounded with condition.
+  - §4.5 cites UMUX-Lite (Lewis et al., 2013), with a matching reference entry.
+  - §4.8 names all five variants.
+  - §5 says the times and ratings come from the private recording sheet.
+  - The two questionnaire charts are embedded.
+  - The P03 Calendar sentence follows the log: the event was opened in Google Calendar three times, and the link reads Dec 17, 3:00–3:30 p.m.
+  - P05's Task 5 sentence names "Study center holiday hours", checked in the log.
+  - The untraceable photographed-list sentence and repeated text are cut.
+  - Whole file: about 4,470 words.
+- **Still blocking approval, needs data or Matthew:**
+  - Ablation results; the run is at 128 of 225 calls with network timeouts.
+  - Graded list accuracy and the AI-only baseline.
+  - A committed de-identified Task 1 summary.
+  - P07's 3:57 and 8:17 and P05's 3:00 against the click logs.
+  - Thematic coding.
+  - Confirming the session order.
+  - LICENSE.
+  - Whether raw click logs may stay public: `results/README.md` and the study materials README say they are private.

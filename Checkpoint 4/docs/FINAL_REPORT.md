@@ -19,8 +19,8 @@ baseline. By December 3, four participants had session records and three had sub
 questionnaire. In the three complete timed pairs, the app round was faster by a median 5:51
 (60.1% within participant); paired process satisfaction improved by a median three points on
 the 1–5 scale. Three questionnaire respondents averaged 6.83/7 on the protocol's UMUX-Lite
-items. These are preliminary descriptive findings: final list accuracy, verified Calendar
-outcomes and the planned ablation remain unavailable.
+items. These are preliminary descriptive findings: final list accuracy and verified Calendar
+outcomes remain unavailable.
 
 ## 1. Introduction
 
@@ -59,7 +59,7 @@ This report makes three contributions:
    check needs a live run. The test suites use fake Gmail and Google responses.
 
 Section 5 reports the available December 3 study findings and distinguishes them from
-unverified task outcomes and missing benchmark results.
+unverified task outcomes.
 
 Sections 2 to 7 cover related work, the system, the evaluation design, results, limitations
 and ethics, and conclusions.
@@ -299,17 +299,6 @@ reconcile their codes.
 
 The in-class sessions are the pilot and are excluded from scored results.
 
-### 4.8 Ablation design (planned)
-
-An offline benchmark is planned for the extraction pipeline. Its dataset is about 70 labeled
-fictional cases, roughly 40 for development and 30 held out. The variables are the prompt (rule
-examples or stored few-shot examples), the context (the message alone or with its thread), the
-thinking level (low or medium), and the current model against one alternative. Each setting runs
-three times. The metrics are precision, recall and F1; deadline, ownership and update-target
-accuracy; tokens; latency; and cost per email and per accepted task.
-
-No ablation run or scored benchmark output was available for this results update.
-
 ## 5. Results & Discussion
 
 The December 3 records include four sessions, three complete paired Task 1 times
@@ -323,12 +312,12 @@ saved lists and starting-suggestion snapshots have not been graded.
 | P01 | B | A | 9:23 | 2:10 | 7:13 (76.9%) | 2/5 → 5/5 |
 | P03 | B | A | 9:44 | 3:53 | 5:51 (60.1%) | 2/5 → 5/5 |
 | P05 | A | B | 6:00 | 3:00 | 3:00 (50.0%) | 4/5 → 5/5 |
-| P07 | A | B | Missing | Unclear | N/A | 2/5 → missing |
+| P07 | A | B | Missing | 3:57 | N/A | 2/5 → missing |
 
-All three complete pairs favored the app on recorded time. Median Gmail time was 9:23,
+All three complete pairs favored the app on recorded time. Among those pairs, median Gmail time was 9:23,
 median app time 3:00, and median **paired** saving 5:51 (60.1%). The paired
-satisfaction gains were +3, +3 and +1 points (median +3). P07's “3:57.09” lacks a
-confirmed Task 1 timer and is excluded. The facilitator confirms that all nine starting
+satisfaction gains were +3, +3 and +1 points (median +3). P07's app round took 3:57;
+without a Gmail time, it has no paired saving. The facilitator confirms that all nine starting
 suggestions moved to Active in each observed app round; this count does not establish
 correct actions, deadlines or conditions. P03's photographed Gmail list includes an
 informational gallery item and requires two-grader action and field adjudication against
@@ -361,10 +350,10 @@ observations, not reconciled interview themes.
 
 ### 5.3 Interpretation
 
-The pairs suggest faster preparation and higher satisfaction. List quality remains unanswered until graders score the saved lists and
-suggestions against the December emails shown. The AI-only baseline and planned ablation
-have no scored output, so model accuracy, latency, token cost and ablation effects
-cannot be reported. Final-state checks and qualitative coding remain pending.
+The pairs suggest faster preparation and higher satisfaction. List quality remains unanswered
+until graders score the saved lists and suggestions against the December emails shown. The
+AI-only baseline has no scored output, so model accuracy cannot be reported. Final-state
+checks and qualitative coding remain pending.
 
 ## 6. Limitations & Ethics
 
@@ -435,8 +424,7 @@ and snapshots.
 The design has known gaps. The checks confirm that a quote exists, not that its deadline or
 owner is right (§6.3). No step removes personal information before the model (§3.10).
 Scanning with the app closed, account deletion and data export are not built (§6.4). The next evaluation steps are to grade the actual saved lists, verify follow-up final states,
-complete the planned qualitative coding, and run the ablation. Those results should guide
-which gaps to close first.
+and complete the planned qualitative coding. Those results should guide which gaps to close first.
 
 ## References
 

@@ -1301,3 +1301,10 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
   - Updated: the Abstract, §4.2, §4.3, §4.6, §5, §5.1, §5.3, §6.1 and §7.
   - P01 still counts for UMUX-Lite and observations.
   - Whole file: 4,499 words. Trims are on hold while Matthew checks whether the 4,500 limit counts the whole file or only the body.
+- **Review 7 (Fable, on 7fe22d5): CHANGES NEEDED.** §5.4 recomputed exactly; the blockers above stand. It also found P05's tab hidden from 440.9 s to 869.8 s in the app round and no log interval matching P07's 3:57. §5.1 now flags both.
+- **Word count rule (Matthew, Dec 4, relayed in his words: "references and appendices do not count towards word count").** Count Abstract through §7 only.
+- **Report items 2, 4 and 5 (Matthew's split decision, Dec 4, relayed: "Split as recommended").** This branch edits only FINAL_REPORT.md; codebook.md, the study-time chart, README and LICENSE belong to a separate loop.
+  - New §5.5 with five themes: Trust follows risk, Handle it now, Findability, Calendar follow-through, Waiting on the scan. Sources: facilitator notes in the private recording sheet (P01, P03, P05 checked against it) and open form answers relayed by the review session. The form-sourced points (P07 double-checking sources, P07's disabled Save, P07's slow scan, P01 handling quick tasks in both rounds, the mark-done request) are not in any committed file and were not checked here; the codebook must quote them.
+  - Formative framing in §4.3 with Nielsen & Landauer (1993), metadata checked on Crossref. Why recruitment ended at four is not recorded; the report says so.
+  - §4.6 says the two-coder coding was not done. §6.1 adds P05's prior daily use. §7 future work lists only real next features. Appendix F points to codebook.md.
+  - Body (Abstract–§7): 4,322 words.

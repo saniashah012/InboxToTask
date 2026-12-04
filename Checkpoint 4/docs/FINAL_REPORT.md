@@ -203,7 +203,7 @@ from its first scan and restored for every session, are scored against the key.
 The protocol planned to recruit five to eight college students from outside the team; consent
 requires participants to be 18 or older. The available December 3 recording sheet has four
 participant session rows (P01, P03, P05 and P07), and the post-task form has four responses
-(P01, P03, P05 and P07). No scored data are recorded for the other planned IDs. P01 used the same inbox in both rounds, so it is not a pair.
+(P01, P03, P05 and P07). No scored data are recorded for the other planned IDs. P01 used the same inbox in both rounds, so it is not a pair. With four sessions, below the planned five to eight, we treat the study as formative. Nielsen and Landauer (1993) model the share of usability problems found as rising quickly over the first few users, so a small test can surface common problems but cannot estimate effects or catch rare problems. The records do not state why recruitment ended at four.
 
 ### 4.4 Tasks and answer keys
 
@@ -237,8 +237,7 @@ administer the ten SUS questions, so a SUS score cannot be calculated.
 For each participant we compute paired differences between conditions in coverage, extras,
 deadline accuracy, satisfaction and time, and report individual differences, ties and timeouts. Faster time counts as better only alongside accuracy. Wilcoxon
 signed-rank tests on the paired scores were planned as exploratory, with an effect size
-reported. Only two valid pairs (P03, P05) remain, so they are reported individually, with no median or significance test. Two teammates will code the interviews for trust, usefulness and friction, then
-reconcile their codes.
+reported. Only two valid pairs (P03, P05) remain, so they are reported individually, with no median or significance test. The planned two-coder interview coding was not done; facilitator notes and open form answers were instead grouped into themes without independent double coding (§5.5, Appendix F).
 
 ### 4.7 Pilot
 
@@ -271,7 +270,7 @@ logs and questionnaire summary are committed. Saved lists have not been graded.
 | P05 | A | B | 6:00 | 3:00 | 3:00 (50.0%) | 4/5 → 5/5 |
 | P07 | A | B | Missing | 3:57 | N/A | 2/5 → missing |
 
-Both valid pairs favored the app: P03 saved 5:51 (60.1%) and P05 3:00 (50.0%), and satisfaction rose +3 and +1. P01 used Inbox A in both rounds, so its times are not paired; its app round left one suggestion in Suggestions by choice. Counts do not
+Both valid pairs favored the app: P03 saved 5:51 (60.1%) and P05 3:00 (50.0%), and satisfaction rose +3 and +1. P01 used Inbox A in both rounds, so its times are not paired; its app round left one suggestion in Suggestions by choice. P05's log shows the tab hidden for about seven minutes of the app round, and P07's 3:57 matches no interval in its log; how these two times were taken is not recorded. Counts do not
 establish correct actions, deadlines or conditions; list precision, recall and F1 remain
 unscored.
 
@@ -290,14 +289,12 @@ Paired organization and mental-effort ratings were not present in the available 
 All four logs show the deadline reply approved (Task 2); saved values are unverified. For Calendar (Task 3), all four added the event and opened it in Google
 Calendar; P03 and P05 saved a change, and P07 closed Manage event without saving. P03 and P05 completed and reopened a task (Task 4); P07's reopen went
 to Suggestions and P01 did not reopen. For Task 5, P03 converted the assigned email, P05
-converted "Study center holiday hours" instead, and P01 and P07 converted none. Forms and notes
-describe difficulty finding Passive communication or Create Task, understanding Scan and
-confirming saved changes; these are observations, not coded themes.
+converted "Study center holiday hours" instead, and P01 and P07 converted none. Themes from the forms and notes are in §5.5.
 
 ### 5.3 Interpretation
 
 The two pairs suggest faster preparation and higher satisfaction. List quality remains unanswered
-until graders score the saved lists and suggestions against the December emails shown. The AI-only baseline is unscored; §5.4 covers only the fictional benchmark. Final-state checks and qualitative coding remain pending.
+until graders score the saved lists and suggestions against the December emails shown. The AI-only baseline is unscored; §5.4 covers only the fictional benchmark. Final-state checks remain pending.
 
 ### 5.4 Ablation benchmark
 
@@ -325,6 +322,25 @@ fastest; few-shot examples added about 840 tokens per email for no gain. The rem
 were deadlines, mostly one conditional case (H13) given its checkpoint date as a deadline. The
 set is too easy to separate the variants on accuracy; they differ in latency and cost.
 
+### 5.5 Qualitative themes
+
+Facilitator notes and open form answers from the four sessions were grouped into five themes
+(Appendix F). The notes are brief and were not double coded, so the themes are indicative.
+
+- **Trust follows risk.** Simple suggestions were accepted quickly; checks came with higher
+  stakes. P03 opened the email thread for a task whose date changed, P07 double-checked sources,
+  and P03 valued being able to undo mistakes.
+- **Handle it now.** P01 completed quick tasks on the spot rather than moving them to Active, in
+  both rounds.
+- **Findability.** P05 needed help with Scan and struggled to find Create Task; P01 found the
+  tabs confusing; Passive items, the Scan button and an unlabeled checkbox were also hard to find.
+- **Calendar follow-through.** P03's Calendar event did not follow an approved date change, and
+  P07 met a disabled Save button after a Calendar change. P07's reopened task went to Suggestions,
+  not Active.
+- **Waiting on the scan.** P07 found the wait for a scan slow.
+
+Participants also asked to export unfinished tasks (P05) and to mark a suggestion done in place.
+
 ## 6. Limitations & Ethics
 
 ### 6.1 Study design
@@ -335,7 +351,7 @@ click log, screen recording and exploration separate opt-ins, and keeps signed f
 With four sessions and two valid pairs (§5), against five to eight planned, this
 convenience sample is too small for causal or
 population claims and may not represent people with heavier email loads or less technical
-experience. Order may also be confounded with condition (§4.2).
+experience. Order may also be confounded with condition (§4.2). P05 already used InboxToTask daily for coursework before the study, which may favor the app in that pair.
 
 Participants work only in fictional inboxes of 15 emails each and never connect their own
 Gmail. This protects privacy but does not test the volume, noise or personal content of
@@ -390,8 +406,7 @@ MEDIUM thinking added latency, cost and the only timeouts (§5.4).
 
 The design has known gaps. The checks confirm that a quote exists, not that its deadline or
 owner is right (§6.3). No step removes personal information before the model (§3.10).
-Scanning with the app closed, account deletion and data export are not built (§6.4). The next evaluation steps are to grade the actual saved lists, verify follow-up final states,
-and complete the planned qualitative coding.
+Scanning with the app closed, account deletion and data export are not built (§6.4). Future work should run scan calls in parallel and stream results, since a baseline call took a median 5.8 s per email (§5.4) and the scan wait felt slow (§5.5); mask names and addresses before Gemini while the full email is read in the app, fetched on demand and never stored; let users mark a suggestion done in place and turn Passive items into tasks more easily; add harder benchmark cases with thread context; and build closed-app scanning, account deletion and Google verification.
 
 ## References
 
@@ -424,6 +439,10 @@ Association for Computing Machinery. https://doi.org/10.1145/2470654.2481287
 
 Mitchell, M., Ghosh, A., & Passi, S. (2026). *AI agents push humans out of the loop*
 (arXiv:2608.23642). arXiv. https://doi.org/10.48550/arXiv.2608.23642
+
+Nielsen, J., & Landauer, T. K. (1993). A mathematical model of the finding of usability problems.
+In *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems*
+(pp. 206–213). Association for Computing Machinery. https://doi.org/10.1145/169059.169166
 
 Mukherjee, S., Mukherjee, S., Hasegawa, M., Hassan Awadallah, A., & White, R. (2020). Smart
 To-Do: Automatic generation of To-Do items from emails. In *Proceedings of the 58th Annual
@@ -461,5 +480,4 @@ The interim interview guide is in [study_materials/interview_guide.md](study_mat
 
 ### Appendix F. Codebook
 
-The codebook is not yet written; [study_materials/codebook.md](study_materials/codebook.md)
-records its planned scope (§4.6).
+The theme definitions and the observations under each are in [study_materials/codebook.md](study_materials/codebook.md).

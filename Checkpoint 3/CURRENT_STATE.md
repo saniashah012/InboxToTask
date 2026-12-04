@@ -1221,3 +1221,4 @@ Branch `mzheng/final-report-loop` (from `main` at `011d48e`), worktree `.claude/
   - Confirming the session order.
   - LICENSE.
   - Whether raw click logs may stay public: `results/README.md` and the study materials README say they are private.
+- **Sent to `main` by pull request (Dec 4, about 02:00 Central), approved by Matthew in chat ("this need to make it to the repo asap").** This was before a Fable APPROVE; both Fable reviews so far asked for changes, and the blockers above are still open. Direct pushes to `main` are rejected by branch protection. The loop continues on `mzheng/final-report-loop`.

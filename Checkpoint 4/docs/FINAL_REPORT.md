@@ -13,7 +13,7 @@ until the user accepts it, backend checks reject quotes that are not in the emai
 Calendar step writes an event only on confirmation. A within-subject usability study with two
 matched fictional inboxes compares task lists made by hand in Gmail with lists made by reviewing
 the app's suggestions. Four participants had session records and returned the post-task
-questionnaire. In the two valid pairs (P03, P05) the app round saved 5:51 and 3:00, and process satisfaction rose 3 and 1 points on a 1–5 scale. UMUX-Lite averaged 6.75/7.
+questionnaire. In the two valid pairs (P03, P05) the app round saved 5:51 and 3:00 (P05's log does not confirm its time), and process satisfaction rose 3 and 1 points on a 1–5 scale. UMUX-Lite averaged 6.75/7.
 List accuracy and the AI-only baseline remain unscored. In a five-variant ablation on 15 fictional
 emails, F1 was 0.98–1.00, and MEDIUM thinking more than doubled latency and cost.
 
@@ -160,8 +160,7 @@ connect Calendar and save an event.
 ### 3.9 Usage limits
 
 Each user has a daily budget of 50 model requests, adjustable from 1 to 100, and 200,000 tokens.
-All users share three requests per minute per model. A scan batch makes at most three model
-calls and refuses a request over 60,000 characters, or over 150,000 bytes with reserved output.
+All users share three requests per minute per model. Each email gets one model attempt (the setting allows up to three), and a request over 60,000 characters, or over 150,000 bytes with reserved output, is refused.
 
 ### 3.10 What is not built, and why
 
@@ -170,6 +169,7 @@ information before an email reaches the model; we searched the code for each. Th
 plan gives the reasons. Exact lookup of earlier thread messages replaces retrieval.
 Having no tools limits what an instruction hidden in an email could do. Data minimization
 replaces sanitization: rules and private topics decide what is sent, and only sender, subject, the structured result and short excerpts are stored. The effect of these choices was not measured.
+
 ## 4. Evaluation Design
 
 ### 4.1 Research questions
@@ -177,8 +177,7 @@ replaces sanitization: rules and private topics decide what is sent, and only se
 The study asks three questions from the team's CP4 plan. Does the combined workflow find tasks
 more accurately or faster than working by hand, and how does it compare with unreviewed AI
 output? Do people catch the model's mistakes, or do they over-trust it? Do people understand
-what the system can access? Trust is asked about in the interview, but no study item yet asks
-what the system can access.
+what the system can access? The interview guide asks about trust, but no interview records were analyzed, and no study item asks what the system can access.
 
 ### 4.2 Design and conditions
 
@@ -268,11 +267,9 @@ logs and questionnaire summary are committed. Saved lists have not been graded.
 | P01 | A | A | 9:23 | 2:10 | Not paired | 2/5 → 5/5 |
 | P03 | B | A | 9:44 | 3:53 | 5:51 (60.1%) | 2/5 → 5/5 |
 | P05 | A | B | 6:00 | 3:00 | 3:00 (50.0%) | 4/5 → 5/5 |
-| P07 | A | B | Missing | 3:57 | N/A | 2/5 → missing |
+| P07 | A | B | Missing | 3:57 (unverified) | N/A | 2/5 → missing |
 
-Both valid pairs favored the app: P03 saved 5:51 (60.1%) and P05 3:00 (50.0%), and satisfaction rose +3 and +1. P01 used Inbox A in both rounds, so its times are not paired; its app round left one suggestion in Suggestions by choice. P05's log shows the tab hidden for about seven minutes of the app round, and P07's 3:57 matches no interval in its log; how these two times were taken is not recorded. Counts do not
-establish correct actions, deadlines or conditions; list precision, recall and F1 remain
-unscored.
+Both valid pairs favored the app: P03 saved 5:51 (60.1%) and P05 3:00 (50.0%), and satisfaction rose +3 and +1. P01 used Inbox A in both rounds, so its times are not paired; its app round left one suggestion in Suggestions by choice. P05's log shows the tab hidden for about seven minutes of the app round, and P07's 3:57 matches no interval in its log; how these two times were taken is not recorded. List precision, recall and F1 remain unscored.
 
 ### 5.2 Questionnaire and follow-up tasks
 
@@ -287,14 +284,13 @@ Paired organization and mental-effort ratings were not present in the available 
 ![Distribution of post-task ratings](figures/likert.svg)
 
 All four logs show the deadline reply approved (Task 2); saved values are unverified. For Calendar (Task 3), all four added the event and opened it in Google
-Calendar; P03 and P05 saved a change, and P07 closed Manage event without saving. P03 and P05 completed and reopened a task (Task 4); P07's reopen went
+Calendar; P03 saved the rescheduled event; P05 saved a change only before approving the reschedule, P07 closed Manage event without saving, and P01 opened the proposed edit three times without approving it. P03 and P05 completed and reopened a task (Task 4); P07's reopen went
 to Suggestions and P01 did not reopen. For Task 5, P03 converted the assigned email, P05
 converted "Study center holiday hours" instead, and P01 and P07 converted none. Themes from the forms and notes are in §5.5.
 
 ### 5.3 Interpretation
 
-The two pairs suggest faster preparation and higher satisfaction. List quality remains unanswered
-until graders score the saved lists and suggestions against the December emails shown. The AI-only baseline is unscored; §5.4 covers only the fictional benchmark. Final-state checks remain pending.
+The two pairs suggest faster preparation and higher satisfaction. List quality remains unscored. The AI-only baseline is unscored; §5.4 covers only the fictional benchmark. Final-state checks remain pending.
 
 ### 5.4 Ablation benchmark
 
@@ -376,9 +372,7 @@ model runs with default sampling, so suggestions for the reply sent during Task 
 between participants. The AI-only baseline uses one recorded scan per inbox, which may not show
 the model's full range of errors.
 
-The benchmark (§4.8) has one set of 15 fictional cases, no thread context and three runs per
-variant. A person reviewed only three decisions; the other 18 adjudications may share
-the AI reviewers' blind spots.
+The benchmark (§4.8) is small and easy, has no thread context, and 18 of its 21 adjudications had no human review.
 
 ### 6.2 Privacy and data handling
 
@@ -413,7 +407,7 @@ administrator.
 
 InboxToTask keeps a person between the model and the task list. The model only suggests;
 backend code checks its output and quotes, and only the user's approval creates a task or a
-Calendar event (§3.3, §3.4, §3.6). In the two valid pairs, list preparation was faster with the app and process satisfaction was higher (§5). Whether the combined workflow produces a more accurate list,
+Calendar event (§3.3, §3.4, §3.6). In the two valid pairs, list preparation was faster with the app (P05's time unconfirmed) and process satisfaction was higher (§5). Whether the combined workflow produces a more accurate list,
 and whether people correct model mistakes, remains unmeasured with the available final lists
 and snapshots. On the fictional benchmark, every successful call found every expected task, and
 MEDIUM thinking added latency, cost and the only timeouts (§5.4).
@@ -454,14 +448,14 @@ Association for Computing Machinery. https://doi.org/10.1145/2470654.2481287
 Mitchell, M., Ghosh, A., & Passi, S. (2026). *AI agents push humans out of the loop*
 (arXiv:2608.23642). arXiv. https://doi.org/10.48550/arXiv.2608.23642
 
-Nielsen, J., & Landauer, T. K. (1993). A mathematical model of the finding of usability problems.
-In *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems*
-(pp. 206–213). Association for Computing Machinery. https://doi.org/10.1145/169059.169166
-
 Mukherjee, S., Mukherjee, S., Hasegawa, M., Hassan Awadallah, A., & White, R. (2020). Smart
 To-Do: Automatic generation of To-Do items from emails. In *Proceedings of the 58th Annual
 Meeting of the Association for Computational Linguistics* (pp. 8680–8689). Association for
 Computational Linguistics. https://doi.org/10.18653/v1/2020.acl-main.767
+
+Nielsen, J., & Landauer, T. K. (1993). A mathematical model of the finding of usability problems.
+In *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems*
+(pp. 206–213). Association for Computing Machinery. https://doi.org/10.1145/169059.169166
 
 Whittaker, S., & Sidner, C. (1996). Email overload: Exploring personal information management
 of email. In *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems* (pp. 276–283).

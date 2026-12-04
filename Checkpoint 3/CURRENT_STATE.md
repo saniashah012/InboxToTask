@@ -1315,3 +1315,20 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
   - **Blocker for Matthew:** the consent form (consent.md line 24) allows "short anonymized quotes" in the course report and presentation. `analysis/second_coder_analysis.md` publishes all 16 open answers verbatim, some long, in the public repo. The report itself quotes one short phrase.
   - Body (Abstract–§7): 4,459 words.
 - **Recruitment reason (approved by Matthew on 2026-12-04, relayed from his review session: he confirmed the team ran out of time and said "Yes, send it").** §4.3 now says recruitment closed after four scored sessions because the remaining sessions could not be scheduled before the course deadline. That sentence is merged with the existing formative framing so it isn't repeated. Body: 4,468 words.
+- **Review 8 (Fable, on 9bc938f, before the theme alignment): CHANGES NEEDED.** §5.4 recomputed exactly again. Its Appendix F item was already fixed by the theme alignment (cb4b048). Text fixes made here, checked against the logs and code:
+  - The Abstract and §7 say P05's time is not confirmed by its log.
+  - Task 3: P03 saved the rescheduled event (P03 log seq 111 approve, then seq 117 save). P05 saved only before approving the reschedule (seq 184 save at 1903.1 s, seq 205 approve at 2064.3 s, seq 223 close). P01 opened the proposed edit three times without approving it (seq 127, 133, 157).
+  - P07's 3:57 is marked unverified in the table.
+  - §4.1 says no interview records were analyzed.
+  - §3.9's "at most three model calls per batch" was not found in the code. It now says one model attempt per email, with the setting allowing up to three (`prompts/model-settings.json` maxAttempts 1; `pipeline/gemini.mjs` line 9).
+  - The Nielsen reference moved after Mukherjee, and a blank line was added before §4.
+  - Trims to stay in budget: §5.1, §5.3 and the §6.1 benchmark sentence.
+  - Body: 4,469 words.
+- **Still blocking, needs Matthew:**
+  - Scoring of the saved lists and the AI-only baseline.
+  - How P05's and P07's times were taken.
+  - The questionnaire scorer is still in open PR #157.
+  - Human coder review of the themes.
+  - Whether the verbatim answers in `second_coder_analysis.md` are within consent.
+  - LICENSE.
+  - The raw click-log policy.

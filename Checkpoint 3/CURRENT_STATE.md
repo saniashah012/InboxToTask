@@ -1398,3 +1398,18 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
   - §4.2: the AI-only baseline is "planned", and no snapshot is committed.
   - §4.6's coding sentence was shortened to stay in budget.
   - Body: 4,499 words.
+- **Review 15 (Fable, on fd2db8d, verdict on blocking issues only): APPROVE.** No contradictions; every traced number matches; §5.4 recomputed exactly. Its one optional note on §4.7 is wrong: `protocol.md` line 285 does name the in-class sessions.
+- **Landed on main, 2026-12-04 11:37 UTC (approved by Matthew).** PR #169 merged with a merge commit (ef8c459); all required checks passed. Report editing stops here.
+- **Still needs the team (data or decisions, all disclosed in the report):**
+  - Grade the saved lists and the AI-only snapshot.
+  - Human review of the theme coding.
+  - Consent for verbatim quotes and public click logs.
+  - A LICENSE file.
+  - The questionnaire scorer (PR #157).
+  - Review of the 18 unreviewed adjudications.
+- **Housekeeping in other files:**
+  - The double-dot P03 CSV name.
+  - `results/README.md`: its PR #157 pointer and the missing charts it describes.
+  - `themes.md`: the P06 line and the quote-consent note.
+  - `questionnaires.md`: its open-differences list.
+  - `consent.md`: placeholders.

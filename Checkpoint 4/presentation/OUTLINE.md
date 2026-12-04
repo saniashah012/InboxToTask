@@ -33,7 +33,7 @@ slide that runs over must take time from another.
 - IS 492: Generative AI & Human-AI Systems, Fall 2026, University of Illinois Urbana-Champaign (header)
 - Matthew Zheng, Yuchen Zhang, Hua Tong, Sania Shah (header)
 - Repository: <https://github.com/saniashah012/InboxToTask> (header)
-- Live application: `TODO: live URL (#85)` (header: the report records no URL)
+- Live application: https://inboxtotask-web.vercel.app (report header)
 
 **Speaker notes (0:30)**
 We are presenting InboxToTask. It is a web application that suggests tasks from a person's Gmail. The person reviews each suggestion before it becomes a task. Our code is in the public repository on this slide, and the live application is at the address shown. The project was built for IS 492, and the rest of this talk covers what we built, how we tested it, and what we learned. (§1, §3.3)

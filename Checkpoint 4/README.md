@@ -22,7 +22,7 @@ Status is as of the commit this file is in. "Draft" means written and open to te
 | `/app/` code | [Checkpoint 3/app](<../Checkpoint 3/app/>), which stays there unless the team decides otherwise (decision D7 in the plan) | done |
 | Install and run guide | [Checkpoint 3/app/INSTALL.md](<../Checkpoint 3/app/INSTALL.md>) | draft (not yet run on a clean machine, #87) |
 | Root README | [README.md](../README.md) | draft |
-| Live deployed URL | Not recorded yet. Add it here once the evaluated version is frozen for the study (#85) | not started |
+| Live deployed URL | <https://inboxtotask-web.vercel.app> (production deploy of `main`). Freezing the evaluated version for the study is still #85 | draft |
 | Final presentation (8 slides, 8 minutes) | [presentation/OUTLINE.md](presentation/OUTLINE.md) | draft (slides 4–5 wait on study data, #76/#77/#79; ablation #75) |
 | Course forum post (presentation link and repository link, due Friday December 4 at 9:00 AM) | none in the repository | not started (#93) |
 | `LICENSE` | none in the repository | not started (needs the team's decision) |

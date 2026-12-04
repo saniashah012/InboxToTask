@@ -4,7 +4,7 @@
 
 InboxToTask is a web app that reads a connected Gmail inbox and uses a Gemini model to suggest tasks, things other people owe you, and follow-ups. Each suggestion quotes evidence from the email and stays pending until the user reviews it. Only the user's approval creates a task. The model never acts on its own output.
 
-**Live application:** TODO: live URL (not recorded in any committed file)
+**Live application:** <https://inboxtotask-web.vercel.app>
 
 **Status (December 3, 2026, Checkpoint 4):** the final report is a draft and the scored study sessions are still running, so no study results are reported yet.
 

@@ -7,7 +7,7 @@
 **Authors:** Matthew Zheng, Yuchen Zhang, Hua Tong, Sania Shah\
 **Course:** IS 492: Generative AI & Human-AI Systems, Fall 2026, University of Illinois Urbana-Champaign\
 **Repository:** <https://github.com/saniashah012/InboxToTask>\
-**Live application:** TODO: live URL (not recorded in any committed file)
+**Live application:** <https://inboxtotask-web.vercel.app>
 
 ## Abstract
 

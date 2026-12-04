@@ -1259,3 +1259,17 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
   - P07's 3:57 and P05's 3:00 conflict with the logs.
   - No list scoring, AI-only baseline or coded themes.
   - The raw click-log policy and LICENSE decisions are still open.
+- **Rubric review 4 (Fable, at `8e2f447`): changes needed.** It recomputed the §5.4 table, the questionnaire numbers and the click-log claims, and all match. Text fixes made in this commit:
+  - §5.2 Task 3 says P01, P03 and P05 opened the event in Google Calendar and P05 saved a change; Task 5 now includes P01, which converted none.
+  - "Doubled" is now "more than doubled": the measured ratios are 2.4× latency and 2.3× cost.
+  - §7 mentions the two timeouts.
+  - §5.4 says "December 4 (UTC)" and embeds the cost chart.
+  - §4.7 links `protocol.md`, which at l.285 excludes the in-class sessions.
+  - §5.3 is shortened.
+  - Whole file: 4,493 words.
+- **Still blocking, needs data or a decision:**
+  - Scored list accuracy and the AI-only baseline.
+  - Coded qualitative themes.
+  - A committed Task 1 summary.
+  - LICENSE.
+  - Sample size (disclosed).

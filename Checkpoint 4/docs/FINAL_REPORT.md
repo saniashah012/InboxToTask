@@ -16,7 +16,7 @@ the app's suggestions. Four participants had session records and returned the po
 questionnaire. In three paired time records the app round was faster by a median 5:51, and
 process satisfaction rose by a median three points on a 1–5 scale. UMUX-Lite averaged 6.75/7.
 List accuracy and the AI-only baseline remain unscored. In a five-variant ablation on 15 fictional
-emails, F1 was 0.98–1.00, and MEDIUM thinking doubled latency and cost.
+emails, F1 was 0.98–1.00, and MEDIUM thinking more than doubled latency and cost.
 
 ## 1. Introduction
 
@@ -247,7 +247,7 @@ reconcile their codes.
 
 ### 4.7 Pilot
 
-The in-class sessions are the pilot and are excluded from scored results.
+The in-class sessions are the pilot and are excluded from scored results ([protocol](study_materials/protocol.md)).
 
 ### 4.8 Ablation benchmark
 
@@ -296,24 +296,22 @@ Paired organization and mental-effort ratings were not present in the available 
 ![Distribution of post-task ratings](figures/likert.svg)
 
 All four logs show the deadline reply approved (Task 2); P05's 0:56 matches its log marks, and
-saved values are unverified. For Calendar (Task 3), all four added the event; P03
-opened it in Google Calendar, where its link reads Dec 17, 3:00–3:30 p.m., and P07 closed
-Manage event without saving. P03 and P05 completed and reopened a task (Task 4); P07's reopen went
+saved values are unverified. For Calendar (Task 3), all four added the event; P01, P03
+and P05 opened it in Google Calendar, P05 saved a change, and P07 closed Manage event without
+saving. P03 and P05 completed and reopened a task (Task 4); P07's reopen went
 to Suggestions and P01 did not reopen. For Task 5, P03 converted the assigned email, P05
-converted "Study center holiday hours" instead, and P07 converted none. Forms and notes
+converted "Study center holiday hours" instead, and P01 and P07 converted none. Forms and notes
 describe difficulty finding Passive communication or Create Task, understanding Scan and
 confirming saved changes; these are observations, not coded themes.
 
 ### 5.3 Interpretation
 
 The pairs suggest faster preparation and higher satisfaction. List quality remains unanswered
-until graders score the saved lists and suggestions against the December emails shown. The
-AI-only baseline has no scored output, so model accuracy on the study inboxes cannot be
-reported; §5.4 covers only the fictional benchmark. Final-state checks and qualitative coding remain pending.
+until graders score the saved lists and suggestions against the December emails shown. The AI-only baseline is unscored; §5.4 covers only the fictional benchmark. Final-state checks and qualitative coding remain pending.
 
 ### 5.4 Ablation benchmark
 
-All 225 calls ran on December 4. Each variant has 45 runs (15 cases × 3) and 45 expected tasks.
+All 225 reported calls ran on December 4 (UTC); each variant has 45 runs and 45 expected tasks.
 
 | Variant | Failed calls | Precision | Recall | F1 | Deadline accuracy | Median latency | Tokens per email | Est. cost per email |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -329,8 +327,10 @@ calls; owner accuracy 100% throughout. Data: [results](study_materials/results/b
 
 ![Median latency by variant](figures/ablation-latency.svg)
 
+![Estimated cost per email by variant](figures/ablation-cost.svg)
+
 All four misses are failed calls: two network drops (message-only) and the run's only timeouts
-(MEDIUM thinking, case H06). MEDIUM thinking also doubled latency and cost; gemini-3.6-flash was
+(MEDIUM thinking, case H06). MEDIUM thinking also more than doubled latency and cost; gemini-3.6-flash was
 fastest; few-shot examples added about 840 tokens per email for no gain. The remaining errors
 were deadlines, mostly one conditional case (H13) given its checkpoint date as a deadline. The
 set is too easy to separate the variants on accuracy; they differ in latency and cost.
@@ -397,7 +397,7 @@ Calendar event (§3.3, §3.4, §3.6). In the three complete paired sessions, lis
 satisfaction was higher (§5). Whether the combined workflow produces a more accurate list,
 and whether people correct model mistakes, remains unmeasured with the available final lists
 and snapshots. On the fictional benchmark, every successful call found every expected task, and
-MEDIUM thinking added only latency and cost (§5.4).
+MEDIUM thinking added latency, cost and the only timeouts (§5.4).
 
 The design has known gaps. The checks confirm that a quote exists, not that its deadline or
 owner is right (§6.3). No step removes personal information before the model (§3.10).

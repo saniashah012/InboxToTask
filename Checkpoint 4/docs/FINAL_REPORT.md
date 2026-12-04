@@ -12,7 +12,7 @@ and suggests tasks with an owner, a deadline and an evidence quote. Each suggest
 until the user accepts it, backend checks reject quotes that are not in the email, and an optional
 Calendar step writes an event only on confirmation. A within-subject usability study with two
 matched fictional inboxes compares task lists made by hand in Gmail with lists made by reviewing
-the app's suggestions. Four participants took part. P03's app round saved 5:51 over Gmail; P05's saving is uncertain, between 1:28 and 3:00. In these two pairs, process satisfaction rose 3 and 1 points on a 1–5 scale. UMUX-Lite averaged 6.75/7.
+the app's suggestions. Four participants took part; three have recorded times in both conditions. Facilitator times show savings of 7:13 (P01), 5:51 (P03) and 3:00 (P05). Their process satisfaction rose 3, 3 and 1 points on a 1–5 scale. UMUX-Lite averaged 6.75/7.
 List accuracy and the AI-only baseline remain unscored. In a five-variant ablation on 15 fictional
 emails, F1 was 0.98–1.00, and MEDIUM thinking more than doubled latency and cost.
 
@@ -43,52 +43,31 @@ commitment detection, and human oversight of AI agents.
 
 ### 2.1 Email overload and personal information management
 
-Whittaker and Sidner (1996) introduced the term "email overload" for the use of email for
-functions it was not designed for, such as task management and personal archiving. In their
-study of 20 users' mailboxes and interviews, inboxes held outstanding tasks, partly read
-documents and ongoing conversations, and users' attempts to file messages often failed, so
-important messages were overlooked. Kern et al. (2024) studied the consequences in two surveys
-with 444 and 257 participants. High email load predicted later strain even when time pressure
-and interruptions were controlled for. In their second study, the number of
-communication-related emails received contributed to high email load, while the number of
-task-related emails did not. These studies frame the problem InboxToTask addresses: obligations
-arrive mixed with other mail, and the reader has to find them. InboxToTask does not try to
-reduce email load in general, only to find and record the tasks that email contains.
+Whittaker and Sidner (1996) found that inboxes held outstanding tasks alongside documents
+and conversations, while filing attempts often failed. Kern et al. (2024) found that high
+email load predicted later strain in two surveys, even after controlling for time pressure
+and interruptions. Communication-related, rather than task-related, messages drove high
+load in the second survey. InboxToTask addresses one part of this problem: finding and
+recording obligations mixed with other mail.
 
 ### 2.2 Task-centred email tools and commitment detection
 
-Bellotti et al. (2003) built Taskmaster, which recast the email client as a task manager. A
-two-week study with users' live email suggested that this task-centred design could help
-overloaded users, but users still identified the tasks themselves.
-Faulring et al. (2010) went further with RADAR, a multiagent system whose Email Classifier
-learned to find tasks in email and listed them in a to-do interface. In an email overload test, novice users
-assisted by RADAR scored 37% better overall and made a quarter as many errors. Later work
-treated extraction as a language-processing problem. Azarbonyad et al. (2019) showed that
-commitments such as a promise to send a report can be detected reliably when a model is
-trained and tested on the same email corpus, but performance drops on a different corpus.
-Transfer learning reduced this domain bias. Mukherjee et al. (2020) defined the task of
-generating to-do items from email: their system first detects a commitment sentence, then
-generates the item from that sentence and its context. It performed on par with human
-judgments on several metrics. InboxToTask follows these systems' task-centred approach but
-uses a general-purpose large language model guided by instructions, not a model trained on
-one corpus. Whether this avoids the domain problem Azarbonyad et al.
-describe remains open; our evaluation, on fictional study inboxes, tests it only in part.
+Taskmaster recast email as a task manager but left task identification to users
+(Bellotti et al., 2003). RADAR classified tasks automatically; assisted novices scored
+37% better and made a quarter as many errors in an overload test (Faulring et al., 2010).
+Commitment detection weakened across email corpora (Azarbonyad et al., 2019), while
+Smart To-Do generated items from detected commitment sentences and context (Mukherjee
+et al., 2020). InboxToTask uses an instructed general-purpose model rather than training
+on one corpus. Whether it avoids domain shift remains untested by these fictional inboxes.
 
 ### 2.3 Human oversight and autonomy of AI agents
 
-Geninatti Cossatin et al. (2026) compared a manual baseline with two agentic systems in a study
-with 230 participants. The medium-autonomy system drafted actions for users to confirm, and the
-high-autonomy system carried out low-stakes actions on its own. Both agentic systems raised
-productivity and reduced workload compared with the baseline, and they received equal or
-slightly higher trust. The medium-autonomy system best balanced productivity gains with users'
-preference for control. Mitchell et al. (2026) argue in a position paper that a human in the
-loop does not guarantee effective oversight. Current agent designs make oversight hard, and
-extended use of automation can erode the skills that overseers rely on. They call for design
-features that support overseers' critical judgement. In these terms InboxToTask has medium
-autonomy: the model suggests tasks, each suggestion is stored as pending, and it becomes a task
-only when the user accepts it, with or without edits. The model takes no action on its own.
-Following Mitchell et al., we do not assume that this review is effective, so the evaluation
-compares human-only, AI-only and hybrid conditions.
+In a 230-person study, systems that drafted or performed actions raised productivity
+and reduced workload; the draft-and-confirm system best balanced gains with control
+(Geninatti Cossatin et al., 2026). Human approval alone does not guarantee effective
+oversight (Mitchell et al., 2026). InboxToTask therefore keeps suggestions pending
+until acceptance, and the evaluation considers manual work, unreviewed AI output and
+the reviewed workflow without assuming review catches errors.
 
 ## 3. Methodology
 
@@ -104,11 +83,11 @@ with a separate, confirmed Calendar action ([Figure 1](figures/architecture.md))
 
 ### 3.2 From Gmail to a pending suggestion
 
-A requested or automatic scan requires consent and an unpaused account. The first covers
-seven days; later scans overlap by five minutes. Before a model call, backend rules require a
-permitted source and exclude private topics and messages missing required topic words.
-Earlier thread messages may provide context only after the same checks. Batches handle at
-most 200 candidates in 90 seconds; validated results become pending suggestions.
+A scan requires consent and an unpaused account. The first covers seven days; later
+scans overlap by five minutes. Backend rules exclude unpermitted sources, private
+topics and messages missing required topic words before any model call. Context
+messages pass the same checks. Batches handle at most 200 candidates in 90 seconds;
+validated results become pending suggestions.
 
 ### 3.3 What the model decides and what it never does
 
@@ -163,11 +142,11 @@ All users share three requests per minute per model. Each email gets one model a
 
 ### 3.10 What is not built, and why
 
-The code has no vector store, no tool-calling agent and no step that removes personal
-information before an email reaches the model; we searched the code for each. The team's CP4
-plan gives the reasons. Exact lookup of earlier thread messages replaces retrieval.
-Having no tools limits what an instruction hidden in an email could do. Data minimization
-replaces sanitization: rules and private topics decide what is sent, and only sender, subject, the structured result and short excerpts are stored. The effect of these choices was not measured.
+The code has no vector store, tool-calling agent or step that removes personal
+information before the model. Exact thread lookup replaces retrieval. Having no
+model tools limits potential actions from email instructions; permission rules and
+private topics limit what is sent. Stored data include sender, subject, structured
+results and short excerpts. These design choices were not evaluated separately.
 
 ## 4. Evaluation Design
 
@@ -183,7 +162,7 @@ what the system can access? The interview guide asks about trust, but no intervi
 The study uses a within-subject design. Each participant
 completes two conditions, each with a different one of two matched fictional inboxes, A and B.
 An eight-row assignment table crosses condition order with inbox, so each of the four
-combinations appears twice. The sessions run departed from it: P01 used Inbox A in both rounds, P07 used the app on the inbox the table gives to Gmail, and all four IDs are Gmail-first rows, so order may be confounded with condition. The [study protocol](study_materials/protocol.md) gives the full
+combinations appears twice. The recording sheet instead lists P01's Gmail round on B and app round on A. It lists P07's app round on B, contrary to the assignment table; all four completed sessions are Gmail-first, so order may be confounded with condition. The [study protocol](study_materials/protocol.md) gives the full
 procedure.
 
 In the human-only condition, the participant reads the inbox in Gmail and dictates each action.
@@ -200,19 +179,16 @@ AI-only is a planned baseline, not a condition: each inbox's starting suggestion
 The protocol planned to recruit five to eight college students from outside the team; consent
 requires participants to be 18 or older. The available December 3 recording sheet has four
 participant session rows (P01, P03, P05 and P07), and the post-task form has four responses
-(P01, P03, P05 and P07). No scored data are recorded for the other planned IDs. P01 used the same inbox in both rounds, so it is not a pair. The team reports that recruitment closed after four completed sessions (planned: five to eight) because the remaining sessions could not be scheduled before the course deadline, so the study is formative: results describe individual cases and usability problems. Nielsen and Landauer (1993) model the share of usability problems found as rising quickly over the first few users, so a small test can surface common problems but cannot estimate effects or catch rare problems.
+(P01, P03, P05 and P07). No scored data are recorded for the other planned IDs. Three participants have recorded Task 1 times in both conditions; P07's Gmail time is missing. The team reports that recruitment closed after four completed sessions (planned: five to eight) because the remaining sessions could not be scheduled before the course deadline. The study is formative: it can surface usability problems, not estimate population effects (Nielsen & Landauer, 1993).
 
 ### 4.4 Tasks and answer keys
 
-Participants prepare a task list (Task 1) in both conditions. Tasks 2 to 5 follow it in
-InboxToTask only: handling a reply that changes a deadline, adding a meeting to Calendar and
-rescheduling it, marking a task done and bringing it back, and turning an informational email
-into a task with a requested date. Task 3 uses Calendar on the live site (§3.8); if Calendar is
-unavailable, both Calendar activities are skipped and recorded as N/A. The inboxes include hard cases such as an ambiguous date, a
-conditional action, two actions in one email, someone else's promise and a prompt injection.
-Each answer key lists nine participant actions. The protocol requires the keys and matching
-rules to be locked before scored sessions. The inboxes were re-sent with December dates, and
-each list is graded against the version visible in that round.
+Task 1 is list preparation in both conditions. App-only Tasks 2 to 5 cover a changed
+deadline, Calendar creation and rescheduling, completing and reopening a task, and
+turning an informational email into a dated task. If Calendar is unavailable, Task 3
+is N/A. Both inboxes include ambiguous dates, conditional actions, multiple actions,
+another person's promise and a prompt injection. Each key has nine participant actions;
+the re-sent inboxes use December dates, so grading follows the version shown in each round.
 
 ### 4.5 Metrics and scoring
 
@@ -231,7 +207,7 @@ administer the ten SUS questions, so a SUS score cannot be calculated.
 ### 4.6 Analysis plan
 
 For each participant we compute paired differences between conditions in coverage, extras,
-deadline accuracy, satisfaction and time, and report individual differences, ties and timeouts. Faster time counts as better only alongside accuracy. The CP4 plan proposed exploratory Wilcoxon signed-rank tests with an effect size. Only two valid pairs (P03, P05) remain, so they are reported individually, with no median or significance test. Two-coder coding was not completed; open answers were coded provisionally with AI assistance (§5.5, Appendix F).
+deadline accuracy, satisfaction and time, and report individual differences, ties and timeouts. Faster time counts as better only alongside accuracy. The CP4 plan proposed exploratory Wilcoxon signed-rank tests with an effect size. Three participants (P01, P03, P05) have recorded times in both conditions; their differences are reported individually, without a significance test. Two-coder coding was not completed; open answers were coded provisionally with AI assistance (§5.5, Appendix F).
 
 ### 4.7 Pilot
 
@@ -239,32 +215,30 @@ The [protocol](study_materials/protocol.md) run sheet excludes pilot and in-clas
 
 ### 4.8 Ablation benchmark
 
-A separate offline benchmark runs the extraction pipeline on 15 labeled fictional emails never
-used for prompt tuning ([set 1](<../../Checkpoint 3/tests/fixtures/issue-73-set1/>)). Five
-variants each change one setting: the configured baseline, five few-shot examples, message-only
-input, MEDIUM rather than LOW thinking, and gemini-3.6-flash rather than gemini-3.8-flash. Each
-ran three times (225 calls). No case has thread history, so message-only cannot show a context
-effect. The [benchmark command](study_materials/benchmark/README.md) matches tasks by title
-words; Claude Opus 5.5 adjudicated the 21 flagged rows under written rules, Claude Fable 5.2
-re-checked them, and a team member reviewed three decisions. After a network interruption, the
-last two variants ran as parallel batches and 13 interrupted calls were discarded. Failed calls
-count as misses.
+An offline benchmark used 15 labeled fictional emails outside prompt tuning
+([set 1](<../../Checkpoint 3/tests/fixtures/issue-73-set1/>)). Five variants changed
+examples, message context, thinking level or model; each ran three times (225 calls).
+None had thread history, so the message-only variant cannot test a context effect.
+The [benchmark command](study_materials/benchmark/README.md) matched task titles;
+two Claude models adjudicated 21 flagged rows under written rules, with three decisions
+reviewed by a team member. Thirteen interrupted calls were discarded after a network
+interruption. Failed calls count as misses.
 
 ## 5. Results & Discussion
 
-Four sessions (P01, P03, P05, P07) have app logs and post-task forms; P03 and P05 are the only valid Task 1 pairs. Times and ratings come from the facilitator's private recording sheet; the click
+Four sessions (P01, P03, P05, P07) have app logs and post-task forms; three have recorded times in both Task 1 conditions. Times and ratings come from the facilitator's recording sheet; the click
 logs and questionnaire summary are committed. Saved lists have not been graded.
 
 ### 5.1 Task-list preparation
 
 | Participant | Gmail inbox | App inbox | Gmail | App | Time saved | Process satisfaction, Gmail → app |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
-| P01 | A | A | 9:23 | 2:10 | Not paired | 2/5 → 5/5 |
+| P01 | B | A | 9:23 | 2:10 | 7:13 (76.9%) | 2/5 → 5/5 |
 | P03 | B | A | 9:44 | 3:53 | 5:51 (60.1%) | 2/5 → 5/5 |
-| P05 | A | B | 6:00 | 3:00 timer; 4:32 log | 1:28–3:00 | 4/5 → 5/5 |
+| P05 | A | B | 6:00 | 3:00 | 3:00 (50.0%) | 4/5 → 5/5 |
 | P07 | A | B | Missing | 3:57 (marks: about 8:35) | N/A | 2/5 → missing |
 
-P03 saved 5:51 (60.1%). P05's timer gave 3:00, but its log shows 4:32 of visible activity (first suggestion opened to last task added) around a seven-minute hidden-tab gap when, per facilitator notes, Scan was explained; whether the timer paused is not recorded, so the saving lies between 1:28 and 3:00. P07's 3:57 matches no log interval. The sheet records no time limit or stop reason. Manual mark presses may be missing or extra; clicks and tab visibility are logged automatically. Satisfaction rose +3 (P03) and +1 (P05). P01 is unpaired (§4.3); its 2:10 ends before it acted at 3:59 on a suggestion it left pending by choice. List precision, recall and F1 remain unscored.
+Facilitator times are the primary measure: P01 saved 7:13, P03 5:51 and P05 3:00. Satisfaction rose +3, +3 and +1, respectively. Click logs record interaction events, not the facilitator's Task 1 start and stop marks. P05's log spans 4:32 from first suggestion opened to last task added, with a hidden-tab interval during which Scan was explained; P01's log includes a later action at 3:59 on a suggestion left pending by choice; P07's 3:57 has no matching log interval. These discrepancies do not replace the sheet times. P07's Gmail time is missing. List precision, recall and F1 remain unscored.
 
 ### 5.2 Questionnaire and follow-up tasks
 
@@ -278,14 +252,19 @@ Both charts use the [de-identified score summary](study_materials/results/questi
 
 ![Distribution of post-task ratings](figures/likert.svg)
 
-All four logs show the deadline reply approved (Task 2); saved values are unverified. For Calendar (Task 3), all four added the event and opened it in Google
-Calendar; P03 saved the rescheduled event; P05 saved a change only before approving the reschedule, P07 closed Manage event without saving, and P01 opened the proposed edit three times without approving it. P03 and P05 completed and reopened a task (Task 4); P07's reopen went
-to Suggestions and P01 did not reopen. For Task 5, P03 converted the assigned email, P05
-converted "Study center holiday hours" instead, and P01 and P07 converted none. Themes from the forms and notes are in §5.5.
+The study team confirms that all four participants completed each follow-up task:
+4/4 for Tasks 2, 3, 4 and 5. This count comes from team confirmation; the
+recording sheet supplies observations, and click logs do not independently verify every
+final app state. Notes record friction: P01 looked for edits in Active and struggled to find Create
+Task; P03 changed the Calendar time manually; P05 needed an explanation of Scan and
+some task details still need verification; P07 needed a subject reminder, encountered
+a disabled Calendar Save button, and saw a reopened item return to Suggestions.
+The sheet does not consistently distinguish independent success from success with help;
+log omissions alone cannot establish failure. Themes are in §5.5.
 
 ### 5.3 Interpretation
 
-Only P03's saving is consistent with its click log (3:44–4:02 by clicks; no Task 1 marks); both pairs rated the app higher. 
+All three participants with recorded Task 1 times were faster and rated the app higher in the app round. The team reports 4/4 completion on each follow-up task, with guidance or friction noted (§5.2). Different inboxes, Gmail-first order and unscored list accuracy prevent a causal or quality claim. The recording sheet supplies Task 1 timings; click logs provide context rather than equivalent start and stop times.
 
 ### 5.4 Ablation benchmark
 
@@ -315,11 +294,9 @@ set is too easy to separate the variants on accuracy; they differ in latency and
 
 ### 5.5 Qualitative themes
 
-The 16 open form answers (four per participant) were coded against a
-[codebook](study_materials/codebook.md) into five overlapping
-[themes](analysis/themes.md); counts are participants. The coding is provisional and
-AI-assisted, and review by human coders is pending. Facilitator notes add supporting
-observations.
+Sixteen open answers were coded into five overlapping
+[themes](analysis/themes.md) using a [codebook](study_materials/codebook.md).
+Counts are participants; coding was AI-assisted and awaits human review.
 
 | Theme | Participants |
 | --- | ---: |
@@ -341,9 +318,8 @@ observations.
 - **Requests.** P01 asked for updates on both Active and Suggestions, P03 for approved direct
   Calendar edits, and P05 for an export of unfinished tasks.
 
-Three notes fit no theme: P01 said in both rounds they would reply to a quick request at once
-rather than track it, which suggests to us letting users mark a suggestion done in place;
-P07 found waiting for the new email slow; and P07's reopened task went to Suggestions.
+P01 would reply to a quick request rather than track it, suggesting an in-place
+"done" action. P07 found new-email waiting slow; a reopened task went to Suggestions.
 
 ## 6. Limitations & Ethics
 
@@ -351,10 +327,12 @@ P07 found waiting for the new email slow; and P07's reopened task went to Sugges
 
 This informal class study had no IRB review. Participants read the consent form, which uses participant IDs and makes the click log, screen recording and exploration separate opt-ins, and, the team reports, agreed verbally; collecting no signatures departs from the form.
 
-With four sessions and two valid pairs (§5), against five to eight planned, this
+With four sessions and three recorded timing pairs (§5), against five to eight planned, this
 convenience sample is too small for causal or
 population claims and may not represent people with heavier email loads or less technical
 experience. Order may also be confounded with condition (§4.2). P05 reported using InboxToTask in daily studies (form answer and facilitator note), which may favor the app in that pair. The themes (§5.5) rest on short self-reports and notes, coded provisionally with AI assistance and not yet reviewed by human coders.
+
+Follow-up completion counts rely on team confirmation; the sheet and click logs do not independently verify every final state or consistently distinguish assisted success.
 
 Participants work only in fictional inboxes of 15 starting emails each and never connect their own
 Gmail. This protects privacy but does not test the volume, noise or personal content of
@@ -372,12 +350,13 @@ The benchmark (§4.8) is small and easy, has no thread context, and 18 of its 21
 Connecting grants identity and read-only Gmail access (§3.5). Read-only Gmail is a restricted
 scope that needs Google verification and a security assessment before public use.
 
-No step removes personal information before an email reaches Gemini (§3.10). The cleaned body
-and the sender are sent as they are, and no provider data terms are recorded. The database
-stores no full bodies, but it keeps sender, subject, a summary of up to 500 characters and
-evidence excerpts of up to 600 characters, all as plain text. After 30 days, excerpts are hidden
-from the user, not deleted; deletion needs a cleanup job that is off by default and scheduled
-by hand. Since December 3 the in-app [disclosure](<../../Checkpoint 3/app/web/src/scanConsent.ts>) matches this behavior. The de-identified study click logs stay public until grading and will be removed within 30 days after it, though they remain in git history.
+No step removes personal information before Gemini (§3.10), and no provider data terms
+are recorded. The database stores no full bodies, but keeps sender, subject, a summary
+up to 500 characters and evidence excerpts up to 600 characters as plain text. Excerpts
+are hidden after 30 days, not deleted; cleanup is off by default. The in-app
+[disclosure](<../../Checkpoint 3/app/web/src/scanConsent.ts>) reflects this. De-identified
+study logs remain public until grading and will be removed within 30 days afterward,
+although git history retains them.
 
 ### 6.3 Model safety
 
@@ -390,23 +369,24 @@ passes, and the user's approval is the last check (§3.6).
 
 ### 6.4 Features not built
 
-Scanning with the app closed is not built; checks run only in an open browser (§3.7). Users
-cannot delete their account or export their data in the app. They can disconnect Google, which
-revokes the grant, and delete individual scanned emails. Removing the account itself requires an
-administrator.
+Checks run only while the app is open (§3.7). Users can disconnect Google and delete
+individual scanned emails, but in-app account deletion and data export are absent.
 
 ## 7. Conclusion
 
 InboxToTask keeps a person between the model and the task list. The model only suggests;
 backend code checks its output and quotes, and only the user's approval creates a task or a
-Calendar event (§3.3, §3.4, §3.6). In the two valid pairs, process satisfaction was higher with the app, but only P03's saving is consistent with its log (§5). Whether the combined workflow produces a more accurate list,
+Calendar event (§3.3, §3.4, §3.6). In all three recorded timing pairs, the app round was faster and process satisfaction was higher (§5). Whether the combined workflow produces a more accurate list,
+and all four participants reportedly completed Tasks 2–5. Whether the combined workflow produces a more accurate list,
 and whether people correct model mistakes, remains unmeasured with the available final lists
 and snapshots. On the fictional benchmark, every successful call found every expected task, and
 MEDIUM thinking added latency, cost and the only timeouts (§5.4).
 
 The design has known gaps. The checks confirm that a quote exists, not that its deadline or
 owner is right (§6.3). No step removes personal information before the model (§3.10).
-Future work should run scan calls in parallel and stream results, since a baseline call took a median 5.8 s per email (§5.4) and waiting for new email felt slow (§5.5); mask names and addresses before Gemini while the full email is read in the app, fetched on demand and never stored; let users mark a suggestion done in place and turn Passive items into tasks more easily; add harder benchmark cases with thread context; and build closed-app scanning, account deletion and Google verification.
+Future work includes faster, parallel scans; masking personal details before Gemini;
+easier in-place completion and Passive-to-task conversion; harder benchmarks with
+thread context; closed-app scanning; account deletion; and Google verification.
 
 ## References
 

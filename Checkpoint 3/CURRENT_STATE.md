@@ -1413,3 +1413,14 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
   - `themes.md`: the P06 line and the quote-consent note.
   - `questionnaires.md`: its open-differences list.
   - `consent.md`: placeholders.
+
+## CP4 study-record correction — December 4, 2026
+
+Branch `sania/cp4-study-record-corrections` corrects the final report against the current
+recording sheet: P01 used Gmail B and app A, making three recorded Task 1 timing pairs;
+P01 saved 7:13 and P05's facilitator time gives a 3:00 saving. The study team confirmed
+4/4 completion for each app-only follow-up task (Tasks 2–5). The report attributes that
+count to the team and keeps guidance, log gaps and unverified final-state details distinct.
+The report is 4,485 words. Verification: sheet rows and time arithmetic checked,
+referenced report paths checked, and `git diff --check` passed. No application code,
+hosted setting or issue status changed.

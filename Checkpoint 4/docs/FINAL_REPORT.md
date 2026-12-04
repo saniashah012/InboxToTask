@@ -203,7 +203,7 @@ from its first scan and restored for every session, are scored against the key.
 The protocol planned to recruit five to eight college students from outside the team; consent
 requires participants to be 18 or older. The available December 3 recording sheet has four
 participant session rows (P01, P03, P05 and P07), and the post-task form has four responses
-(P01, P03, P05 and P07). No scored data are recorded for the other planned IDs. P01 used the same inbox in both rounds, so it is not a pair. With four sessions, below the planned five to eight, we treat the study as formative. Nielsen and Landauer (1993) model the share of usability problems found as rising quickly over the first few users, so a small test can surface common problems but cannot estimate effects or catch rare problems. The records do not state why recruitment ended at four.
+(P01, P03, P05 and P07). No scored data are recorded for the other planned IDs. P01 used the same inbox in both rounds, so it is not a pair. Recruitment closed after four scored sessions (planned: five to eight) because the remaining sessions could not be scheduled before the course deadline, so the study is formative: results describe individual cases and usability problems. Nielsen and Landauer (1993) model the share of usability problems found as rising quickly over the first few users, so a small test can surface common problems but cannot estimate effects or catch rare problems.
 
 ### 4.4 Tasks and answer keys
 

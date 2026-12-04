@@ -2,8 +2,8 @@
 
 This is a draft outline for the team to edit. It covers the eight slides in the
 [assignment's guide](../CP4_INSTRUCTIONS.md#final-presentation-guide--8-minutes).
-Only slides that need no study data are written out. Slides 4 and 5 wait for the scored
-sessions. Every claim cites the section of the [final report](../docs/FINAL_REPORT.md) it
+There is no study data yet, so slides 4 and 5 show what will be measured and slide 8 states
+the conclusion without results. Every claim cites the section of the [final report](../docs/FINAL_REPORT.md) it
 comes from. No number on a slide may be missing from the report.
 
 ## Time budget
@@ -87,13 +87,28 @@ Task 1 is a task list in both conditions. Tasks 2 to 5 cover changed deadlines, 
 
 ## Slide 4: Quantitative results (1:30)
 
-`TODO(data): charts and tables of precision, recall, F1, time, UMUX-Lite and the ablation comparison. Needs the scored sessions (#76), the figures (#77) and the ablation runs (#75).`
+**On slide**
+- Results pending: the scored sessions and the ablation have not been run (§5)
+- What we will report: precision, recall and F1; deadline and owner accuracy; time; satisfaction; UMUX-Lite (§4.5)
+- AI-only baseline: the starting suggestions, scored with the same rules (§4.2)
+- Analysis: paired differences and medians; Wilcoxon tests as exploratory only (§4.6)
+- Scoring scripts are ready for the session data (§5)
+
+**Speaker notes (1:30)**
+We do not have results yet. The scored sessions and the ablation have not been run, so this slide shows what we will measure. Each participant's final task list is matched to an answer key, which gives precision, recall and F1, plus deadline and owner accuracy. We also record time, satisfaction and a UMUX-Lite score for InboxToTask. The model's starting suggestions are scored with the same rules as an AI-only baseline. With five to eight people, we will report paired differences and medians, and treat any test as exploratory. The scoring scripts are already written. (§4.2, §4.5, §4.6, §5)
 
 ---
 
 ## Slide 5: Qualitative insights (1:00)
 
-`TODO(data): interview themes on trust, usefulness and friction. Needs the interview coding and codebook (#79).`
+**On slide**
+- Interview themes pending: trust, usefulness and friction (§4.6)
+- Two teammates will code the interviews, then reconcile their codes (§4.6)
+- Not written yet: the codebook and the trust and access-understanding questions (§4.1, §4.6)
+- The in-class sessions were the pilot and are left out of results (§4.7)
+
+**Speaker notes (1:00)**
+We have no interview findings yet. After the scored sessions, two teammates will code the interviews for trust, usefulness and friction, then reconcile their codes. The codebook and the questionnaire items on trust and on what the system can access are not written yet. The in-class sessions were our pilot, so they are not part of the results. (§4.1, §4.6, §4.7)
 
 ---
 
@@ -138,7 +153,8 @@ We left things out on purpose. The model request declares no tools, and there is
 - Not built: scanning with the app closed (§6.4)
 - Not built: account deletion and data export in the app; cleanup of stored excerpts is off (§6.4, §6.2)
 - Left out by design, could be revisited: personal information removal before the model, vector store, tool-calling agent (§3.10)
-- Conclusion: `TODO(data): headline finding (#76)`
+- Conclusion: the model only suggests; the user's approval creates every task and Calendar event (§7)
+- Open until the scored sessions run: is this faster or more accurate than working by hand? (§7)
 
 **Speaker notes (0:30)**
-Several things are not built. Scanning with the app closed, account deletion and data export are not built, and cleanup of stored excerpts exists but is turned off. We also have no step that removes personal information before the model. The team has not yet chosen which of these to build next. Our conclusion depends on the scored sessions, so it is still to come. (§6.4, §6.2, §3.10)
+Several things are not built. Scanning with the app closed, account deletion and data export are not built, and cleanup of stored excerpts exists but is turned off. We also have no step that removes personal information before the model. The team has not yet chosen which of these to build next. InboxToTask keeps a person between the model and the task list. Whether that beats working by hand waits on the scored sessions. (§6.4, §6.2, §3.10, §7)

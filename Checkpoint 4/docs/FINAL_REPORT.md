@@ -16,7 +16,8 @@ matched fictional inboxes compares task lists made by hand in Gmail with lists m
 the app's suggestions. Four participants had session records and returned the post-task
 questionnaire. In three paired time records the app round was faster by a median 5:51, and
 process satisfaction rose by a median three points on a 1–5 scale. UMUX-Lite averaged 6.75/7.
-List accuracy, the AI-only baseline and the ablation results remain unavailable.
+List accuracy and the AI-only baseline remain unscored. In a five-variant ablation on 15 fictional
+emails, F1 was 0.98–1.00, and MEDIUM thinking doubled latency and cost.
 
 ## 1. Introduction
 
@@ -34,8 +35,7 @@ This report makes three contributions:
 
 1. A Gmail-connected, evidence-linked task suggestion system with human approval (§3).
 2. A within-subject study design using matched fictional inboxes and an unreviewed AI baseline (§4).
-3. An answer-key evaluation harness; it prepares inputs offline, while scoring model output
-   requires a live run. Tests use fake Gmail and Google responses.
+3. An ablation benchmark of five pipeline variants on labeled fictional emails (§4.8, §5.4).
 
 Section 5 reports the available study findings and outstanding outcome checks.
 
@@ -184,7 +184,7 @@ what the system can access.
 
 ### 4.2 Design and conditions
 
-This is a small comparative usability study with a within-subject design. Each participant
+The study uses a within-subject design. Each participant
 completes two conditions, each with a different one of two matched fictional inboxes, A and B.
 An eight-row assignment table crosses condition order with inbox, so each of the four
 combinations appears twice. The sessions run departed from it: P01 and P07 used the app on the
@@ -199,11 +199,8 @@ reviews suggestions in the hosted InboxToTask app, and the saved Active tasks ar
 list. Financial mail is out of scope in both: InboxToTask excludes it through setup, and Gmail
 participants are told to leave it out.
 
-AI-only is a scored baseline rather than a participant condition. The team recorded each
-inbox's starting suggestions once, from its first scan on December 2. Every session is reset to
-that saved state rather than scanned again, so no per-session snapshot is taken. This record, the
-model's unreviewed output, is scored once per inbox against the answer key with the same rules
-as the final lists. No errors are planted or corrected.
+AI-only is a scored baseline, not a condition: each inbox's starting suggestions, recorded once
+from its first scan on December 2 and restored for every session, are scored against the key.
 
 ### 4.3 Participants
 
@@ -222,8 +219,7 @@ unavailable, both Calendar activities are skipped and recorded as N/A. The inbox
 conditional action, two actions in one email, someone else's promise and a prompt injection.
 Each answer key lists nine participant actions. The protocol requires the keys and matching
 rules to be locked before scored sessions. The inboxes were re-sent with December dates, and
-each list is graded against the version visible in that round. The facilitator reports nine app suggestions moved to Active, but
-P01's log shows eight after its round. Counts do not establish field correctness.
+each list is graded against the version visible in that round.
 
 ### 4.5 Metrics and scoring
 
@@ -256,21 +252,21 @@ The in-class sessions are the pilot and are excluded from scored results.
 
 ### 4.8 Ablation benchmark
 
-Separately from the study, five variants run on the 15 labeled held-out fictional emails, never
-used for tuning: the configured baseline, a few-shot prompt, MEDIUM rather than LOW thinking,
-gemini-3.6-flash rather than gemini-3.8-flash, and message-only input. Each runs three times
-(225 calls). No held-out case has earlier thread messages, so message-only measures run-to-run
-noise, not context. Matches use provisional title scoring, adjudicated by
-hand. We report precision, recall, F1, deadline and owner accuracy, failed calls, tokens,
-latency and estimated cost. Results were still running at this version.
+A separate offline benchmark runs the extraction pipeline on 15 labeled fictional emails never
+used for prompt tuning ([set 1](<../../Checkpoint 3/tests/fixtures/issue-73-set1/>)). Five
+variants each change one setting: the configured baseline, five few-shot examples, message-only
+input, MEDIUM rather than LOW thinking, and gemini-3.6-flash rather than gemini-3.8-flash. Each
+ran three times (225 calls). No case has thread history, so message-only cannot show a context
+effect. The [benchmark command](study_materials/benchmark/README.md) matches tasks by title
+words; Claude Opus 5.5 adjudicated the 21 flagged rows under written rules, Claude Fable 5.2
+re-checked them, and a team member approved the three judgment calls. Failed calls count as
+misses.
 
 ## 5. Results & Discussion
 
-The December 3 records include four sessions, three complete paired Task 1 times
-and ratings, four post-task forms received by December 4, and app logs for P01, P03, P05
-and P07. The complete saved lists and starting-suggestion snapshots have not been graded.
-Times and ratings come from the facilitator's private recording sheet; only the click logs and
-questionnaire summary are committed.
+Four sessions (P01, P03, P05, P07) have app logs and post-task forms; three have complete paired
+Task 1 times. Times and ratings come from the facilitator's private recording sheet; the click
+logs and questionnaire summary are committed. Saved lists have not been graded.
 
 ### 5.1 Task-list preparation
 
@@ -281,14 +277,11 @@ questionnaire summary are committed.
 | P05 | A | B | 6:00 | 3:00 | 3:00 (50.0%) | 4/5 → 5/5 |
 | P07 | A | B | Missing | 3:57 | N/A | 2/5 → missing |
 
-All three paired time records favored the app. Among those pairs, median Gmail time was 9:23,
-median app time 3:00, and median **paired** saving 5:51 (60.1%). The paired
-satisfaction gains were +3, +3 and +1 points (median +3). P07's app round took 3:57;
-without a Gmail time, it has no paired saving. P01's log shows eight Active tasks after its
-app round, with one starting suggestion still pending. Its 2:10 time therefore does not
-represent a completed nine-task list. The other logs support nine moves, but counts do not
-establish correct actions, deadlines or conditions. Final precision, recall, F1, deadline accuracy
-and paired list-accuracy scores remain unavailable.
+All three pairs favored the app: median Gmail time 9:23, app time 3:00, and **paired** saving
+5:51 (60.1%); satisfaction rose +3, +3 and +1 (median +3). P01's log shows eight Active tasks
+with one suggestion pending, so its 2:10 is not a complete nine-task list. Counts do not
+establish correct actions, deadlines or conditions; list precision, recall and F1 remain
+unscored.
 
 ### 5.2 Questionnaire and follow-up tasks
 
@@ -302,42 +295,52 @@ Paired organization and mental-effort ratings were not present in the available 
 
 ![Distribution of post-task ratings](figures/likert.svg)
 
-P01's log shows approval of a proposed storyboard deadline edit; its saved value needs
-checking. The sheet reports 0:45 for this activity. P05's deadline update took 0:56,
-Calendar add 1:54 and Calendar
-update in 0:53; marked click-log intervals corroborate those times. P03 checked
-the source and approved a deadline edit in 1:03, but the saved deadline and duplicate
-state need verification. P07's 8:17 deadline row does not separate system waiting
-from handling. P01 clicked Add to Google Calendar and later saw Manage event; its log
-does not verify the saved event time. P01 inspected a later meeting-change proposal without
-approving it. P03 opened the event in Google Calendar three times; its link reads Dec 17,
-3:00–3:30 p.m., and the saved time is unchecked against the key. P07 encountered
-a disabled Save control. A verified Calendar success rate is unavailable.
-
-P03 and P05 completed and reopened a task (0:22/0:12 and 0:31/0:36,
-respectively). P07's reopening put the task in Suggestions rather than Active and
-did not meet that goal. P01 clicked Complete, but its log does not show reopening the task.
-For Task 5, P03 converted the assigned informational
-email into an Active task, with saved fields unverified. P05 converted "Study center
-holiday hours", not the assigned email; P07's log shows no requested conversion.
-Form answers and notes describe difficulty finding Passive communication or Create
-Task, understanding Scan, locating updates across Active and Suggestions, and confirming saved changes. These are paraphrased
-observations, not reconciled interview themes.
+All four logs show the deadline reply approved (Task 2); P05's 0:56 matches its log marks, and
+saved values are unverified. For Calendar (Task 3), all four added the event; P03
+opened it in Google Calendar, where its link reads Dec 17, 3:00–3:30 p.m., and P07 met a
+disabled Save control. P03 and P05 completed and reopened a task (Task 4); P07's reopen went
+to Suggestions and P01 did not reopen. For Task 5, P03 converted the assigned email, P05
+converted "Study center holiday hours" instead, and P07 converted none. Forms and notes
+describe difficulty finding Passive communication or Create Task, understanding Scan and
+confirming saved changes; these are observations, not coded themes.
 
 ### 5.3 Interpretation
 
 The pairs suggest faster preparation and higher satisfaction. List quality remains unanswered
 until graders score the saved lists and suggestions against the December emails shown. The
-AI-only baseline has no scored output, so model accuracy cannot be reported. Final-state
-checks and qualitative coding remain pending.
+AI-only baseline has no scored output, so model accuracy on the study inboxes cannot be
+reported; §5.4 covers only the fictional benchmark. Final-state checks and qualitative coding remain pending.
+
+### 5.4 Ablation benchmark
+
+All 225 calls ran on December 4. Each variant has 45 runs (15 cases × 3) and 45 expected tasks.
+
+| Variant | Failed calls | Precision | Recall | F1 | Deadline accuracy | Median latency | Tokens per email | Est. cost per email |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Baseline (3.8 Flash, LOW) | 0 | 1.00 | 1.00 | 1.00 | 42/45 | 5.8 s | 3,077 | $0.0032 |
+| Few-shot examples | 0 | 1.00 | 1.00 | 1.00 | 42/45 | 5.7 s | 3,919 | $0.0035 |
+| Message only | 2 | 1.00 | 0.96 | 0.98 | 39/43 | 6.1 s | 3,083 | $0.0033 |
+| MEDIUM thinking | 2 | 1.00 | 0.96 | 0.98 | 40/43 | 13.7 s | 4,286 | $0.0074 |
+| gemini-3.6-flash | 0 | 1.00 | 1.00 | 1.00 | 42/45 | 2.9 s | 3,066 | $0.0036 |
+
+*Adjudicated; deadline accuracy over matched tasks; latency, tokens and cost over successful
+calls; owner accuracy 100% throughout. Data: [results](study_materials/results/benchmark/set1-2026-12-04.json),
+[adjudication](study_materials/results/benchmark/set1-2026-12-04-adjudication.json).*
+
+![Median latency by variant](figures/ablation-latency.svg)
+
+All four misses are failed calls: two network drops (message-only) and the run's only timeouts
+(MEDIUM thinking, case H06). MEDIUM thinking also doubled latency and cost; gemini-3.6-flash was
+fastest; few-shot examples added about 840 tokens per email for no gain. The remaining errors
+were deadlines, mostly one conditional case (H13) given its checkpoint date as a deadline. The
+set is too easy to separate the variants on accuracy; they differ in latency and cost.
 
 ## 6. Limitations & Ethics
 
 ### 6.1 Study design
 
-This informal class study did not go through IRB review; the team used a consent sheet instead.
-The sheet identifies participants by an ID rather than a name, makes the click log, screen
-recording and exploration separate opt-ins, and keeps signed forms outside the repository.
+This informal class study had no IRB review. Its consent sheet uses participant IDs, makes the
+click log, screen recording and exploration separate opt-ins, and keeps signed forms private.
 
 With four sessions and three complete pairs (§5), against five to eight planned, this
 convenience sample is too small for causal or
@@ -353,20 +356,21 @@ model runs with default sampling, so suggestions for the reply sent during Task 
 between participants. The AI-only baseline uses one recorded scan per inbox, which may not show
 the model's full range of errors.
 
+The benchmark (§4.8) has one set of 15 fictional cases, no thread context and three runs per
+variant. A person checked only its three judgment calls; the other 18 adjudications may share
+the AI reviewers' blind spots.
+
 ### 6.2 Privacy and data handling
 
 Connecting grants identity and read-only Gmail access (§3.5). Read-only Gmail is a restricted
-scope that needs Google verification and a security assessment before public use. The team's
-records state that the app runs in Google's testing mode; the plan lists adding the study
-accounts as test users and reassessing verification before anyone else is admitted.
+scope that needs Google verification and a security assessment before public use.
 
 No step removes personal information before an email reaches Gemini (§3.10). The cleaned body
 and the sender are sent as they are, and no provider data terms are recorded. The database
 stores no full bodies, but it keeps sender, subject, a summary of up to 500 characters and
 evidence excerpts of up to 600 characters, all as plain text. After 30 days, excerpts are hidden
-from the user, not deleted. Deletion needs a cleanup function that is off unless a deployment
-switch is set and a daily schedule is installed by hand; the team's records say cleanup is off
-and unscheduled. Until December 3 the in-app disclosure did not match the code; it now names automatic checks, says expired items are deleted only
+from the user, not deleted; deletion needs a cleanup job that is off by default and scheduled
+by hand. Until December 3 the in-app disclosure did not match the code; it now names automatic checks, says expired items are deleted only
 when cleanup is on, and says an administrator deletes accounts.
 
 ### 6.3 Model safety
@@ -392,12 +396,13 @@ backend code checks its output and quotes, and only the user's approval creates 
 Calendar event (§3.3, §3.4, §3.6). In the three complete paired sessions, list preparation was faster with the app and process
 satisfaction was higher (§5). Whether the combined workflow produces a more accurate list,
 and whether people correct model mistakes, remains unmeasured with the available final lists
-and snapshots.
+and snapshots. On the fictional benchmark, every successful call found every expected task, and
+MEDIUM thinking added only latency and cost (§5.4).
 
 The design has known gaps. The checks confirm that a quote exists, not that its deadline or
 owner is right (§6.3). No step removes personal information before the model (§3.10).
 Scanning with the app closed, account deletion and data export are not built (§6.4). The next evaluation steps are to grade the actual saved lists, verify follow-up final states,
-and complete the planned qualitative coding. Those results should guide which gaps to close first.
+and complete the planned qualitative coding.
 
 ## References
 

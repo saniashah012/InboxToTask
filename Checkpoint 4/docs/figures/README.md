@@ -24,3 +24,11 @@ Planned figures:
   it: GitHub renders Mermaid in Markdown, or paste the block into https://mermaid.live and
   export PNG or SVG from there. Keep the figure in step with §3: no component or arrow that §3
   does not describe.
+- [benchmark-design.md](benchmark-design.md): how the held-out cases, five variants, repeated
+  runs, scoring and charts fit together in the ablation benchmark.
+- [ablation-f1.svg](ablation-f1.svg), [ablation-latency.svg](ablation-latency.svg) and
+  [ablation-cost.svg](ablation-cost.svg): the December 4, 2026 ablation run (§5.4 of the report),
+  using adjudicated F1, with latency and estimated cost over successful calls. Regenerate them
+  with [`scripts/benchmark-charts.mjs`](scripts/benchmark-charts.mjs) and the command in the
+  [benchmark runbook](../study_materials/benchmark/README.md). Without `--adjudication` the
+  script draws provisional automatic scores, which are not final accuracy.

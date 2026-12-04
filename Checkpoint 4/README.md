@@ -17,7 +17,7 @@ Status is as of the commit this file is in. "Draft" means written and open to te
 | Study results inputs and scoring commands (no results committed) | [docs/study_materials/results/README.md](docs/study_materials/results/README.md) | draft |
 | Figure 1, architecture and dataflow | [docs/figures/architecture.md](docs/figures/architecture.md) | draft |
 | Figures from study data (time on task, success, precision/recall/F1, trust and usability) | [docs/figures/](docs/figures/) | waiting on study data (#76) |
-| Ablation results and figures | [docs/figures/](docs/figures/) | waiting on benchmark runs (#75) |
+| Ablation results and figures | [docs/figures/](docs/figures/), report §4.8 and §5.4 | draft (December 4 run adjudicated; branch `sania/issue-75-benchmark`, not yet reviewed, #75) |
 | Scoring and chart scripts | [docs/figures/scripts/](docs/figures/scripts/) | draft |
 | `/app/` code | [Checkpoint 3/app](<../Checkpoint 3/app/>), which stays there unless the team decides otherwise (decision D7 in the plan) | done |
 | Install and run guide | [Checkpoint 3/app/INSTALL.md](<../Checkpoint 3/app/INSTALL.md>) | draft (not yet run on a clean machine, #87) |

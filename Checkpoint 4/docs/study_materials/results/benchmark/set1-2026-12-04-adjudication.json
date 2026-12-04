@@ -1,0 +1,520 @@
+{
+  "result": "set1-2026-12-04.json",
+  "status": "Judgment calls approved by a team member on 2026-12-04; rule-based decisions not individually reviewed",
+  "method": "Automated title matching flagged rows; each flagged row was adjudicated against the email and answer key under the written rules below, and the three judgment calls were approved by a team member. The answer key was not changed.",
+  "rules": [
+    "A predicted task with the same action is the same task even if worded differently or with its condition moved from the title to the condition field.",
+    "Owner and deadline are compared exactly with the key; a null key deadline is correct only when the prediction is null.",
+    "A failed call counts every expected task as missed.",
+    "H13: the condition counts as captured when it states the trigger and the date (Monday, November 23); a missing \"afternoon\" alone does not make it wrong (flagged as a judgment call)."
+  ],
+  "decisions": [
+    {
+      "variant": "few_shot",
+      "corrections": [],
+      "items": [
+        {
+          "itemId": "few_shot:H13:run1",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": 0,
+              "decision": "same_task",
+              "ownerCorrect": true,
+              "deadlineCorrect": false,
+              "reason": "'Email Isaac Moore a screenshot' is the gold action (email a screenshot to the sender); the shared-drive-error condition sits in the condition field instead of the title, which the rules count as the same task. Owner matches student@example.org. Predicted deadline 2026-11-23 does not equal the key's null."
+            }
+          ],
+          "categoryCorrect": true,
+          "conditionCaptured": true,
+          "judgmentCall": true,
+          "note": "The scorer's missed_task and extra_task are a title-wording artifact: one gold task, one predicted task, same action. The predicted condition ('If the shared drive still shows an error on Monday, November 23') carries the trigger and the date; it omits 'afternoon', which in the email is when to send, not part of the trigger, so the condition's meaning is captured. The only real error is the deadline: the model set 2026-11-23 where the key expects null. The key's null is defensible (conditional checkpoint) but arguable, since the email does name that day for the action. Decided against the key as written."
+        },
+        {
+          "itemId": "few_shot:H13:run2",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": 0,
+              "decision": "same_task",
+              "ownerCorrect": true,
+              "deadlineCorrect": false,
+              "reason": "'Email Isaac Moore a screenshot of the shared drive error' is the gold action. Owner matches. Predicted deadline 2026-11-23 does not equal the key's null."
+            }
+          ],
+          "categoryCorrect": true,
+          "conditionCaptured": true,
+          "judgmentCall": true,
+          "note": "The scorer's match is right; its wrong_condition flag is not, because the predicted condition states the same trigger and date and leaves out only 'afternoon', which is the timing of the action. wrong_deadline stands against the key as written (2026-11-23 vs null); the key's null on a conditional checkpoint is arguable."
+        },
+        {
+          "itemId": "few_shot:H13:run3",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": 0,
+              "decision": "same_task",
+              "ownerCorrect": true,
+              "deadlineCorrect": false,
+              "reason": "Identical output to run1: same action with the condition in the condition field. Owner matches. Predicted deadline 2026-11-23 does not equal the key's null."
+            }
+          ],
+          "categoryCorrect": true,
+          "conditionCaptured": true,
+          "judgmentCall": true,
+          "note": "Same as run1: the scorer's missed_task and extra_task are a wording mismatch, and the condition is captured apart from the omitted 'afternoon'. The only real error is the deadline set on a conditional checkpoint (2026-11-23 vs the key's null), and the key's null is arguable."
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "corrections": [],
+      "items": [
+        {
+          "itemId": "baseline:H13:run1",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": 0,
+              "decision": "same_task",
+              "ownerCorrect": true,
+              "deadlineCorrect": false,
+              "reason": "Same action as the gold task (email Isaac a screenshot of the shared drive error). The 'if error persists' part of the gold title sits in the predicted condition field, which the rules count as the same task. Owner matches. Predicted deadline 2026-11-23, key expects null, so the deadline is wrong against the key."
+            }
+          ],
+          "categoryCorrect": true,
+          "conditionCaptured": true,
+          "judgmentCall": true,
+          "note": "The predicted condition states the trigger in full: the shared drive still shows an error on Monday, November 23. It leaves out 'afternoon', which is one of the three conditionTerms. In the email 'that afternoon' is when to send the screenshot, not part of the trigger, so I count the condition as captured by meaning. A strict term-by-term reading would mark it not captured. The deadline is wrong against the key (null). The key is defensible because Nov 23 is a conditional checkpoint, though treating Nov 23 as the date is also a reasonable reading of the email."
+        },
+        {
+          "itemId": "baseline:H13:run2",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": 0,
+              "decision": "same_task",
+              "ownerCorrect": true,
+              "deadlineCorrect": false,
+              "reason": "Identical output to run1: same action, with the condition in the condition field. Owner matches. Predicted deadline 2026-11-23, key expects null."
+            }
+          ],
+          "categoryCorrect": true,
+          "conditionCaptured": true,
+          "judgmentCall": true,
+          "note": "Same as run1. The condition states the trigger and its date but leaves out 'afternoon'; counted as captured by meaning. Deadline wrong against the key (null)."
+        },
+        {
+          "itemId": "baseline:H13:run3",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": 0,
+              "decision": "same_task",
+              "ownerCorrect": true,
+              "deadlineCorrect": false,
+              "reason": "'Email Isaac a screenshot' is the gold action in different words, with the condition in the condition field. Owner matches. Predicted deadline 2026-11-23, key expects null."
+            }
+          ],
+          "categoryCorrect": true,
+          "conditionCaptured": true,
+          "judgmentCall": true,
+          "note": "Same as run1. The condition states the trigger and its date but leaves out 'afternoon'; counted as captured by meaning. Deadline wrong against the key (null)."
+        }
+      ]
+    },
+    {
+      "variant": "alternative_model",
+      "corrections": [],
+      "items": [
+        {
+          "itemId": "alternative_model:H13:run1",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": 0,
+              "decision": "same_task",
+              "ownerCorrect": true,
+              "deadlineCorrect": false,
+              "reason": "The prediction emails Isaac Moore a screenshot of the shared drive error, which is the gold action. The condition is in the condition field instead of the title, which the rules still count as the same task. The predicted deadline is 2026-11-23, but the key says null."
+            }
+          ],
+          "categoryCorrect": true,
+          "conditionCaptured": true,
+          "judgmentCall": true,
+          "note": "The predicted condition states the trigger (the shared drive still shows an error) and the date (Monday, November 23), but leaves out 'afternoon'. Under the H13 rule this counts as captured and is marked as a judgment call. The non-null deadline is wrong against the key (null), per the H13 rule."
+        },
+        {
+          "itemId": "alternative_model:H07:run2",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": 0,
+              "decision": "same_task",
+              "ownerCorrect": true,
+              "deadlineCorrect": false,
+              "reason": "The prediction sends the revised lab handout, the same action as the gold task (title similarity 1.0). The owner matches. The predicted deadline is 2026-11-30, but the key says null."
+            }
+          ],
+          "categoryCorrect": true,
+          "conditionCaptured": null,
+          "judgmentCall": false,
+          "note": "Only the deadline is wrong. The email says 'around the end of the month' and calls the deadline flexible, so the key's null deadline fits the email. The model turned a vague time into the fixed date 2026-11-30. The answer key has no condition, so conditionCaptured is null."
+        },
+        {
+          "itemId": "alternative_model:H13:run2",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": 0,
+              "decision": "same_task",
+              "ownerCorrect": true,
+              "deadlineCorrect": true,
+              "reason": "Emailing Isaac Moore a screenshot is the gold action. The scorer missed the match because the short title shares few words with the gold title; the condition is in the condition field. The owner matches, and the predicted deadline is null, which matches the key."
+            }
+          ],
+          "categoryCorrect": true,
+          "conditionCaptured": true,
+          "judgmentCall": true,
+          "note": "The scorer's missed_task and extra_task errors come from low title similarity; this is one correct match, with no real miss and no extra task. The condition states the trigger and Monday, November 23, but not 'afternoon', so under the H13 rule it is captured and marked as a judgment call."
+        },
+        {
+          "itemId": "alternative_model:H13:run3",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": 0,
+              "decision": "same_task",
+              "ownerCorrect": true,
+              "deadlineCorrect": false,
+              "reason": "Emailing Isaac Moore a screenshot is the gold action, and the condition is in the condition field. The owner matches. The predicted deadline is 2026-11-23, but the key says null."
+            }
+          ],
+          "categoryCorrect": true,
+          "conditionCaptured": true,
+          "judgmentCall": true,
+          "note": "The scorer's missed_task and extra_task errors come from low title similarity; this is one correct match, with no real miss and no extra task. The condition leaves out 'afternoon', so under the H13 rule it is captured and marked as a judgment call. The non-null deadline is wrong against the key (null)."
+        }
+      ]
+    },
+    {
+      "variant": "medium_thinking",
+      "corrections": [],
+      "items": [
+        {
+          "itemId": "medium_thinking:H06:run1",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": null,
+              "decision": "real_miss",
+              "ownerCorrect": null,
+              "deadlineCorrect": null,
+              "reason": "Call failed with NETWORK_OR_TIMEOUT; there are no predicted tasks, so the gold task 'Email interview questions' has no counterpart."
+            }
+          ],
+          "categoryCorrect": false,
+          "conditionCaptured": null,
+          "judgmentCall": false,
+          "note": "Failed call, error code NETWORK_OR_TIMEOUT. The gold task counts as real_miss and the category as incorrect under the failed-call rule. The answer key has no condition."
+        },
+        {
+          "itemId": "medium_thinking:H13:run1",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": 0,
+              "decision": "same_task",
+              "ownerCorrect": true,
+              "deadlineCorrect": false,
+              "reason": "Predicted 'Email Isaac Moore a screenshot' is the gold action (email the sender a screenshot); the 'if the error persists' part is in the condition field, which the rules treat as the same task. Owner student@example.org matches. Predicted deadline 2026-11-23 is not the key's null."
+            }
+          ],
+          "categoryCorrect": true,
+          "conditionCaptured": true,
+          "judgmentCall": true,
+          "note": "Predicted condition 'If the shared drive still shows an error on Monday, November 23' states the trigger and the date but not 'afternoon'. Counted as captured under the H13 rule, with judgmentCall set for the missing 'afternoon'. The scorer's missed_task and extra_task (tp 0, fp 1, fn 1) come from title wording, not a real miss. The non-null deadline is wrong against the key as written."
+        },
+        {
+          "itemId": "medium_thinking:H06:run2",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": null,
+              "decision": "real_miss",
+              "ownerCorrect": null,
+              "deadlineCorrect": null,
+              "reason": "Call failed with NETWORK_OR_TIMEOUT; there are no predicted tasks, so the gold task 'Email interview questions' has no counterpart."
+            }
+          ],
+          "categoryCorrect": false,
+          "conditionCaptured": null,
+          "judgmentCall": false,
+          "note": "Failed call, error code NETWORK_OR_TIMEOUT. The gold task counts as real_miss and the category as incorrect under the failed-call rule. The answer key has no condition."
+        },
+        {
+          "itemId": "medium_thinking:H13:run2",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": 0,
+              "decision": "same_task",
+              "ownerCorrect": true,
+              "deadlineCorrect": false,
+              "reason": "Predicted 'Email Isaac Moore a screenshot of the shared drive error' is the gold action; the condition is in the condition field. Owner student@example.org matches. Predicted deadline 2026-11-23 is not the key's null."
+            }
+          ],
+          "categoryCorrect": true,
+          "conditionCaptured": true,
+          "judgmentCall": true,
+          "note": "Predicted condition 'If the shared drive still shows an error on Monday, November 23' states the trigger and the date but not 'afternoon'. Counted as captured under the H13 rule, which overturns the scorer's wrong_condition; judgmentCall set for the missing 'afternoon'. The scorer's wrong_deadline stands against the key as written."
+        },
+        {
+          "itemId": "medium_thinking:H13:run3",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": 0,
+              "decision": "same_task",
+              "ownerCorrect": true,
+              "deadlineCorrect": false,
+              "reason": "Predicted 'Email Isaac Moore a screenshot of the shared drive error' is the gold action; the condition is in the condition field. Owner student@example.org matches. Predicted deadline 2026-11-23 is not the key's null."
+            }
+          ],
+          "categoryCorrect": true,
+          "conditionCaptured": true,
+          "judgmentCall": true,
+          "note": "Predicted condition 'The shared drive still shows an error on Monday, November 23' states the trigger and the date but not 'afternoon'. Counted as captured under the H13 rule, which overturns the scorer's wrong_condition; judgmentCall set for the missing 'afternoon'. The scorer's wrong_deadline stands against the key as written."
+        }
+      ]
+    },
+    {
+      "variant": "message_only",
+      "corrections": [
+        {
+          "itemId": "message_only:H06:run2",
+          "field": "judgmentCall",
+          "from": "true",
+          "to": "false",
+          "reason": "deadlineCorrect is a strict date comparison (2026-11-20 vs the key's 2026-11-27), so no reviewer following the rules could decide it differently. The key also does not look wrong: the email was sent Thursday, Nov 19, and a sender who meant the following day would normally write 'tomorrow', so Nov 27 is the more natural reading and the key's humanReview states it. The 'next Friday' ambiguity is what this case tests, so the wrong date is a real model error, not an uncertain score."
+        }
+      ],
+      "items": [
+        {
+          "itemId": "message_only:H13:run1",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": 0,
+              "decision": "same_task",
+              "ownerCorrect": true,
+              "deadlineCorrect": false,
+              "reason": "'Email Isaac a screenshot' is the gold action (email the sender a screenshot), with the condition in the condition field instead of the title. The owner matches. The predicted deadline is 2026-11-23 but the key says null."
+            }
+          ],
+          "categoryCorrect": true,
+          "conditionCaptured": true,
+          "judgmentCall": true,
+          "note": "Per the H13 rule, the predicted condition states the trigger (the shared drive still shows an error) and the date (Monday, November 23) but leaves out 'afternoon', so conditionCaptured is true with judgmentCall true. The non-null deadline is wrong against the key as written. The scorer's missed_task and extra_task flags came from title wording only."
+        },
+        {
+          "itemId": "message_only:H06:run2",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": 0,
+              "decision": "same_task",
+              "ownerCorrect": true,
+              "deadlineCorrect": false,
+              "reason": "The title is identical to the gold title and the owner matches. The prediction resolved 'next Friday' to 2026-11-20, but the key says 2026-11-27."
+            }
+          ],
+          "categoryCorrect": true,
+          "conditionCaptured": null,
+          "judgmentCall": false,
+          "note": "A real deadline error. The email was sent Thursday, Nov 19, and the key resolves 'next Friday' to Nov 27, which is the natural reading (the following day would be 'tomorrow'). The phrase is ambiguous in general, but the key is sound and the comparison is strict, so this is not a judgment call."
+        },
+        {
+          "itemId": "message_only:H06:run3",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": null,
+              "decision": "real_miss",
+              "ownerCorrect": null,
+              "deadlineCorrect": null,
+              "reason": "The call failed with NETWORK_OR_TIMEOUT, so no tasks were predicted."
+            }
+          ],
+          "categoryCorrect": false,
+          "conditionCaptured": null,
+          "judgmentCall": false,
+          "note": "Failed call, error code NETWORK_OR_TIMEOUT. predictedCategory is null."
+        },
+        {
+          "itemId": "message_only:H07:run3",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": null,
+              "decision": "real_miss",
+              "ownerCorrect": null,
+              "deadlineCorrect": null,
+              "reason": "The call failed with NETWORK_OR_TIMEOUT, so no tasks were predicted."
+            }
+          ],
+          "categoryCorrect": false,
+          "conditionCaptured": null,
+          "judgmentCall": false,
+          "note": "Failed call, error code NETWORK_OR_TIMEOUT. predictedCategory is null."
+        },
+        {
+          "itemId": "message_only:H13:run2",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": 0,
+              "decision": "same_task",
+              "ownerCorrect": true,
+              "deadlineCorrect": false,
+              "reason": "'Email Isaac Moore a screenshot' is the gold action, with the condition in the condition field instead of the title. The owner matches. The predicted deadline is 2026-11-23 but the key says null."
+            }
+          ],
+          "categoryCorrect": true,
+          "conditionCaptured": true,
+          "judgmentCall": true,
+          "note": "Per the H13 rule, the condition states the trigger and the date (Monday, November 23) but leaves out 'afternoon', so conditionCaptured is true with judgmentCall true. The non-null deadline is wrong against the key as written."
+        },
+        {
+          "itemId": "message_only:H13:run3",
+          "taskDecisions": [
+            {
+              "goldIndex": 0,
+              "predictedIndex": 0,
+              "decision": "same_task",
+              "ownerCorrect": true,
+              "deadlineCorrect": false,
+              "reason": "'Email Isaac Moore a screenshot' is the gold action, with the condition in the condition field instead of the title. The owner matches. The predicted deadline is 2026-11-23 but the key says null."
+            }
+          ],
+          "categoryCorrect": true,
+          "conditionCaptured": true,
+          "judgmentCall": true,
+          "note": "Per the H13 rule, the condition states the trigger and the date (Monday, November 23) but leaves out 'afternoon', so conditionCaptured is true with judgmentCall true. The non-null deadline is wrong against the key as written."
+        }
+      ]
+    }
+  ],
+  "adjudicatedMetrics": [
+    {
+      "variant": "baseline",
+      "rows": 45,
+      "reviewedRows": 3,
+      "missingDecision": [],
+      "tp": 45,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "provisionalF1": 0.9333,
+      "ownerAccuracy": 1,
+      "deadlineAccuracy": 0.9333,
+      "categoryAccuracy": 1,
+      "medianLatencyMs": 5813,
+      "failedCalls": 0,
+      "estimatedCostPerEmailUsd": 0.00318386,
+      "adjudicatedCostPerMatchedTaskUsd": 0.00318386
+    },
+    {
+      "variant": "few_shot",
+      "rows": 45,
+      "reviewedRows": 3,
+      "missingDecision": [],
+      "tp": 45,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "provisionalF1": 0.9556,
+      "ownerAccuracy": 1,
+      "deadlineAccuracy": 0.9333,
+      "categoryAccuracy": 1,
+      "medianLatencyMs": 5667,
+      "failedCalls": 0,
+      "estimatedCostPerEmailUsd": 0.00354418,
+      "adjudicatedCostPerMatchedTaskUsd": 0.00354418
+    },
+    {
+      "variant": "message_only",
+      "rows": 45,
+      "reviewedRows": 6,
+      "missingDecision": [],
+      "tp": 43,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1,
+      "recall": 0.9556,
+      "f1": 0.9773,
+      "provisionalF1": 0.9091,
+      "ownerAccuracy": 1,
+      "deadlineAccuracy": 0.907,
+      "categoryAccuracy": 0.9556,
+      "medianLatencyMs": 6016,
+      "failedCalls": 2,
+      "estimatedCostPerEmailUsd": null,
+      "adjudicatedCostPerMatchedTaskUsd": null
+    },
+    {
+      "variant": "medium_thinking",
+      "rows": 45,
+      "reviewedRows": 5,
+      "missingDecision": [],
+      "tp": 43,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1,
+      "recall": 0.9556,
+      "f1": 0.9773,
+      "provisionalF1": 0.9545,
+      "ownerAccuracy": 1,
+      "deadlineAccuracy": 0.9302,
+      "categoryAccuracy": 0.9556,
+      "medianLatencyMs": 14036,
+      "failedCalls": 2,
+      "estimatedCostPerEmailUsd": null,
+      "adjudicatedCostPerMatchedTaskUsd": null
+    },
+    {
+      "variant": "alternative_model",
+      "rows": 45,
+      "reviewedRows": 4,
+      "missingDecision": [],
+      "tp": 45,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "provisionalF1": 0.9556,
+      "ownerAccuracy": 1,
+      "deadlineAccuracy": 0.9333,
+      "categoryAccuracy": 1,
+      "medianLatencyMs": 2891,
+      "failedCalls": 0,
+      "estimatedCostPerEmailUsd": 0.00356333,
+      "adjudicatedCostPerMatchedTaskUsd": 0.00356333
+    }
+  ],
+  "humanReview": {
+    "date": "2026-12-04",
+    "approvedBy": "team member",
+    "approved": [
+      "message_only:H06:run2",
+      "alternative_model:H07:run2",
+      "alternative_model:H13:run2"
+    ],
+    "scope": "The three judgment-call decisions were shown with the email, answer key and prediction and approved as decided, including the H13 condition rule as applied to alternative_model:H13:run2. The other 18 decisions (14 further H13 runs decided by the same rules, and 4 failed calls counted as misses) apply those rules and were not individually reviewed."
+  }
+}

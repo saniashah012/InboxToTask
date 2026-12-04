@@ -1347,3 +1347,11 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
   - Trims for budget: the §6.2 disclosure detail, and the repeated not-built sentence in §7.
   - The study-time chart waits for its own landing on main.
   - Body: 4,488 words.
+- **Review 10 (Fable, on c4481ac): CHANGES NEEDED.** No new data blockers; §5.4 recomputed exactly. Text fixes:
+  - P05: the table and text now give its log-based figures, alongside the recorded 3:00. First suggestion at 189.6 s (seq 20), Active at 894.8 s (seq 55), tab hidden 440.9–869.8 s, which leaves 4:36 of activity: a saving of at most 1:24 against 6:00.
+  - The Abstract, §5.1, §5.3 and §7 now say only P03's time saving is supported by its log. "50.0%" and "both pairs favored the app" are removed.
+  - P07's cell shows that its facilitator marks span 8:35.
+  - §5.1 says the sheet records no timer rule, time limit or stop reason.
+  - The §5.4 note says the adjudication file's medians include failed calls.
+  - Body: 4,494 words.
+  - Left as housekeeping outside the report: the double-dot P03 CSV name, CLAUDE_HANDOFF lines 21–22 (Calendar), the results/README pointer to PR #157, and the consent.md placeholders.

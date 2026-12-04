@@ -12,7 +12,7 @@ and suggests tasks with an owner, a deadline and an evidence quote. Each suggest
 until the user accepts it, backend checks reject quotes that are not in the email, and an optional
 Calendar step writes an event only on confirmation. A within-subject usability study with two
 matched fictional inboxes compares task lists made by hand in Gmail with lists made by reviewing
-the app's suggestions. Four participants took part. In the two valid pairs (P03, P05) the app round saved 5:51 and 3:00 (P05's log suggests a longer round), and process satisfaction rose 3 and 1 points on a 1–5 scale. UMUX-Lite averaged 6.75/7.
+the app's suggestions. Four participants took part. P03's app round saved 5:51 over Gmail; P05's log supports a saving of at most 1:24. In these two pairs, process satisfaction rose 3 and 1 points on a 1–5 scale. UMUX-Lite averaged 6.75/7.
 List accuracy and the AI-only baseline remain unscored. In a five-variant ablation on 15 fictional
 emails, F1 was 0.98–1.00, and MEDIUM thinking more than doubled latency and cost.
 
@@ -265,10 +265,10 @@ logs and questionnaire summary are committed. Saved lists have not been graded.
 | --- | --- | --- | ---: | ---: | ---: | ---: |
 | P01 | A | A | 9:23 | 2:10 | Not paired | 2/5 → 5/5 |
 | P03 | B | A | 9:44 | 3:53 | 5:51 (60.1%) | 2/5 → 5/5 |
-| P05 | A | B | 6:00 | 3:00 | 3:00 (50.0%) | 4/5 → 5/5 |
-| P07 | A | B | Missing | 3:57 (unverified) | N/A | 2/5 → missing |
+| P05 | A | B | 6:00 | 3:00 (log: 4:36) | At most 1:24 (log) | 4/5 → 5/5 |
+| P07 | A | B | Missing | 3:57 (marks span 8:35) | N/A | 2/5 → missing |
 
-Both valid pairs favored the app: P03 saved 5:51 (60.1%) and P05 3:00 (50.0%), and satisfaction rose +3 and +1. P01 used Inbox A in both rounds, so its times are not paired; its app round left one suggestion in Suggestions by choice. P05's log shows the tab hidden for about seven minutes of the app round and, excluding that gap, over 4:30 of activity, and P07's 3:57 matches no interval in its log; how these two times were taken is not recorded. List precision, recall and F1 remain unscored.
+P03 saved 5:51 (60.1%). P05's recorded 3:00 is not supported by its log: excluding a seven-minute hidden-tab gap, activity spans 4:36, a saving of at most 1:24. P07's 3:57 matches no log interval. The sheet records no timer rule, time limit or stop reason. Satisfaction rose +3 (P03) and +1 (P05). P01 used Inbox A in both rounds, so its times are not paired; its app round left one suggestion in Suggestions by choice. List precision, recall and F1 remain unscored.
 
 ### 5.2 Questionnaire and follow-up tasks
 
@@ -289,7 +289,7 @@ converted "Study center holiday hours" instead, and P01 and P07 converted none. 
 
 ### 5.3 Interpretation
 
-The two pairs suggest faster preparation and higher satisfaction. List quality remains unscored. The AI-only baseline is unscored; §5.4 covers only the fictional benchmark. Final-state checks remain pending.
+Only P03's time saving is supported by its log; both pairs rated the app higher. List quality remains unscored. The AI-only baseline is unscored; §5.4 covers only the fictional benchmark. Final-state checks remain pending.
 
 ### 5.4 Ablation benchmark
 
@@ -304,7 +304,7 @@ All 225 reported calls ran on December 4 (UTC); each variant has 45 runs and 45 
 | gemini-3.6-flash | 0 | 1.00 | 1.00 | 1.00 | 42/45 | 2.9 s | 3,066 | $0.0036 |
 
 *Adjudicated; deadline accuracy over matched tasks; latency, tokens and cost over successful
-calls (the result files leave cost blank for the two variants with failures, so the chart script computes it); owner accuracy 100% throughout. Data: [results](study_materials/results/benchmark/set1-2026-12-04.json),
+calls (the chart script computes cost for the two variants with failures, which the result files leave blank; the adjudication file's medians include failed calls); owner accuracy 100% throughout. Data: [results](study_materials/results/benchmark/set1-2026-12-04.json),
 [adjudication](study_materials/results/benchmark/set1-2026-12-04-adjudication.json).*
 
 ![Median latency by variant](figures/ablation-latency.svg)
@@ -404,7 +404,7 @@ administrator.
 
 InboxToTask keeps a person between the model and the task list. The model only suggests;
 backend code checks its output and quotes, and only the user's approval creates a task or a
-Calendar event (§3.3, §3.4, §3.6). In the two valid pairs, list preparation was faster with the app (P05's log suggests a longer round) and process satisfaction was higher (§5). Whether the combined workflow produces a more accurate list,
+Calendar event (§3.3, §3.4, §3.6). In the two valid pairs, process satisfaction was higher with the app, but only P03's log supports a clear time saving (§5). Whether the combined workflow produces a more accurate list,
 and whether people correct model mistakes, remains unmeasured with the available final lists
 and snapshots. On the fictional benchmark, every successful call found every expected task, and
 MEDIUM thinking added latency, cost and the only timeouts (§5.4).

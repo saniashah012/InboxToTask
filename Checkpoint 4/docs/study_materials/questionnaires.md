@@ -2,17 +2,44 @@
 
 Assembled December 3 from existing text; not new material.
 
-Sources: [protocol.md](protocol.md) l.161–199 and [task_script.md](task_script.md) l.90–92,
-l.158–163 and l.167–173. Text below each "Source:" line is copied verbatim.
+Sources: the team's Google Form, transcribed from screenshots on December 3;
+[protocol.md](protocol.md) l.161–199 and [task_script.md](task_script.md) l.90–92, l.158–163
+and l.167–173. Text below each "Source:" line is copied verbatim.
 
-> **Missing (owned by #61, open).** #61 asks for items that have not been written anywhere in
-> the repository or the issue:
-> - Trust Likert items, including one on the Calendar step: not written yet (#61).
-> - Privacy-scope check, 3–4 questions with a written correct answer each: not written yet (#61).
-> - 2–3 open questions on usefulness and friction: not written yet (#61).
-> - The ready-to-use form and its link: not shared yet (#61).
->
-> #61 names the file `questionnaire.md`; the study-materials README names it `questionnaires.md`.
+## Post-task form ("IS 492 User Study")
+
+Source: the team's Google Form (#61), as shown on December 3. Participants fill it in after the
+InboxToTask study tasks and before optional exploration. Items marked * are required.
+
+> Please complete this survey after the InboxToTask study tasks and before optional exploration.
+> Use the participant ID provided by your facilitator. Do not include your name, email address,
+> or personal email content. For the 1–7 agreement questions, 4 means neither agree nor
+> disagree. The written feedback questions are optional; specific examples are helpful.
+
+| # | Item | Response |
+| --- | --- | --- |
+| 1 | Participant ID * | Short text |
+| 2 | InboxToTask’s capabilities meet my requirements. * | 1–7, Strongly disagree to Strongly agree |
+| 3 | InboxToTask is easy to use. * | 1–7, Strongly disagree to Strongly agree |
+| 4 | How would InboxToTask fit into the way you currently manage tasks from email, if at all? | Open text, optional |
+| 5 | Was there anything you wanted to double-check? What made you check it? | Open text, optional |
+| 6 | Which part took the most effort or felt confusing? | Open text, optional |
+| 7 | If you could change one thing about InboxToTask, what would it be? | Open text, optional |
+| 8 | Using InboxToTask would help me be more organized and reduce cognitive load | Agree / Disagree |
+| 9 | Overall, how satisfied are you with using InboxToTask to manage tasks from email? * | 1–5, Very dissatisfied to Very satisfied |
+
+Items 2 and 3 are UMUX-Lite. Items 4 to 7 are the open questions on usefulness and friction.
+
+**Differences from the protocol below, for the team to settle:**
+
+- The protocol asks UMUX-Lite and the satisfaction rating aloud, and the hand-off step says not
+  to ask them again; the form asks both again. Decide which answer is scored.
+- The protocol asks two 1–7 ratings on organization and on mental effort after each Task 1
+  round, for both conditions. The form has one combined Agree/Disagree item, for InboxToTask only.
+- The form's satisfaction item asks about InboxToTask overall. The paired satisfaction difference
+  needs the spoken rating after each Task 1 round (Gmail and InboxToTask).
+- The form has no trust ratings and no privacy-scope check (#61). Trust is covered by the
+  interview; nothing yet asks what the system can access.
 
 ## Protocol questionnaire section
 

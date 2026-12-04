@@ -196,8 +196,9 @@ app closed.
 Calendar code exists behind two switches, in the backend and the web build, and both must be on;
 otherwise the dashboard offers only a calendar file download. The backend switch was set on the
 hosted project on November 16, and the live site's published code, checked on December 3, has the
-web switch on, so the live site offers Calendar events. Event writes also need the Calendar API and
-scope in the production Google Cloud project, which no team record confirms.
+web switch on, so the live site offers Calendar events. The team confirmed on December 3 that the
+Calendar API is set up in the production Google Cloud project and that a study account can
+connect Calendar and save an event.
 
 ### 3.9 Usage limits
 
@@ -219,8 +220,8 @@ replaces sanitization: rules and private topics decide what is sent, and only se
 The study asks three questions from the team's CP4 plan. Does the combined workflow find tasks
 more accurately or faster than working by hand, and how does it compare with unreviewed AI
 output? Do people catch the model's mistakes, or do they over-trust it? Do people understand
-what the system can access? The questionnaire items for trust and access understanding have not
-been written yet.
+what the system can access? Trust is asked about in the interview, but no study item yet asks
+what the system can access.
 
 ### 4.2 Design and conditions
 
@@ -273,7 +274,8 @@ decision, and source checks once per deliberate verification. Each error in the 
 snapshot is coded as caught, accepted or unresolved. Tasks 2 to 5 are coded as independent
 success, success with help, unsuccessful, or not applicable. Questionnaires collect a 1–5
 satisfaction rating after each Task 1, two exploratory 1–7 items on organization and mental
-effort, and UMUX-Lite once for InboxToTask.
+effort, and UMUX-Lite once for InboxToTask. A post-task form repeats UMUX-Lite and an overall
+satisfaction rating and adds four optional open questions (Appendix D).
 
 ### 4.6 Analysis plan
 
@@ -520,9 +522,9 @@ script is in [study_materials/task_script.md](study_materials/task_script.md).
 
 ### Appendix D. Questionnaires
 
-Satisfaction, organization and mental effort, and UMUX-Lite items:
-[study_materials/questionnaires.md](study_materials/questionnaires.md). The trust items,
-privacy-scope check and open questions are not written yet (#61); the file lists them as missing.
+The post-task form, and the satisfaction, organization and mental effort, and UMUX-Lite items
+asked aloud: [study_materials/questionnaires.md](study_materials/questionnaires.md). The file
+also lists where the form and the protocol differ.
 
 ### Appendix E. Interview guide
 

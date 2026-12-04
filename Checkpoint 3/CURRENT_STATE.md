@@ -1332,3 +1332,6 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
   - Whether the verbatim answers in `second_coder_analysis.md` are within consent.
   - LICENSE.
   - The raw click-log policy.
+- **Review 9 (Fable, on 60e5dab): APPROVE.** No committed file contradicts the report, and §5.4 recomputed exactly. Its optional text items, none blocking, are left for the next iteration: firmer P05 wording (the log suggests about 4:44 visible), the Nielsen proceedings title, a note on the null cost fields, and trimming the Abstract toward 150 words. Its data and decision blockers are the list above.
+- **Landing (approved by Matthew on 2026-12-04: "once fable approves immediately get it onto main").** origin/main was already merged, so no re-check was needed. Opened a PR to main from mzheng/final-report-loop.
+  - Local offline tests: five suites fail to load because `@electric-sql/pglite` is missing from this worktree's node_modules (ERR_MODULE_NOT_FOUND). All other suites pass. The PR's Offline tests check is the full run.

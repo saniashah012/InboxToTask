@@ -107,7 +107,7 @@ settings name `gemini-3.8-flash`, low thinking, one attempt and an 8,192-token o
 an environment override makes the hosted model name unconfirmed.
 
 The flow is Gmail → filtering → Gemini → validation → pending suggestion → user-approved task,
-with a separate, confirmed Calendar action.
+with a separate, confirmed Calendar action ([Figure 1](figures/architecture.md)).
 
 ### 3.2 From Gmail to a pending suggestion
 
@@ -223,10 +223,8 @@ into a task with a requested date. Task 3 uses Calendar on the live site (§3.8)
 unavailable, both Calendar activities are skipped and recorded as N/A. The inboxes include hard cases such as an ambiguous date, a
 conditional action, two actions in one email, someone else's promise and a prompt injection.
 Each answer key lists nine participant actions. The protocol requires the keys and matching
-rules to be locked before scored sessions. The fictional inboxes were re-sent with December dates
-for the later sessions. Graders must compare each list with the email version actually visible
-during that round and keep the later deadline and meeting-change replies distinct from the
-re-sent starting packet. The facilitator reports nine app suggestions moved to Active, but
+rules to be locked before scored sessions. The inboxes were re-sent with December dates, and
+each list is graded against the version visible in that round. The facilitator reports nine app suggestions moved to Active, but
 P01's log shows eight after its round. Counts do not establish field correctness.
 
 ### 4.5 Metrics and scoring
@@ -258,6 +256,16 @@ reconcile their codes.
 ### 4.7 Pilot
 
 The in-class sessions are the pilot and are excluded from scored results.
+
+### 4.8 Ablation benchmark
+
+Separately from the study, we varied one setting at a time on the 15 labeled held-out fictional
+emails, never used for tuning: the configured prompt versus one with few-shot examples, LOW
+versus MEDIUM thinking, and gemini-3.8-flash versus gemini-3.6-flash. Each variant runs three
+times (225 calls). No held-out case has earlier thread messages, so the message-only variant
+measures run-to-run noise, not context. Matches use provisional title scoring, adjudicated by
+hand. We report precision, recall, F1, deadline and owner accuracy, failed calls, tokens,
+latency and estimated cost. Results were still running at this version.
 
 ## 5. Results & Discussion
 
@@ -335,7 +343,7 @@ records, and three post-task forms (§5). This convenience sample is too small f
 population claims and may not represent people with heavier email loads or less technical
 experience.
 
-Participants work only in fictional inboxes of about 15 to 20 emails and never connect their own
+Participants work only in fictional inboxes of 15 emails each and never connect their own
 Gmail. This protects privacy but does not test the volume, noise or personal content of
 a real inbox.
 
@@ -357,9 +365,7 @@ stores no full bodies, but it keeps sender, subject, a summary of up to 500 char
 evidence excerpts of up to 600 characters, all as plain text. After 30 days, excerpts are hidden
 from the user, not deleted. Deletion needs a cleanup function that is off unless a deployment
 switch is set and a daily schedule is installed by hand; the team's records say cleanup is off
-and unscheduled. Until December 3 the in-app disclosure differed from the code: it mentioned only
-manual scans, called the 30-day limit expiry, and kept some records "until account deletion",
-which the app does not offer. It now names automatic checks, says expired items are deleted only
+and unscheduled. Until December 3 the in-app disclosure did not match the code; it now names automatic checks, says expired items are deleted only
 when cleanup is on, and says an administrator deletes accounts.
 
 ### 6.3 Model safety
@@ -396,15 +402,17 @@ and complete the planned qualitative coding. Those results should guide which ga
 
 Azarbonyad, H., Sim, R., & White, R. W. (2019). Domain adaptation for commitment detection in
 email. In *Proceedings of the Twelfth ACM International Conference on Web Search and Data
-Mining (WSDM '19)* (pp. 672–680). ACM. https://doi.org/10.1145/3289600.3290984
+Mining* (pp. 672–680). Association for Computing Machinery. https://doi.org/10.1145/3289600.3290984
 
 Bellotti, V., Ducheneaut, N., Howard, M., & Smith, I. (2003). Taking email to task: The design
-and evaluation of a task management centered email tool. In *CHI '03* (pp. 345–352). ACM.
+and evaluation of a task management centered email tool. In *Proceedings of the SIGCHI Conference on Human Factors in Computing
+Systems* (pp. 345–352). Association for Computing Machinery.
 https://doi.org/10.1145/642611.642672
 
 Faulring, A., Myers, B., Mohnkern, K., Schmerl, B., Steinfeld, A., Zimmerman, J., Smailagic, A.,
 Hansen, J., & Siewiorek, D. (2010). Agent-assisted task management that reduces email overload.
-In *IUI '10* (pp. 61–70). ACM. https://doi.org/10.1145/1719970.1719980
+In *Proceedings of the 15th International Conference on Intelligent User Interfaces* (pp. 61–70).
+Association for Computing Machinery. https://doi.org/10.1145/1719970.1719980
 
 Geninatti Cossatin, A., Ferrero, F., Ardissono, L., & Mauro, N. (2026). The autonomy equation:
 How agentic AI reshapes trust and workload in routine productivity applications. *Information
@@ -424,13 +432,14 @@ Meeting of the Association for Computational Linguistics* (pp. 8680–8689). Ass
 Computational Linguistics. https://doi.org/10.18653/v1/2020.acl-main.767
 
 Whittaker, S., & Sidner, C. (1996). Email overload: Exploring personal information management
-of email. In *CHI '96* (pp. 276–283). ACM. https://doi.org/10.1145/238386.238530
+of email. In *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems* (pp. 276–283).
+Association for Computing Machinery. https://doi.org/10.1145/238386.238530
 
 ## Appendices
 
 ### Appendix A. Extraction prompt and model settings
 
-The complete [system prompt](<../../Checkpoint 3/app/prompts/extraction.system.txt>) and [model settings](<../../Checkpoint 3/app/prompts/model-settings.json>) are versioned with the application; the [output schema](<../../Checkpoint 3/app/prompts/extraction.schema.mjs>) and [Gemini adapter](<../../Checkpoint 3/app/pipeline/gemini.mjs>) specify the request and response contract. The prompt treats email and quoted instructions as untrusted data, distinguishes the inbox owner’s tasks from others’ commitments, preserves conditional and ambiguous dates, and requires a verbatim evidence quote for each suggested action. Its current settings name gemini-3.8-flash, low thinking, an 8,192-token output limit, and one attempt per call. Default sampling applies. The hosted model name is unconfirmed because an environment override is possible (§3.1).
+The complete [system prompt](<../../Checkpoint 3/app/prompts/extraction.system.txt>) and [model settings](<../../Checkpoint 3/app/prompts/model-settings.json>) are versioned with the application; the [output schema](<../../Checkpoint 3/app/prompts/extraction.schema.mjs>) and [Gemini adapter](<../../Checkpoint 3/app/pipeline/gemini.mjs>) specify the request and response contract. The prompt treats email and quoted instructions as untrusted data, distinguishes the inbox owner’s tasks from others’ commitments, preserves conditional and ambiguous dates, and requires a verbatim evidence quote for each suggested action. Settings are given in §3.1; default sampling applies.
 
 ### Appendix B. Consent form
 
@@ -438,21 +447,20 @@ The consent form is in [study_materials/consent.md](study_materials/consent.md).
 
 ### Appendix C. Task prompts
 
-The five task prompts and session order are in the
-[facilitator script](study_materials/task_script.md); the older
-[protocol](study_materials/protocol.md) describes four scored tasks.
+The task prompts are in [study_materials/task_prompts.md](study_materials/task_prompts.md);
+session order is in the [facilitator script](study_materials/task_script.md) and
+[protocol](study_materials/protocol.md).
 
 ### Appendix D. Questionnaires
 
-The [protocol](study_materials/protocol.md) gives the satisfaction, organization,
-mental-effort and UMUX-Lite items and scoring. The [facilitator script](study_materials/task_script.md)
-links the post-task form and specifies when it was administered.
+The session questionnaires and the post-task form, transcribed from the Google Form, are in
+[study_materials/questionnaires.md](study_materials/questionnaires.md).
 
 ### Appendix E. Interview guide
 
-The interim interview prompts are in the [facilitator script](study_materials/task_script.md).
-The final guide is pending (#58).
+The interim interview guide is in [study_materials/interview_guide.md](study_materials/interview_guide.md).
 
 ### Appendix F. Codebook
 
-The interview codebook remains pending (#79); §4.6 states the planned coding approach.
+The codebook is not yet written; [study_materials/codebook.md](study_materials/codebook.md)
+records its planned scope (§4.6).

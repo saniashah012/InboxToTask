@@ -1171,3 +1171,27 @@ Branch `mzheng/final-deliverable` (from `main` at `2246358`, merged with `main` 
   - **Surname:** `Checkpoint 1/literature/BIBLIOGRAPHY.md` l.7 now reads "Geninatti Cossatin, A." as on the PDF, matching the report. The copy in a CP1 personal reflection was left as submitted.
   - **Starting snapshot (§4.2, §6.1, outline slide 6):** Matthew decided no per-session snapshot is taken, because every session resets to the saved state from the first scan of each inbox on December 2. The AI-only baseline is scored once per inbox from that record. §6.1 now says replies sent during Task 2 are scanned live and can differ between participants. The December 2 record itself is not in the repository.
   - **Not run locally:** the worktree has no `node_modules`, so the type check, build and tests were left to CI on the pull request. The new consent text was not viewed in a browser.
+
+## CP4 final report loop — December 4
+
+Branch `mzheng/final-report-loop` (from `main` at `011d48e`), worktree `.claude/worktrees/final-report-loop`. Matthew approved on December 4 that each version a rubric reviewer (Claude Fable) approves goes straight to `main`.
+
+- **Rubric review 1 (Fable, at `011d48e`): changes needed.** Whole file 4,402 words. Gaps: no ablation section, no chart in the report, Appendices C–F pointing to the wrong files, proceedings titles abbreviated, and §5 claims that the committed click logs contradict or that have no committed source (the recording sheet and form export are private).
+- **Fixed in this commit:**
+  - §3.1 links Figure 1.
+  - §4.8 describes the ablation design from the benchmark runbook and the run header: 15 held-out cases, few-shot prompt, MEDIUM thinking, gemini-3.6-flash, three runs, and no context comparison because no case has thread history. It says the results were still running.
+  - §4.4 and §6.2 are shortened.
+  - §6.1 gives the inboxes as 15 emails each (`protocol.md`).
+  - Proceedings titles and the publisher are written in full, as in `Checkpoint 1/literature/BIBLIOGRAPHY.md`.
+  - Appendix A no longer repeats the settings.
+  - Appendices C–F link `task_prompts.md`, `questionnaires.md`, `interview_guide.md` and `codebook.md`, and the two false statements are gone.
+  - Whole file: 4,445 words.
+- **Held on purpose:** §5, the participant counts and the Abstract and Conclusion figures. A teammate is updating them on `main` after a new survey response is added.
+- **Open for Matthew** (from the review; not changed because the evidence is the private sheet):
+  - P07's app time (3:57) and deadline row (8:17), and P03's reopen time (0:12), disagree with the committed click logs.
+  - §5 says P03's Calendar event was not checked, but the log shows P03 opened it in Google Calendar.
+  - Every participant ID ran a "Manual first" row; two sessions ran a different inbox than `protocol.md` assigns.
+  - The UMUX-Lite citation (Lewis et al., 2013) is not added yet.
+  - There is no LICENSE file (D6).
+- **Ablation:** running uncommitted in `.claude/worktrees/issue-75` (96 of 225 calls at 00:24 Central). No results are in the report.
+- **Not run:** tests, because only Markdown changed.

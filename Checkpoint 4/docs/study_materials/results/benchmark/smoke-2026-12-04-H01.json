@@ -1,0 +1,446 @@
+{
+  "mode": "LIVE_GEMINI_API",
+  "datasets": [
+    {
+      "inbox": "Checkpoint 3\\tests\\fixtures\\issue-73-set1\\cp4-heldout-set1-inbox.json",
+      "expected": "Checkpoint 3\\tests\\fixtures\\issue-73-set1\\cp4-heldout-set1-expected.json",
+      "count": 15,
+      "inboxSha256": "7dfd5a3dc0ae0e4f33bbb1de7b6506f201a89504589b7f72030d6de0956679e4",
+      "expectedSha256": "389cd0f92fb94c068673917c83acbb646e8d408fe3e73f77fdd0c9a58290c287"
+    }
+  ],
+  "cases": 1,
+  "variants": [
+    {
+      "name": "baseline",
+      "model": "gemini-3.8-flash",
+      "thinkingLevel": "LOW",
+      "promptSha256": "d7f13bd8cf20f516b9646032eedbcfcce5ed55718b0348acb5b22999ef6346fa",
+      "contextMessages": 0,
+      "summary": {
+        "cases": 1,
+        "extracted": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "completedOnlyF1": 1,
+        "categoryAccuracy": 1,
+        "ownerAccuracy": 1,
+        "deadlineAccuracy": 1,
+        "inputTokens": 2634,
+        "cachedInputTokens": 0,
+        "outputTokens": 266,
+        "thinkingTokens": 0,
+        "usageCoverage": 1,
+        "medianLatencyMs": 4044,
+        "estimatedPaidTierCostUsd": 0.002973,
+        "estimatedCostPerEmailUsd": 0.002973,
+        "estimatedCostPerMatchedTaskUsd": 0.002973,
+        "costCoverage": 1,
+        "adjudicationCases": [],
+        "errorCategories": {}
+      },
+      "contextSubsetSummary": null,
+      "rows": [
+        {
+          "caseId": "H01",
+          "run": 1,
+          "contextCount": 0,
+          "status": "extracted",
+          "error": null,
+          "modelVersion": "gemini-3.8-flash",
+          "usage": {
+            "inputTokens": 2634,
+            "cachedInputTokens": 0,
+            "outputTokens": 266,
+            "thinkingTokens": null,
+            "totalTokens": 2900
+          },
+          "latencyMs": 4044,
+          "modelLatencyMs": 4008,
+          "predictedCategory": "Actionable",
+          "predictedTasks": [
+            {
+              "action": "Upload accessibility checklist to the shared folder",
+              "owner": "student@example.org",
+              "deadlineDate": "2026-11-23",
+              "condition": null
+            }
+          ],
+          "score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "categoryCorrect": true,
+            "matches": [
+              {
+                "goldIndex": 0,
+                "predictedIndex": 0,
+                "similarity": 0.75,
+                "ownerCorrect": true,
+                "deadlineCorrect": true,
+                "needsManualReview": false
+              }
+            ],
+            "errors": [],
+            "requiresAdjudication": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "few_shot",
+      "model": "gemini-3.8-flash",
+      "thinkingLevel": "LOW",
+      "promptSha256": "76bbcc43e15bc40b4f7d2699f08cd88444bb6913dbfeef10e4edc6789f03e827",
+      "contextMessages": 0,
+      "summary": {
+        "cases": 1,
+        "extracted": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "completedOnlyF1": 1,
+        "categoryAccuracy": 1,
+        "ownerAccuracy": 1,
+        "deadlineAccuracy": 1,
+        "inputTokens": 3479,
+        "cachedInputTokens": 0,
+        "outputTokens": 432,
+        "thinkingTokens": 0,
+        "usageCoverage": 1,
+        "medianLatencyMs": 4309,
+        "estimatedPaidTierCostUsd": 0.00422925,
+        "estimatedCostPerEmailUsd": 0.00422925,
+        "estimatedCostPerMatchedTaskUsd": 0.00422925,
+        "costCoverage": 1,
+        "adjudicationCases": [],
+        "errorCategories": {}
+      },
+      "contextSubsetSummary": null,
+      "rows": [
+        {
+          "caseId": "H01",
+          "run": 1,
+          "contextCount": 0,
+          "status": "extracted",
+          "error": null,
+          "modelVersion": "gemini-3.8-flash",
+          "usage": {
+            "inputTokens": 3479,
+            "cachedInputTokens": 0,
+            "outputTokens": 432,
+            "thinkingTokens": null,
+            "totalTokens": 3911
+          },
+          "latencyMs": 4309,
+          "modelLatencyMs": 4304,
+          "predictedCategory": "Actionable",
+          "predictedTasks": [
+            {
+              "action": "Upload your accessibility checklist to the shared folder",
+              "owner": "student@example.org",
+              "deadlineDate": "2026-11-23",
+              "condition": null
+            }
+          ],
+          "score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "categoryCorrect": true,
+            "matches": [
+              {
+                "goldIndex": 0,
+                "predictedIndex": 0,
+                "similarity": 0.75,
+                "ownerCorrect": true,
+                "deadlineCorrect": true,
+                "needsManualReview": false
+              }
+            ],
+            "errors": [],
+            "requiresAdjudication": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "message_only",
+      "model": "gemini-3.8-flash",
+      "thinkingLevel": "LOW",
+      "promptSha256": "d7f13bd8cf20f516b9646032eedbcfcce5ed55718b0348acb5b22999ef6346fa",
+      "contextMessages": 0,
+      "summary": {
+        "cases": 1,
+        "extracted": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "completedOnlyF1": 1,
+        "categoryAccuracy": 1,
+        "ownerAccuracy": 1,
+        "deadlineAccuracy": 1,
+        "inputTokens": 2634,
+        "cachedInputTokens": 1331,
+        "outputTokens": 413,
+        "thinkingTokens": 0,
+        "usageCoverage": 1,
+        "medianLatencyMs": 3788,
+        "estimatedPaidTierCostUsd": 0.00262583,
+        "estimatedCostPerEmailUsd": 0.00262583,
+        "estimatedCostPerMatchedTaskUsd": 0.00262583,
+        "costCoverage": 1,
+        "adjudicationCases": [],
+        "errorCategories": {}
+      },
+      "contextSubsetSummary": null,
+      "rows": [
+        {
+          "caseId": "H01",
+          "run": 1,
+          "contextCount": 0,
+          "status": "extracted",
+          "error": null,
+          "modelVersion": "gemini-3.8-flash",
+          "usage": {
+            "inputTokens": 2634,
+            "cachedInputTokens": 1331,
+            "outputTokens": 413,
+            "thinkingTokens": null,
+            "totalTokens": 3047
+          },
+          "latencyMs": 3788,
+          "modelLatencyMs": 3785,
+          "predictedCategory": "Actionable",
+          "predictedTasks": [
+            {
+              "action": "Upload accessibility checklist to the shared folder",
+              "owner": "student@example.org",
+              "deadlineDate": "2026-11-23",
+              "condition": null
+            }
+          ],
+          "score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "categoryCorrect": true,
+            "matches": [
+              {
+                "goldIndex": 0,
+                "predictedIndex": 0,
+                "similarity": 0.75,
+                "ownerCorrect": true,
+                "deadlineCorrect": true,
+                "needsManualReview": false
+              }
+            ],
+            "errors": [],
+            "requiresAdjudication": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "medium_thinking",
+      "model": "gemini-3.8-flash",
+      "thinkingLevel": "MEDIUM",
+      "promptSha256": "d7f13bd8cf20f516b9646032eedbcfcce5ed55718b0348acb5b22999ef6346fa",
+      "contextMessages": 0,
+      "summary": {
+        "cases": 1,
+        "extracted": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "completedOnlyF1": 1,
+        "categoryAccuracy": 1,
+        "ownerAccuracy": 1,
+        "deadlineAccuracy": 1,
+        "inputTokens": 2634,
+        "cachedInputTokens": 0,
+        "outputTokens": 412,
+        "thinkingTokens": 450,
+        "usageCoverage": 1,
+        "medianLatencyMs": 7476,
+        "estimatedPaidTierCostUsd": 0.005208,
+        "estimatedCostPerEmailUsd": 0.005208,
+        "estimatedCostPerMatchedTaskUsd": 0.005208,
+        "costCoverage": 1,
+        "adjudicationCases": [],
+        "errorCategories": {}
+      },
+      "contextSubsetSummary": null,
+      "rows": [
+        {
+          "caseId": "H01",
+          "run": 1,
+          "contextCount": 0,
+          "status": "extracted",
+          "error": null,
+          "modelVersion": "gemini-3.8-flash",
+          "usage": {
+            "inputTokens": 2634,
+            "cachedInputTokens": 0,
+            "outputTokens": 412,
+            "thinkingTokens": 450,
+            "totalTokens": 3496
+          },
+          "latencyMs": 7476,
+          "modelLatencyMs": 7472,
+          "predictedCategory": "Actionable",
+          "predictedTasks": [
+            {
+              "action": "Upload accessibility checklist to the shared folder",
+              "owner": "student@example.org",
+              "deadlineDate": "2026-11-23",
+              "condition": null
+            }
+          ],
+          "score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "categoryCorrect": true,
+            "matches": [
+              {
+                "goldIndex": 0,
+                "predictedIndex": 0,
+                "similarity": 0.75,
+                "ownerCorrect": true,
+                "deadlineCorrect": true,
+                "needsManualReview": false
+              }
+            ],
+            "errors": [],
+            "requiresAdjudication": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "alternative_model",
+      "model": "gemini-3.6-flash",
+      "thinkingLevel": "LOW",
+      "promptSha256": "d7f13bd8cf20f516b9646032eedbcfcce5ed55718b0348acb5b22999ef6346fa",
+      "contextMessages": 0,
+      "summary": {
+        "cases": 1,
+        "extracted": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "completedOnlyF1": 1,
+        "categoryAccuracy": 1,
+        "ownerAccuracy": 1,
+        "deadlineAccuracy": 1,
+        "inputTokens": 2634,
+        "cachedInputTokens": 0,
+        "outputTokens": 414,
+        "thinkingTokens": 0,
+        "usageCoverage": 1,
+        "medianLatencyMs": 2876,
+        "estimatedPaidTierCostUsd": 0.003528,
+        "estimatedCostPerEmailUsd": 0.003528,
+        "estimatedCostPerMatchedTaskUsd": 0.003528,
+        "costCoverage": 1,
+        "adjudicationCases": [],
+        "errorCategories": {}
+      },
+      "contextSubsetSummary": null,
+      "rows": [
+        {
+          "caseId": "H01",
+          "run": 1,
+          "contextCount": 0,
+          "status": "extracted",
+          "error": null,
+          "modelVersion": "gemini-3.6-flash",
+          "usage": {
+            "inputTokens": 2634,
+            "cachedInputTokens": 0,
+            "outputTokens": 414,
+            "thinkingTokens": null,
+            "totalTokens": 3048
+          },
+          "latencyMs": 2876,
+          "modelLatencyMs": 2875,
+          "predictedCategory": "Actionable",
+          "predictedTasks": [
+            {
+              "action": "Upload accessibility checklist to the shared folder",
+              "owner": "student@example.org",
+              "deadlineDate": "2026-11-23",
+              "condition": null
+            }
+          ],
+          "score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "categoryCorrect": true,
+            "matches": [
+              {
+                "goldIndex": 0,
+                "predictedIndex": 0,
+                "similarity": 0.75,
+                "ownerCorrect": true,
+                "deadlineCorrect": true,
+                "needsManualReview": false
+              }
+            ],
+            "errors": [],
+            "requiresAdjudication": false
+          }
+        }
+      ]
+    }
+  ],
+  "runs": 1,
+  "plannedCalls": 5,
+  "contextCases": 0,
+  "contextAblationInformative": false,
+  "model": "gemini-3.8-flash",
+  "alternativeModel": "gemini-3.6-flash",
+  "settingsVersion": "cp3-extraction-v2-review",
+  "settingsSha256": "dde2eeb35147added45888a14d68f71ef3a7a7b6ccbba84b34074db65d3f6f00",
+  "schema": "gmail-v1",
+  "schemaMode": "openapi",
+  "maxAttempts": 1,
+  "scoring": "provisional title-token match; manually adjudicate flagged and unmatched actions",
+  "pricing": {
+    "source": "https://ai.google.dev/gemini-api/docs/pricing/",
+    "checked": "2026-12-03",
+    "tier": "standard paid text",
+    "ratesPerMillionUsd": {
+      "gemini-3.8-flash": {
+        "input": 0.75,
+        "cachedInput": 0.075,
+        "output": 3.75
+      },
+      "gemini-3.6-flash": {
+        "input": 0.75,
+        "cachedInput": 0.075,
+        "output": 3.75
+      }
+    }
+  },
+  "promptSha256": "d7f13bd8cf20f516b9646032eedbcfcce5ed55718b0348acb5b22999ef6346fa",
+  "runAt": "2026-12-04T05:38:03.470Z"
+}

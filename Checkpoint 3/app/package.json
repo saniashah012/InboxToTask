@@ -18,6 +18,8 @@
     "fixtures:cp2": "node pipeline/import-cp2.mjs",
     "extract:plan": "node pipeline/cli.mjs --all",
     "extract:live": "node pipeline/cli.mjs --live",
+    "benchmark": "node pipeline/benchmark.mjs",
+    "test:benchmark": "node --test ../tests/benchmark-score.test.mjs",
     "diagnose": "node pipeline/diagnose.mjs",
     "fixtures:check": "node pipeline/check-fixtures.mjs",
     "test:fixtures": "node --test ../tests/fixtures-check.test.mjs"

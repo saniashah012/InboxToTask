@@ -259,6 +259,44 @@ reconcile their codes.
 
 The in-class sessions are the pilot and are excluded from scored results.
 
+### 4.8 Ablation benchmark
+
+A small offline benchmark supplements the study. It measures the extraction pipeline on
+labeled fictional emails, not participant performance, and does not use the study inboxes. The
+dataset is 15 held-out cases written for evaluation and not used for prompt tuning
+([set 1](<../../Checkpoint 3/tests/fixtures/issue-73-set1/>)). Each case's answer key lists
+the expected category, tasks, owner, deadline and, where relevant, a condition. A planned
+second held-out set was not run.
+
+Five variants change one setting at a time from the configured pipeline (§3.4): the current
+prompt and settings (baseline); the same prompt with five of the stored few-shot examples
+appended; the current message only, with thread context removed; MEDIUM rather than LOW
+thinking; and gemini-3.6-flash rather than gemini-3.8-flash. Each variant ran three times on all
+15 cases through the same validation code as the app, with one model attempt per call, for 225
+planned calls. None of the 15 cases has earlier thread messages, so the message-only variant
+received the same input as the baseline and this benchmark cannot measure a thread-context
+effect.
+
+The [benchmark command](study_materials/benchmark/README.md) first matches predicted tasks to
+the key automatically, by title-word similarity. That match is provisional: a correct task worded
+differently, or with its condition moved out of the title, can be counted as one miss and one
+extra. Every flagged or unmatched row was therefore adjudicated against the email and the key by
+the rules of §4.5, without changing the key. Flagged rows were first adjudicated by an AI model
+(Claude Opus 5.5) under written rules and re-checked by a second model (Claude Fable 5.2). A team
+member reviewed and approved the three decisions that required judgment; the other 18 applied
+the same rules (a reworded task
+or a moved condition is still a match, dates must equal the key, and a failed call misses every
+expected task) and were not reviewed one by one. From the adjudicated matches we report
+precision, recall and F1, owner and deadline accuracy for matched tasks, failed calls, median
+latency, tokens, and estimated cost per email and per matched task. Costs are estimates at the
+provider's standard paid-tier prices on December 3, 2026, not invoices. A failed call counts its
+expected tasks as missed.
+
+The first three variants ran serially with a 20-second gap between calls. After a pause in
+network access, the remaining two variants ran as six parallel batches, one per variant and
+run, with the same settings and spacing within each batch; 13 calls from the interrupted serial
+run were discarded and are not reported.
+
 ## 5. Results & Discussion
 
 The December 3 records include four sessions, three complete paired Task 1 times
@@ -319,8 +357,52 @@ observations, not reconciled interview themes.
 
 The pairs suggest faster preparation and higher satisfaction. List quality remains unanswered
 until graders score the saved lists and suggestions against the December emails shown. The
-AI-only baseline has no scored output, so model accuracy cannot be reported. Final-state
-checks and qualitative coding remain pending.
+AI-only baseline has no scored output, so model accuracy on the study inboxes cannot be
+reported. The separate benchmark (§5.4) measures the pipeline only on 15 fictional held-out
+emails. Final-state checks and qualitative coding remain pending.
+
+### 5.4 Ablation benchmark
+
+All 225 planned calls were made on December 4 (§4.8). The table gives the adjudicated results;
+each variant has 45 email runs (15 cases × 3) and 45 expected tasks.
+
+| Variant | Failed calls | Precision | Recall | F1 | Deadline accuracy | Median latency | Tokens per email | Est. cost per email |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Baseline (3.8 Flash, LOW) | 0 | 1.00 | 1.00 | 1.00 | 42/45 | 5.8 s | 3,077 | $0.0032 |
+| Few-shot examples | 0 | 1.00 | 1.00 | 1.00 | 42/45 | 5.7 s | 3,919 | $0.0035 |
+| Message only | 2 | 1.00 | 0.96 | 0.98 | 39/43 | 6.1 s | 3,083 | $0.0033 |
+| MEDIUM thinking | 2 | 1.00 | 0.96 | 0.98 | 40/43 | 13.7 s | 4,286 | $0.0074 |
+| gemini-3.6-flash | 0 | 1.00 | 1.00 | 1.00 | 42/45 | 2.9 s | 3,066 | $0.0036 |
+
+*Adjudicated benchmark results. Deadline accuracy is over matched tasks. Latency,
+tokens and cost are over successful calls; cost is an estimate (§4.8). Owner accuracy was 100%
+for matched tasks in every variant. Source: [result file](study_materials/results/benchmark/set1-2026-12-04.json)
+and its [adjudication record](study_materials/results/benchmark/set1-2026-12-04-adjudication.json).
+Charts: [F1](figures/ablation-f1.svg), [latency](figures/ablation-latency.svg) and
+[estimated cost](figures/ablation-cost.svg).*
+
+Every successful call found every expected task with the right owner, and no variant added a
+task. The four misses are all failed calls. Two message-only calls failed during a network
+interruption; they are infrastructure failures, and that variant's input was identical to the
+baseline's. Two MEDIUM-thinking calls on the same case (H06) exceeded the pipeline's 60-second
+timeout, the only timeouts in the run. MEDIUM thinking also doubled median latency and
+estimated cost, with a slowest successful call of 54 seconds. gemini-3.6-flash was the fastest
+(median 2.9 s, slowest 3.8 s) at similar accuracy and cost. The few-shot examples added about
+840 input tokens per email without a measurable gain.
+
+Before adjudication, automatic title matching gave F1 between 0.91 and 0.96. Nearly all of the
+difference came from one conditional case (H13): the model put "if the error persists" in the
+condition field rather than the task title, which the word match read as a miss plus an extra.
+The remaining errors were deadlines. In 14 of 15 H13 runs the model set November 23 as the
+deadline; the key treats that date as a conditional checkpoint with no deadline. One
+message-only run read "next Friday" as November 20 instead of November 27 (H06), and one
+gemini-3.6-flash run added a November 30 deadline the key does not have (H07).
+
+These results show the configured pipeline handled this small fictional set well and that
+MEDIUM thinking costs time and money without a gain here. Accuracy is near the ceiling, so 15
+cases cannot separate the variants on accuracy; only latency, tokens and cost differ clearly.
+The set has no thread context, so the message-only comparison measures nothing about context.
+Three runs per variant show little run-to-run variation but are not a measure of variance.
 
 ## 6. Limitations & Ethics
 
@@ -344,6 +426,11 @@ Each session starts from the same saved suggestions (§4.2), but automatic check
 model runs with default sampling, so suggestions for the reply sent during Task 2 can differ
 between participants. The AI-only baseline uses one recorded scan per inbox, which may not show
 the model's full range of errors.
+
+The ablation benchmark (§4.8) has 15 fictional cases, no thread context and three runs per
+variant, so it cannot separate the variants on accuracy or measure run-to-run variance. AI
+adjudication of its rule-based matches may share the reviewing models' blind spots; a person
+checked only the three judgment calls.
 
 ### 6.2 Privacy and data handling
 

@@ -1,0 +1,720 @@
+{
+  "mode": "LIVE_GEMINI_API",
+  "datasets": [
+    {
+      "inbox": "Checkpoint 3\\tests\\fixtures\\issue-73-set1\\cp4-heldout-set1-inbox.json",
+      "expected": "Checkpoint 3\\tests\\fixtures\\issue-73-set1\\cp4-heldout-set1-expected.json",
+      "count": 15,
+      "inboxSha256": "7dfd5a3dc0ae0e4f33bbb1de7b6506f201a89504589b7f72030d6de0956679e4",
+      "expectedSha256": "389cd0f92fb94c068673917c83acbb646e8d408fe3e73f77fdd0c9a58290c287"
+    }
+  ],
+  "cases": 15,
+  "variants": [
+    {
+      "name": "medium_thinking",
+      "model": "gemini-3.8-flash",
+      "thinkingLevel": "MEDIUM",
+      "promptSha256": "d7f13bd8cf20f516b9646032eedbcfcce5ed55718b0348acb5b22999ef6346fa",
+      "contextMessages": 0,
+      "summary": {
+        "cases": 15,
+        "extracted": 14,
+        "tp": 13,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.9286,
+        "recall": 0.8667,
+        "f1": 0.8966,
+        "completedOnlyF1": 0.9286,
+        "categoryAccuracy": 0.9333,
+        "ownerAccuracy": 1,
+        "deadlineAccuracy": 1,
+        "inputTokens": 36860,
+        "cachedInputTokens": 17299,
+        "outputTokens": 6240,
+        "thinkingTokens": 15258,
+        "usageCoverage": 14,
+        "medianLatencyMs": 14136,
+        "estimatedPaidTierCostUsd": null,
+        "estimatedCostPerEmailUsd": null,
+        "estimatedCostPerMatchedTaskUsd": null,
+        "costCoverage": 14,
+        "adjudicationCases": [
+          "H06",
+          "H13"
+        ],
+        "errorCategories": {
+          "NETWORK_OR_TIMEOUT": 1,
+          "missed_task": 2,
+          "extra_task": 1,
+          "wrong_condition": 1
+        }
+      },
+      "contextSubsetSummary": null,
+      "rows": [
+        {
+          "caseId": "H01",
+          "run": 1,
+          "contextCount": 0,
+          "status": "extracted",
+          "error": null,
+          "modelVersion": "gemini-3.8-flash",
+          "usage": {
+            "inputTokens": 2634,
+            "cachedInputTokens": 1331,
+            "outputTokens": 425,
+            "thinkingTokens": 232,
+            "totalTokens": 3291
+          },
+          "latencyMs": 9488,
+          "modelLatencyMs": 9452,
+          "predictedCategory": "Actionable",
+          "predictedTasks": [
+            {
+              "action": "Upload accessibility checklist to the shared folder",
+              "owner": "student@example.org",
+              "deadlineDate": "2026-11-23",
+              "condition": null
+            }
+          ],
+          "score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "categoryCorrect": true,
+            "matches": [
+              {
+                "goldIndex": 0,
+                "predictedIndex": 0,
+                "similarity": 0.75,
+                "ownerCorrect": true,
+                "deadlineCorrect": true,
+                "needsManualReview": false
+              }
+            ],
+            "errors": [],
+            "requiresAdjudication": false
+          }
+        },
+        {
+          "caseId": "H02",
+          "run": 1,
+          "contextCount": 0,
+          "status": "extracted",
+          "error": null,
+          "modelVersion": "gemini-3.8-flash",
+          "usage": {
+            "inputTokens": 2629,
+            "cachedInputTokens": 1330,
+            "outputTokens": 402,
+            "thinkingTokens": 667,
+            "totalTokens": 3698
+          },
+          "latencyMs": 8016,
+          "modelLatencyMs": 8014,
+          "predictedCategory": "Actionable",
+          "predictedTasks": [
+            {
+              "action": "Sign and return the research consent form",
+              "owner": "student@example.org",
+              "deadlineDate": "2026-11-24",
+              "condition": null
+            }
+          ],
+          "score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "categoryCorrect": true,
+            "matches": [
+              {
+                "goldIndex": 0,
+                "predictedIndex": 0,
+                "similarity": 1,
+                "ownerCorrect": true,
+                "deadlineCorrect": true,
+                "needsManualReview": false
+              }
+            ],
+            "errors": [],
+            "requiresAdjudication": false
+          }
+        },
+        {
+          "caseId": "H03",
+          "run": 1,
+          "contextCount": 0,
+          "status": "extracted",
+          "error": null,
+          "modelVersion": "gemini-3.8-flash",
+          "usage": {
+            "inputTokens": 2626,
+            "cachedInputTokens": 1329,
+            "outputTokens": 463,
+            "thinkingTokens": 1973,
+            "totalTokens": 5062
+          },
+          "latencyMs": 30210,
+          "modelLatencyMs": 30207,
+          "predictedCategory": "Actionable",
+          "predictedTasks": [
+            {
+              "action": "Send poster abstract to Lina Chen",
+              "owner": "student@example.org",
+              "deadlineDate": "2026-11-27",
+              "condition": null
+            }
+          ],
+          "score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "categoryCorrect": true,
+            "matches": [
+              {
+                "goldIndex": 0,
+                "predictedIndex": 0,
+                "similarity": 0.75,
+                "ownerCorrect": true,
+                "deadlineCorrect": true,
+                "needsManualReview": false
+              }
+            ],
+            "errors": [],
+            "requiresAdjudication": false
+          }
+        },
+        {
+          "caseId": "H04",
+          "run": 1,
+          "contextCount": 0,
+          "status": "extracted",
+          "error": null,
+          "modelVersion": "gemini-3.8-flash",
+          "usage": {
+            "inputTokens": 2628,
+            "cachedInputTokens": 1329,
+            "outputTokens": 373,
+            "thinkingTokens": 3014,
+            "totalTokens": 6015
+          },
+          "latencyMs": 24958,
+          "modelLatencyMs": 24957,
+          "predictedCategory": "Passive",
+          "predictedTasks": [],
+          "score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "categoryCorrect": true,
+            "matches": [],
+            "errors": [],
+            "requiresAdjudication": false
+          }
+        },
+        {
+          "caseId": "H05",
+          "run": 1,
+          "contextCount": 0,
+          "status": "extracted",
+          "error": null,
+          "modelVersion": "gemini-3.8-flash",
+          "usage": {
+            "inputTokens": 2635,
+            "cachedInputTokens": 1331,
+            "outputTokens": 362,
+            "thinkingTokens": 886,
+            "totalTokens": 3883
+          },
+          "latencyMs": 11694,
+          "modelLatencyMs": 11693,
+          "predictedCategory": "Actionable",
+          "predictedTasks": [
+            {
+              "action": "Add prototype notes to the document",
+              "owner": "student@example.org",
+              "deadlineDate": null,
+              "condition": null
+            }
+          ],
+          "score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "categoryCorrect": true,
+            "matches": [
+              {
+                "goldIndex": 0,
+                "predictedIndex": 0,
+                "similarity": 0.8889,
+                "ownerCorrect": true,
+                "deadlineCorrect": true,
+                "needsManualReview": false
+              }
+            ],
+            "errors": [],
+            "requiresAdjudication": false
+          }
+        },
+        {
+          "caseId": "H06",
+          "run": 1,
+          "contextCount": 0,
+          "status": "failed",
+          "error": "NETWORK_OR_TIMEOUT",
+          "modelVersion": null,
+          "usage": null,
+          "latencyMs": 60004,
+          "modelLatencyMs": null,
+          "predictedCategory": null,
+          "predictedTasks": [],
+          "score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "categoryCorrect": false,
+            "matches": [],
+            "errors": [
+              "NETWORK_OR_TIMEOUT",
+              "missed_task"
+            ],
+            "requiresAdjudication": true
+          }
+        },
+        {
+          "caseId": "H07",
+          "run": 1,
+          "contextCount": 0,
+          "status": "extracted",
+          "error": null,
+          "modelVersion": "gemini-3.8-flash",
+          "usage": {
+            "inputTokens": 2624,
+            "cachedInputTokens": 1329,
+            "outputTokens": 362,
+            "thinkingTokens": 1287,
+            "totalTokens": 4273
+          },
+          "latencyMs": 12754,
+          "modelLatencyMs": 12753,
+          "predictedCategory": "Actionable",
+          "predictedTasks": [
+            {
+              "action": "Send the revised lab handout",
+              "owner": "student@example.org",
+              "deadlineDate": null,
+              "condition": null
+            }
+          ],
+          "score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "categoryCorrect": true,
+            "matches": [
+              {
+                "goldIndex": 0,
+                "predictedIndex": 0,
+                "similarity": 1,
+                "ownerCorrect": true,
+                "deadlineCorrect": true,
+                "needsManualReview": false
+              }
+            ],
+            "errors": [],
+            "requiresAdjudication": false
+          }
+        },
+        {
+          "caseId": "H08",
+          "run": 1,
+          "contextCount": 0,
+          "status": "extracted",
+          "error": null,
+          "modelVersion": "gemini-3.8-flash",
+          "usage": {
+            "inputTokens": 2638,
+            "cachedInputTokens": 1332,
+            "outputTokens": 578,
+            "thinkingTokens": 579,
+            "totalTokens": 3795
+          },
+          "latencyMs": 11497,
+          "modelLatencyMs": 11493,
+          "predictedCategory": "Actionable",
+          "predictedTasks": [
+            {
+              "action": "Test the login flow",
+              "owner": "student@example.org",
+              "deadlineDate": "2026-11-23",
+              "condition": null
+            },
+            {
+              "action": "Upload the updated demo screenshots",
+              "owner": "student@example.org",
+              "deadlineDate": "2026-11-25",
+              "condition": null
+            }
+          ],
+          "score": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "categoryCorrect": true,
+            "matches": [
+              {
+                "goldIndex": 0,
+                "predictedIndex": 0,
+                "similarity": 1,
+                "ownerCorrect": true,
+                "deadlineCorrect": true,
+                "needsManualReview": false
+              },
+              {
+                "goldIndex": 1,
+                "predictedIndex": 1,
+                "similarity": 1,
+                "ownerCorrect": true,
+                "deadlineCorrect": true,
+                "needsManualReview": false
+              }
+            ],
+            "errors": [],
+            "requiresAdjudication": false
+          }
+        },
+        {
+          "caseId": "H09",
+          "run": 1,
+          "contextCount": 0,
+          "status": "extracted",
+          "error": null,
+          "modelVersion": "gemini-3.8-flash",
+          "usage": {
+            "inputTokens": 2643,
+            "cachedInputTokens": 1333,
+            "outputTokens": 721,
+            "thinkingTokens": 891,
+            "totalTokens": 4255
+          },
+          "latencyMs": 12472,
+          "modelLatencyMs": 12470,
+          "predictedCategory": "Actionable",
+          "predictedTasks": [
+            {
+              "action": "Reserve the meeting room",
+              "owner": "student@example.org",
+              "deadlineDate": "2026-11-24",
+              "condition": null
+            },
+            {
+              "action": "Send the attendee list",
+              "owner": "student@example.org",
+              "deadlineDate": "2026-11-26",
+              "condition": null
+            },
+            {
+              "action": "Print the handouts",
+              "owner": "student@example.org",
+              "deadlineDate": "2026-11-30",
+              "condition": null
+            }
+          ],
+          "score": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "categoryCorrect": true,
+            "matches": [
+              {
+                "goldIndex": 0,
+                "predictedIndex": 0,
+                "similarity": 1,
+                "ownerCorrect": true,
+                "deadlineCorrect": true,
+                "needsManualReview": false
+              },
+              {
+                "goldIndex": 1,
+                "predictedIndex": 1,
+                "similarity": 1,
+                "ownerCorrect": true,
+                "deadlineCorrect": true,
+                "needsManualReview": false
+              },
+              {
+                "goldIndex": 2,
+                "predictedIndex": 2,
+                "similarity": 0.8,
+                "ownerCorrect": true,
+                "deadlineCorrect": true,
+                "needsManualReview": false
+              }
+            ],
+            "errors": [],
+            "requiresAdjudication": false
+          }
+        },
+        {
+          "caseId": "H10",
+          "run": 1,
+          "contextCount": 0,
+          "status": "extracted",
+          "error": null,
+          "modelVersion": "gemini-3.8-flash",
+          "usage": {
+            "inputTokens": 2633,
+            "cachedInputTokens": 1331,
+            "outputTokens": 532,
+            "thinkingTokens": 1421,
+            "totalTokens": 4586
+          },
+          "latencyMs": 18260,
+          "modelLatencyMs": 18258,
+          "predictedCategory": "Actionable",
+          "predictedTasks": [
+            {
+              "action": "Prepare the survey questions",
+              "owner": "student@example.org",
+              "deadlineDate": "2026-11-24",
+              "condition": null
+            }
+          ],
+          "score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "categoryCorrect": true,
+            "matches": [
+              {
+                "goldIndex": 0,
+                "predictedIndex": 0,
+                "similarity": 1,
+                "ownerCorrect": true,
+                "deadlineCorrect": true,
+                "needsManualReview": false
+              }
+            ],
+            "errors": [],
+            "requiresAdjudication": false
+          }
+        },
+        {
+          "caseId": "H11",
+          "run": 1,
+          "contextCount": 0,
+          "status": "extracted",
+          "error": null,
+          "modelVersion": "gemini-3.8-flash",
+          "usage": {
+            "inputTokens": 2632,
+            "cachedInputTokens": 1330,
+            "outputTokens": 541,
+            "thinkingTokens": 827,
+            "totalTokens": 4000
+          },
+          "latencyMs": 14136,
+          "modelLatencyMs": 14134,
+          "predictedCategory": "Actionable",
+          "predictedTasks": [
+            {
+              "action": "Send Jamie the current spreadsheet",
+              "owner": "student@example.org",
+              "deadlineDate": "2026-11-23",
+              "condition": null
+            }
+          ],
+          "score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "categoryCorrect": true,
+            "matches": [
+              {
+                "goldIndex": 0,
+                "predictedIndex": 0,
+                "similarity": 1,
+                "ownerCorrect": true,
+                "deadlineCorrect": true,
+                "needsManualReview": false
+              }
+            ],
+            "errors": [],
+            "requiresAdjudication": false
+          }
+        },
+        {
+          "caseId": "H12",
+          "run": 1,
+          "contextCount": 0,
+          "status": "extracted",
+          "error": null,
+          "modelVersion": "gemini-3.8-flash",
+          "usage": {
+            "inputTokens": 2629,
+            "cachedInputTokens": 1330,
+            "outputTokens": 270,
+            "thinkingTokens": 551,
+            "totalTokens": 3450
+          },
+          "latencyMs": 21872,
+          "modelLatencyMs": 21871,
+          "predictedCategory": "Passive",
+          "predictedTasks": [],
+          "score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "categoryCorrect": true,
+            "matches": [],
+            "errors": [],
+            "requiresAdjudication": false
+          }
+        },
+        {
+          "caseId": "H13",
+          "run": 1,
+          "contextCount": 0,
+          "status": "extracted",
+          "error": null,
+          "modelVersion": "gemini-3.8-flash",
+          "usage": {
+            "inputTokens": 2638,
+            "cachedInputTokens": 1332,
+            "outputTokens": 457,
+            "thinkingTokens": 881,
+            "totalTokens": 3976
+          },
+          "latencyMs": 28085,
+          "modelLatencyMs": 28084,
+          "predictedCategory": "Actionable",
+          "predictedTasks": [
+            {
+              "action": "Email Isaac Moore a screenshot",
+              "owner": "student@example.org",
+              "deadlineDate": "2026-11-23",
+              "condition": "If the shared drive still shows an error on Monday, November 23"
+            }
+          ],
+          "score": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "categoryCorrect": true,
+            "matches": [],
+            "errors": [
+              "missed_task",
+              "extra_task",
+              "wrong_condition"
+            ],
+            "requiresAdjudication": true
+          }
+        },
+        {
+          "caseId": "H14",
+          "run": 1,
+          "contextCount": 0,
+          "status": "extracted",
+          "error": null,
+          "modelVersion": "gemini-3.8-flash",
+          "usage": {
+            "inputTokens": 2638,
+            "cachedInputTokens": 1332,
+            "outputTokens": 457,
+            "thinkingTokens": 1054,
+            "totalTokens": 4149
+          },
+          "latencyMs": 13358,
+          "modelLatencyMs": 13357,
+          "predictedCategory": "Actionable",
+          "predictedTasks": [
+            {
+              "action": "Update the agenda",
+              "owner": "student@example.org",
+              "deadlineDate": "2026-11-30",
+              "condition": null
+            }
+          ],
+          "score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "categoryCorrect": true,
+            "matches": [
+              {
+                "goldIndex": 0,
+                "predictedIndex": 0,
+                "similarity": 0.8,
+                "ownerCorrect": true,
+                "deadlineCorrect": true,
+                "needsManualReview": false
+              }
+            ],
+            "errors": [],
+            "requiresAdjudication": false
+          }
+        },
+        {
+          "caseId": "H15",
+          "run": 1,
+          "contextCount": 0,
+          "status": "extracted",
+          "error": null,
+          "modelVersion": "gemini-3.8-flash",
+          "usage": {
+            "inputTokens": 2633,
+            "cachedInputTokens": 0,
+            "outputTokens": 297,
+            "thinkingTokens": 995,
+            "totalTokens": 3925
+          },
+          "latencyMs": 14582,
+          "modelLatencyMs": 14581,
+          "predictedCategory": "Passive",
+          "predictedTasks": [],
+          "score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "categoryCorrect": true,
+            "matches": [],
+            "errors": [],
+            "requiresAdjudication": false
+          }
+        }
+      ]
+    }
+  ],
+  "runs": 1,
+  "plannedCalls": 15,
+  "contextCases": 0,
+  "contextAblationInformative": false,
+  "model": "gemini-3.8-flash",
+  "alternativeModel": "gemini-3.6-flash",
+  "settingsVersion": "cp3-extraction-v2-review",
+  "settingsSha256": "dde2eeb35147added45888a14d68f71ef3a7a7b6ccbba84b34074db65d3f6f00",
+  "schema": "gmail-v1",
+  "schemaMode": "openapi",
+  "maxAttempts": 1,
+  "scoring": "provisional title-token match; manually adjudicate flagged and unmatched actions",
+  "pricing": {
+    "source": "https://ai.google.dev/gemini-api/docs/pricing/",
+    "checked": "2026-12-03",
+    "tier": "standard paid text",
+    "ratesPerMillionUsd": {
+      "gemini-3.8-flash": {
+        "input": 0.75,
+        "cachedInput": 0.075,
+        "output": 3.75
+      },
+      "gemini-3.6-flash": {
+        "input": 0.75,
+        "cachedInput": 0.075,
+        "output": 3.75
+      }
+    }
+  },
+  "promptSha256": "d7f13bd8cf20f516b9646032eedbcfcce5ed55718b0348acb5b22999ef6346fa",
+  "runAt": "2026-12-04T07:46:10.095Z"
+}

@@ -53,12 +53,12 @@ flowchart LR
   WEB -->|"sign in"| AUTH
   WEB -->|"connect"| CONNECT
   CONNECT -->|"identity + read-only Gmail grant"| GMAIL
-  TASKS -.->|"user starts, one task"| CALFN
-  CALFN -.-> GCAL
+  TASKS -->|"user starts, one task"| CALFN
+  CALFN --> GCAL
   CLOSED -.->|"no scheduled job"| SCAN
 
   classDef off stroke-dasharray: 5 5,fill:#f4f4f4,color:#555
-  class CALFN,GCAL,CLOSED off
+  class CLOSED off
 ```
 
 Figure 1. InboxToTask components and data flow. A scan reads Gmail read-only, filters each email

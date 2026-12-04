@@ -5,7 +5,8 @@ and #35 merged to `main` (latest `6ae3356`), with hosted migrations and function
 recorded in [November 12](#november-12-2026-cp4-study-release) below. Older sections keep their
 dates and were not re-verified unless marked. Google Calendar events (PR #116) were merged to
 `main` on November 16, and their migration and functions reached hosted the same day, switched
-off, so the live site does not offer Calendar (see the November 16 entry below); their
+off (see the November 16 entry below); the live site offers Calendar as of December 3 (see the
+December 3 entries); their
 development is recorded under November 13 to 16 in
 [local migration and feature state](#local-migration-and-feature-state-last-observed). This is the resumption index, not a claim that services are running. Check Git status and local runtime/migration state before new work.
 
@@ -1222,3 +1223,115 @@ Branch `mzheng/final-report-loop` (from `main` at `011d48e`), worktree `.claude/
   - LICENSE.
   - Whether raw click logs may stay public: `results/README.md` and the study materials README say they are private.
 - **Sent to `main` by pull request (Dec 4, about 02:00 Central), approved by Matthew in chat ("this need to make it to the repo asap").** This was before a Fable APPROVE; both Fable reviews so far asked for changes, and the blockers above are still open. Direct pushes to `main` are rejected by branch protection. The loop continues on `mzheng/final-report-loop`.
+
+
+## Ablation benchmark (#75) — December 4, 2026
+
+Branch `sania/issue-75-benchmark`, cut from `origin/main` at `9000c20`, carries Sania's benchmark handoff (runner, provisional scorer and tests, chart script, runbook, evaluation diagram; transferred as a zip of her uncommitted worktree based at `2246358` and compared file by file with that commit) plus the live run and its write-up. The runbook and diagram now describe the one 15-case set actually used (issue #73 set 1); the second held-out set was dropped from scope, and none of the 15 cases has thread context, so no context effect is claimed. The chart script gained `--adjudication` so charts use reviewed F1, with latency and cost over successful calls.
+
+Live run, December 4 (UTC), local machine, Gemini API key from the main checkout's `Checkpoint 3/app/.env` (not copied or printed): a five-call H01 smoke test (05:38), then the full 225-call run. Baseline, few-shot and message-only ran serially at 20-second spacing (05:41–07:44; a network/sleep gap around 06:37–07:33 caused two message-only `NETWORK_OR_TIMEOUT` failures). The serial run was then stopped with Matthew's approval, its 13 medium-thinking calls discarded, and medium-thinking and gemini-3.6-flash ran as six parallel 15-call batches (07:46–07:55). The merge checked that prompt, settings and dataset hashes matched and recorded the split in the result's `execution` field. Two medium-thinking calls on H06 hit the 60-second timeout. Results: `Checkpoint 4/docs/study_materials/results/benchmark/set1-2026-12-04.json` and `split/`; the `.partial` file stays local and uncommitted.
+
+Adjudication: 21 flagged rows were decided against the email and key under written rules by an AI model and re-checked by a second; Matthew approved the three judgment calls (message-only H06 run 2, gemini-3.6-flash H07 run 2 and H13 run 2) on December 4. The other 18 were not reviewed one by one. Record: `set1-2026-12-04-adjudication.json`. Adjudicated F1 is 1.00 for baseline, few-shot and gemini-3.6-flash and 0.98 for message-only and medium-thinking (all misses are failed calls); every error in successful calls is a deadline. Report §4.8, §5.3 (one sentence), §5.4 and a §6.1 paragraph were drafted; three SVGs are in `Checkpoint 4/docs/figures/`.
+
+Verification: scorer tests 3/3 and the H01 and 225-call plans pass offline (Node 24); the rest of the offline suite had 361/367 passing, with the six failures being database tests that need `node_modules`, which the new worktree lacks. Live results are the run above. Both result files were scanned for keys and real addresses (none). The few-shot owner-email mismatch noted in review did not appear in results. Pricing constants are Sania's December 3 check and were not re-verified.
+
+Word count: the benchmark text was then condensed against the CP4 rubric (dataset, variants, metrics table, error categories and limits kept; execution details left to the result file and runbook), about 440 words of prose plus the results table. Excluding references and tables the report body is 4,296 words (3,855 on `main`); a plain whole-file count is 5,016 (4,422 on `main`), over the 4,500 limit, so the team must confirm which count the limit uses before merge. `presentation/OUTLINE.md` still cites a nonexistent "§4.8 planned ablation" and says the ablation has not run; it was left to the presentation work. Not pushed; no PR, issue comment or hosted change.
+- **Ablation merged into the report (Dec 4, about 02:40 Central; Matthew asked this session to take over the ablation section).**
+  - Merged local branch `sania/issue-75-benchmark` (`35cc94e`, `28694b9`, `1de0486`; never pushed). It brings the benchmark runner, scorer and test, the runbook, the result JSON, the adjudication record, the split batches and the three ablation charts, all unchanged.
+  - The report text is condensed to fit: §4.8 is about 100 words, and §5.4 keeps its five-row table and embeds the latency chart.
+  - Every value in the §5.4 table was recomputed from the result rows. Latency and tokens are over successful calls, as the caption says. The 14.0 s figure in the adjudication record includes the two failed calls, so it differs from the 13.7 s in the table.
+  - Funded by condensing §5 and the §5.2 follow-up narration, the AI-only paragraph in §4.2, the duplicate count sentence in §4.4, the IRB paragraph in §6.1, and the testing-mode and cleanup sentences in §6.2.
+  - Contribution 3 is now the benchmark, not the unused harness.
+  - The Abstract and §7 report the ablation. §5.2 now says all four participants added the Calendar event; P07's log shows Add to Google Calendar and Manage event.
+  - Removed: the untraceable 0:45 and 8:17 sheet values.
+  - Whole file: 4,491 words; Abstract 168.
+  - Verified: `node --test benchmark-score.test.mjs` passes 3 of 3. The full suite was not run locally (no `node_modules`) and is left to CI.
+- **Rubric review 3 (Fable, at `0eb38fb`): changes needed.** Every cell of the §5.4 ablation table recomputed exactly. Text fixes made in this commit:
+  - §4.8 says the last two variants ran as parallel batches after a network interruption, with 13 interrupted calls discarded, and "three judgment calls" is now "three decisions reviewed".
+  - The P07 Calendar sentence follows the log (closed Manage event without saving).
+  - The Abstract is 156 words.
+  - The adjudicator models are now recorded in `results/benchmark/README.md`.
+  - `figures/benchmark-design.md` no longer says "serial" or "human adjudication".
+  - `results/README.md` lists what is committed.
+  - The Google Sheets URL of the response sheet is removed from `questionnaire-summary-2026-12-04.json`. It is still in `main`'s history, so whether the sheet's sharing needs restricting is Matthew's call.
+  - Whole file: 4,493 words.
+- **Still blocking:**
+  - The Task 1 times and ratings have no committed source.
+  - P07's 3:57 and P05's 3:00 conflict with the logs.
+  - No list scoring, AI-only baseline or coded themes.
+  - The raw click-log policy and LICENSE decisions are still open.
+- **Rubric review 4 (Fable, at `8e2f447`): changes needed.** It recomputed the §5.4 table, the questionnaire numbers and the click-log claims, and all match. Text fixes made in this commit:
+  - §5.2 Task 3 says P01, P03 and P05 opened the event in Google Calendar and P05 saved a change; Task 5 now includes P01, which converted none.
+  - "Doubled" is now "more than doubled": the measured ratios are 2.4× latency and 2.3× cost.
+  - §7 mentions the two timeouts.
+  - §5.4 says "December 4 (UTC)" and embeds the cost chart.
+  - §4.7 links `protocol.md`, which at l.285 excludes the in-class sessions.
+  - §5.3 is shortened.
+  - Whole file: 4,493 words.
+- **Still blocking, needs data or a decision:**
+  - Scored list accuracy and the AI-only baseline.
+  - Coded qualitative themes.
+  - A committed Task 1 summary.
+  - LICENSE.
+  - Sample size (disclosed).
+- **Rubric review 5 (Fable, at `c824183`): changes needed.** Text fixes made in this commit:
+  - §5.2 Task 3 follows the logs: all four participants opened the event in Google Calendar (P07 seq 165), and P03 and P05 saved a change (P03 seq 117).
+  - §4.2 drops the uncommitted "December 2" date of the AI-only snapshot.
+  - Figure 1 draws Calendar as on, with solid nodes and arrows, matching its caption and §3.8. Only scanning with the app closed stays dashed.
+  - Whole file: 4,489 words.
+- **Still blocking, needs data or Matthew:**
+  - Task 1 times and ratings have no committed source.
+  - P07's 3:57 conflicts with its log, and P05's 3:00 spans an 8-minute window-focus gap in its log.
+  - Scored list accuracy, the AI-only baseline and coded themes are missing.
+- **Rubric review 6 (Fable, at `cf6af76`): changes needed.** It found only three text items, fixed in this commit:
+  - §5.4 says the network-drop and timeout labels are inferred from latency, since all four failures share the code `NETWORK_OR_TIMEOUT`.
+  - §5.2 drops P05's isolated 0:56.
+  - The root `README.md` and this file's header now say the live site offers Calendar as of December 3.
+  - Whole file: 4,484 words.
+- **Every remaining blocker needs data or a decision from Matthew:**
+  - A committed Task 1 summary.
+  - P07's 3:57 and P05's 3:00 against the logs.
+  - Scored list accuracy and the AI-only baseline.
+  - Coded themes.
+  - LICENSE.
+- **P01 is not a pair (Matthew's decision, Dec 4; relayed from his rubric-review session in his words, "its not a pair in that session").**
+  - P01 used Inbox A in both rounds; the sheet's "Inbox B" cell is wrong.
+  - The valid Task 1 pairs are P03 and P05, reported individually with no median or test.
+  - P01's §5.1 row shows inbox A/A and "Not paired". Its app round is described as leaving one suggestion in Suggestions by choice.
+  - Updated: the Abstract, §4.2, §4.3, §4.6, §5, §5.1, §5.3, §6.1 and §7.
+  - P01 still counts for UMUX-Lite and observations.
+  - Whole file: 4,499 words. Trims are on hold while Matthew checks whether the 4,500 limit counts the whole file or only the body.
+- **Review 7 (Fable, on 7fe22d5): CHANGES NEEDED.** §5.4 recomputed exactly; the blockers above stand. It also found P05's tab hidden from 440.9 s to 869.8 s in the app round and no log interval matching P07's 3:57. §5.1 now flags both.
+- **Word count rule (Matthew, Dec 4, relayed in his words: "references and appendices do not count towards word count").** Count Abstract through §7 only.
+- **Report items 2, 4 and 5 (Matthew's split decision, Dec 4, relayed: "Split as recommended").** This branch edits only FINAL_REPORT.md; codebook.md, the study-time chart, README and LICENSE belong to a separate loop.
+  - New §5.5 with five themes: Trust follows risk, Handle it now, Findability, Calendar follow-through, Waiting on the scan. Sources: facilitator notes in the private recording sheet (P01, P03, P05 checked against it) and open form answers relayed by the review session. The form-sourced points (P07 double-checking sources, P07's disabled Save, P07's slow scan, P01 handling quick tasks in both rounds, the mark-done request) are not in any committed file and were not checked here; the codebook must quote them.
+  - Formative framing in §4.3 with Nielsen & Landauer (1993), metadata checked on Crossref. Why recruitment ended at four is not recorded; the report says so.
+  - §4.6 says the two-coder coding was not done. §6.1 adds P05's prior daily use. §7 future work lists only real next features. Appendix F points to codebook.md.
+  - Body (Abstract–§7): 4,322 words.
+  - Theme sources re-checked against the recording sheet: P07 F8 (double-checked source emails) and I8 (slow wait for new email, disabled Save change button); P01 E2/F2 (would reply at once), H2, J2 (unlabeled checkbox), K2 and L2; P03 I4 (moved Calendar time by hand), K4 and L4; P05 L6; P07 J8 (reopen to Suggestions). All now trace to sheet cells. "Mark a suggestion done in place" was no participant's request; it is now a team design implication. Body: 4,357 words.
+- **§5.5 aligned with the committed themes (Matthew, Dec 4, relayed in his words: "use yuchens").** Merged origin/main (PRs #165–#167: `analysis/themes.md`, `analysis/second_coder_analysis.md`, revised `study_materials/codebook.md`; those files were not edited here).
+  - §5.5 now gives the five committed themes with their participant counts and cites themes.md and the codebook. Facilitator-note observations (sheet cells F4, F8, I4, I8, J2, K4, L2, L4, L6) support the matching themes. P01's reply-at-once habit (E2/F2), P07's slow wait for new email (I8) and P07's reopen to Suggestions (J8) are listed as fitting no theme.
+  - §4.6, §6.1 and Appendix F say the coding is provisional and AI-assisted, with review by human coders pending. The earlier labels ("Trust follows risk" and the others) are gone.
+  - **Blocker for Matthew:** the consent form (consent.md line 24) allows "short anonymized quotes" in the course report and presentation. `analysis/second_coder_analysis.md` publishes all 16 open answers verbatim, some long, in the public repo. The report itself quotes one short phrase.
+  - Body (Abstract–§7): 4,459 words.
+- **Recruitment reason (approved by Matthew on 2026-12-04, relayed from his review session: he confirmed the team ran out of time and said "Yes, send it").** §4.3 now says recruitment closed after four scored sessions because the remaining sessions could not be scheduled before the course deadline. That sentence is merged with the existing formative framing so it isn't repeated. Body: 4,468 words.
+- **Review 8 (Fable, on 9bc938f, before the theme alignment): CHANGES NEEDED.** §5.4 recomputed exactly again. Its Appendix F item was already fixed by the theme alignment (cb4b048). Text fixes made here, checked against the logs and code:
+  - The Abstract and §7 say P05's time is not confirmed by its log.
+  - Task 3: P03 saved the rescheduled event (P03 log seq 111 approve, then seq 117 save). P05 saved only before approving the reschedule (seq 184 save at 1903.1 s, seq 205 approve at 2064.3 s, seq 223 close). P01 opened the proposed edit three times without approving it (seq 127, 133, 157).
+  - P07's 3:57 is marked unverified in the table.
+  - §4.1 says no interview records were analyzed.
+  - §3.9's "at most three model calls per batch" was not found in the code. It now says one model attempt per email, with the setting allowing up to three (`prompts/model-settings.json` maxAttempts 1; `pipeline/gemini.mjs` line 9).
+  - The Nielsen reference moved after Mukherjee, and a blank line was added before §4.
+  - Trims to stay in budget: §5.1, §5.3 and the §6.1 benchmark sentence.
+  - Body: 4,469 words.
+- **Still blocking, needs Matthew:**
+  - Scoring of the saved lists and the AI-only baseline.
+  - How P05's and P07's times were taken.
+  - The questionnaire scorer is still in open PR #157.
+  - Human coder review of the themes.
+  - Whether the verbatim answers in `second_coder_analysis.md` are within consent.
+  - LICENSE.
+  - The raw click-log policy.
+- **Review 9 (Fable, on 60e5dab): APPROVE.** No committed file contradicts the report, and §5.4 recomputed exactly. Its optional text items, none blocking, are left for the next iteration: firmer P05 wording (the log suggests about 4:44 visible), the Nielsen proceedings title, a note on the null cost fields, and trimming the Abstract toward 150 words. Its data and decision blockers are the list above.
+- **Landing (approved by Matthew on 2026-12-04: "once fable approves immediately get it onto main").** origin/main was already merged, so no re-check was needed. Opened a PR to main from mzheng/final-report-loop.
+  - Local offline tests: five suites fail to load because `@electric-sql/pglite` is missing from this worktree's node_modules (ERR_MODULE_NOT_FOUND). All other suites pass. The PR's Offline tests check is the full run.

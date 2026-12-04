@@ -138,8 +138,7 @@ We left things out on purpose. The model request declares no tools, and there is
 - Not built: scanning with the app closed (§6.4)
 - Not built: account deletion and data export in the app; cleanup of stored excerpts is off (§6.4, §6.2)
 - Left out by design, could be revisited: personal information removal before the model, vector store, tool-calling agent (§3.10)
-- Calendar events are not offered on the live site (§3.8)
 - Conclusion: `TODO(data): headline finding (#76)`
 
 **Speaker notes (0:30)**
-Several things are not built. Scanning with the app closed, account deletion and data export are not built, and cleanup of stored excerpts exists but is turned off. Calendar events are not offered on the live site. We also have no step that removes personal information before the model. The team has not yet chosen which of these to build next. Our conclusion depends on the scored sessions, so it is still to come. (§6.4, §6.2, §3.8, §3.10)
+Several things are not built. Scanning with the app closed, account deletion and data export are not built, and cleanup of stored excerpts exists but is turned off. We also have no step that removes personal information before the model. The team has not yet chosen which of these to build next. Our conclusion depends on the scored sessions, so it is still to come. (§6.4, §6.2, §3.10)

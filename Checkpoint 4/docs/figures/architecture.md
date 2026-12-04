@@ -21,7 +21,7 @@ flowchart LR
     subgraph EF["Edge Functions"]
       CONNECT["Connect Gmail<br/>(tokens stored encrypted)"]
       SCAN["Run scan:<br/>rules and private-topic filter,<br/>thread context, one model call per email,<br/>output validation"]
-      CALFN["Write one Calendar event<br/>(off on live site)"]
+      CALFN["Write one Calendar event<br/>(user confirms each event)"]
     end
     subgraph DB["Postgres database"]
       SQL["SQL functions:<br/>scan lease, consent and pause checks,<br/>30 s cooldown, budgets, saved results"]
@@ -35,7 +35,7 @@ flowchart LR
   subgraph GOOGLE["Google services"]
     GMAIL["Gmail API<br/>(read-only)"]
     GEMINI["Google Gemini<br/>gemini-3.8-flash, low thinking, no tools"]
-    GCAL["Google Calendar API<br/>(off on live site)"]
+    GCAL["Google Calendar API<br/>(Cloud setup unverified)"]
   end
 
   WEB -->|"scan on request"| SCAN
@@ -63,9 +63,10 @@ flowchart LR
 
 Figure 1. InboxToTask components and data flow. A scan reads Gmail read-only, filters each email
 by the user's rules in backend code, makes at most one Gemini call per email and saves the
-validated result as a pending suggestion; only the user's approval creates a task. Calendar event
-writing is off on the live site, which offers only a calendar file download, and scanning with the
-app closed is not built. An environment variable can override the model name.
+validated result as a pending suggestion; only the user's approval creates a task. The live site
+offers Calendar events, each written only when the user confirms it; whether the production Google
+Cloud project has the Calendar API set up is not recorded (§3.8). Scanning with the app closed is
+not built. An environment variable can override the model name.
 
 ## Code behind each component
 
@@ -85,6 +86,6 @@ Paths are relative to the repository root, in the code the report describes.
 | SQL functions: budgets, saved results | `Checkpoint 3/app/supabase/migrations/20261105220000_gmail_persistence.sql` |
 | Automatic checks while the app is open | `Checkpoint 3/app/web/src/RealDashboard.tsx`, `Checkpoint 3/app/web/src/dashboardModel.ts`, `Checkpoint 3/app/supabase/migrations/20261112002000_auto_scan_preference.sql` |
 | Human review (approve, edit, dismiss) | `Checkpoint 3/app/web/src/RealDashboard.tsx` |
-| Calendar event write (off on live site) | `Checkpoint 3/app/supabase/functions/calendar_event/index.ts`, `Checkpoint 3/app/supabase/functions/_shared/calendar-event.mjs`, `Checkpoint 3/app/web/src/TaskCalendarControl.tsx` |
+| Calendar event write | `Checkpoint 3/app/supabase/functions/calendar_event/index.ts`, `Checkpoint 3/app/supabase/functions/_shared/calendar-event.mjs`, `Checkpoint 3/app/web/src/TaskCalendarControl.tsx` |
 | Calendar file download | `Checkpoint 3/app/web/src/calendarExport.ts` |
 | Scanning with the app closed (not built) | none: no `cron.schedule`, `pg_cron` or `pg_net` in `Checkpoint 3/app/supabase/migrations/` |

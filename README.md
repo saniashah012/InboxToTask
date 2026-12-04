@@ -64,7 +64,7 @@ These tests use fake Gmail and Google responses and an in-memory database. They 
 
 - Google sign-in and Gmail access run in Google's testing mode. Only listed test users can connect.
 - Automatic checks are off by default and run only while the app is open in a browser. Nothing scans with the app closed.
-- Google Calendar events are on `main` but switched off on the live site. The dashboard offers a calendar file download instead.
+- The live site offers Google Calendar events, but no team record says the Calendar API is set up in the production Google Cloud project (report §3.8). Without Calendar, the dashboard offers a calendar file download.
 - Users cannot delete their account or export their data in the app. They can disconnect Google and delete individual scanned emails.
 - No step removes personal information before an email reaches Gemini. The app limits what it sends and stores instead.
 - There is no vector store and no tool-calling agent.

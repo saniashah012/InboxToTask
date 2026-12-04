@@ -186,9 +186,10 @@ app closed.
 ### 3.8 Calendar
 
 Calendar code exists behind two switches, in the backend and the web build, and both must be on;
-otherwise the dashboard offers only a calendar file download. The team's deployment records, not
-the code, show the backend switch set on November 16 but the production web switch unset and the
-Calendar API not set up in Google Cloud, so the live site does not offer Calendar events.
+otherwise the dashboard offers only a calendar file download. The backend switch was set on the
+hosted project on November 16, and the live site's published code, checked on December 3, has the
+web switch on, so the live site offers Calendar events. Event writes also need the Calendar API and
+scope in the production Google Cloud project; `TODO(verify)`: no team record says they were added.
 
 ### 3.9 Usage limits
 
@@ -247,7 +248,8 @@ requires participants to be 18 or older.
 Participants prepare a task list (Task 1) in both conditions. Tasks 2 to 5 follow it in
 InboxToTask only: handling a reply that changes a deadline, adding a meeting to Calendar and
 rescheduling it, marking a task done and bringing it back, and turning an informational email
-into a task with a requested date. The inboxes include hard cases such as an ambiguous date, a
+into a task with a requested date. Task 3 uses Calendar on the live site (§3.8); if Calendar is
+unavailable, both Calendar activities are skipped and recorded as N/A. The inboxes include hard cases such as an ambiguous date, a
 conditional action, two actions in one email, someone else's promise and a prompt injection.
 Each answer key lists nine participant actions. The protocol requires the keys and matching
 rules to be locked before scored sessions.

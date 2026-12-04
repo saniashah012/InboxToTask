@@ -196,8 +196,9 @@ app closed.
 Calendar code exists behind two switches, in the backend and the web build, and both must be on;
 otherwise the dashboard offers only a calendar file download. The backend switch was set on the
 hosted project on November 16, and the live site's published code, checked on December 3, has the
-web switch on, so the live site offers Calendar events. Event writes also need the Calendar API and
-scope in the production Google Cloud project, which no team record confirms.
+web switch on, so the live site offers Calendar events. The team confirmed on December 3 that the
+Calendar API is set up in the production Google Cloud project and that a study account can
+connect Calendar and save an event.
 
 ### 3.9 Usage limits
 

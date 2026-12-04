@@ -35,7 +35,7 @@ flowchart LR
   subgraph GOOGLE["Google services"]
     GMAIL["Gmail API<br/>(read-only)"]
     GEMINI["Google Gemini<br/>gemini-3.8-flash, low thinking, no tools"]
-    GCAL["Google Calendar API<br/>(Cloud setup unverified)"]
+    GCAL["Google Calendar API"]
   end
 
   WEB -->|"scan on request"| SCAN
@@ -64,8 +64,7 @@ flowchart LR
 Figure 1. InboxToTask components and data flow. A scan reads Gmail read-only, filters each email
 by the user's rules in backend code, makes at most one Gemini call per email and saves the
 validated result as a pending suggestion; only the user's approval creates a task. The live site
-offers Calendar events, each written only when the user confirms it; whether the production Google
-Cloud project has the Calendar API set up is not recorded (§3.8). Scanning with the app closed is
+offers Calendar events, each written only when the user confirms it (§3.8). Scanning with the app closed is
 not built. An environment variable can override the model name.
 
 ## Code behind each component

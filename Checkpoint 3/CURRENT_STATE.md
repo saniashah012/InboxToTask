@@ -1355,3 +1355,16 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
   - The §5.4 note says the adjudication file's medians include failed calls.
   - Body: 4,494 words.
   - Left as housekeeping outside the report: the double-dot P03 CSV name, CLAUDE_HANDOFF lines 21–22 (Calendar), the results/README pointer to PR #157, and the consent.md placeholders.
+- **Review 11 (Fable, on f7cfad7): APPROVE.** No committed file contradicts the report, and §5.4 recomputed exactly. **Not landed:** the overseeing session asked, on Matthew's behalf, to hold the P05 correction until Matthew decides how to read P05's log against his timer. c4481ac sits beneath it and is held too.
+  - Review 11's text items are fixed:
+    - "four completed sessions" (the lists are ungraded).
+    - P05's daily use is attributed to the form answer and the facilitator note.
+    - The §6.2 disclosure sentence links `web/src/scanConsent.ts`.
+  - Body: 4,497 words.
+  - Housekeeping in other files, for their owners:
+    - themes.md still mentions P06.
+    - consent.md has placeholders and signature lines.
+    - results/README.md conflicts on raw data and points to PR #157.
+    - The adjudication JSON `method` field doesn't name the AI models.
+    - figures/README.md lists planned figures that were never made.
+    - The double-dot P03 CSV name.

@@ -201,7 +201,7 @@ from its first scan and restored for every session, are scored against the key.
 The protocol planned to recruit five to eight college students from outside the team; consent
 requires participants to be 18 or older. The available December 3 recording sheet has four
 participant session rows (P01, P03, P05 and P07), and the post-task form has four responses
-(P01, P03, P05 and P07). No scored data are recorded for the other planned IDs. P01 used the same inbox in both rounds, so it is not a pair. Recruitment closed after four scored sessions (planned: five to eight) because the remaining sessions could not be scheduled before the course deadline, so the study is formative: results describe individual cases and usability problems. Nielsen and Landauer (1993) model the share of usability problems found as rising quickly over the first few users, so a small test can surface common problems but cannot estimate effects or catch rare problems.
+(P01, P03, P05 and P07). No scored data are recorded for the other planned IDs. P01 used the same inbox in both rounds, so it is not a pair. Recruitment closed after four completed sessions (planned: five to eight) because the remaining sessions could not be scheduled before the course deadline, so the study is formative: results describe individual cases and usability problems. Nielsen and Landauer (1993) model the share of usability problems found as rising quickly over the first few users, so a small test can surface common problems but cannot estimate effects or catch rare problems.
 
 ### 4.4 Tasks and answer keys
 
@@ -359,7 +359,7 @@ This informal class study had no IRB review. Participants read the consent form,
 With four sessions and two valid pairs (§5), against five to eight planned, this
 convenience sample is too small for causal or
 population claims and may not represent people with heavier email loads or less technical
-experience. Order may also be confounded with condition (§4.2). P05 already used InboxToTask daily for coursework before the study, which may favor the app in that pair. The themes (§5.5) rest on short self-reports and notes, coded provisionally with AI assistance and not yet reviewed by human coders.
+experience. Order may also be confounded with condition (§4.2). P05 reported using InboxToTask in daily studies (form answer and facilitator note), which may favor the app in that pair. The themes (§5.5) rest on short self-reports and notes, coded provisionally with AI assistance and not yet reviewed by human coders.
 
 Participants work only in fictional inboxes of 15 emails each and never connect their own
 Gmail. This protects privacy but does not test the volume, noise or personal content of
@@ -382,7 +382,7 @@ and the sender are sent as they are, and no provider data terms are recorded. Th
 stores no full bodies, but it keeps sender, subject, a summary of up to 500 characters and
 evidence excerpts of up to 600 characters, all as plain text. After 30 days, excerpts are hidden
 from the user, not deleted; deletion needs a cleanup job that is off by default and scheduled
-by hand. Since December 3 the in-app disclosure matches this behavior. The de-identified study click logs stay public until grading and will be removed within 30 days after it, though they remain in git history.
+by hand. Since December 3 the in-app [disclosure](<../../Checkpoint 3/app/web/src/scanConsent.ts>) matches this behavior. The de-identified study click logs stay public until grading and will be removed within 30 days after it, though they remain in git history.
 
 ### 6.3 Model safety
 

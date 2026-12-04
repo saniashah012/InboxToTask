@@ -117,13 +117,13 @@ We have no interview findings yet. After the scored sessions, two teammates will
 **On slide**
 - Study: informal class study, no IRB review, consent sheet instead; a planned five to eight college students (§6.1, §4.3)
 - Fictional inboxes of about 15 to 20 emails: no test of real-inbox volume or personal content (§6.1)
-- Live model output varies, so the AI-only baseline may be scored per participant (§6.1)
+- AI-only baseline: one recorded scan per inbox; replies during Task 2 are scanned live (§6.1)
 - Privacy: no step removes personal information before Gemini; excerpts hidden after 30 days, not deleted (§6.2)
 - Google testing mode; read-only Gmail needs verification before public use (§6.2)
 - Model safety: quote checks confirm a quote exists, not that it was read correctly (§6.3)
 
 **Speaker notes (1:00)**
-Our study has limits. It was an informal class study without IRB review, so we used a consent sheet. We plan five to eight college students, which supports only exploratory comparison. Participants use fictional inboxes of about 15 to 20 emails, so we do not test the volume or personal content of a real inbox. The model runs live, so people given the same inbox may see different suggestions. (§6.1)
+Our study has limits. It was an informal class study without IRB review, so we used a consent sheet. We plan five to eight college students, which supports only exploratory comparison. Participants use fictional inboxes of about 15 to 20 emails, so we do not test the volume or personal content of a real inbox. Every session starts from the same saved suggestions, but replies sent during the session are scanned live. (§6.1)
 
 On privacy, no step removes personal information before an email reaches Gemini. The database stores no full bodies, but it keeps excerpts, which are hidden after 30 days, not deleted. The app runs in Google's testing mode. Our checks reject quotes not found in the email, but a real quote paired with a wrong deadline passes. The user's approval is the last check. (§6.2, §6.3)
 

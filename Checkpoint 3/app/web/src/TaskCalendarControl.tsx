@@ -42,6 +42,9 @@ function clearAttempt(userId:string,taskId:string) { try { sessionStorage.remove
 const uncertain=(code:string)=>['','CALENDAR_BUSY','CALENDAR_RETRY_ORIGINAL','CALENDAR_PROVIDER_UNAVAILABLE','STALE_CALENDAR_OPERATION','CALENDAR_UNAVAILABLE'].includes(code)
 const codeOf=(e:unknown)=>e instanceof CalendarError?e.code:''
 const same=(a:Draft,b:Draft)=>JSON.stringify(payloadOf(a))===JSON.stringify(payloadOf(b))
+const missingLabels:Record<ReturnType<typeof missingFields>[number],string>={
+ title:'title',date:'date',startTime:'start time',endDate:'end date',endTime:'end time',
+}
 
 // The time zone is not a field: it comes from the task, or else this browser, and is
 // shown as text. A saved draft with an unusable zone falls back to the task's.
@@ -273,7 +276,8 @@ export default function TaskCalendarControl({task,userId,fileExport,review,onAdd
   }finally{running.current=false;if(live.current)setBusy(false)}
  }
  function save() {
-  if(!version||!dirty||missing.length||!eligible)return
+  if(!version||!dirty||!eligible)return
+  if(missing.length){setError(`Complete the ${missing.map(field=>missingLabels[field]).join(', ')} before saving.`);return}
   const problem=validate(draft);if(problem){setError(problem);return}
   void sendUpdate({version,draft:payloadOf(draft),form:draft,savedAt:Date.now()})
  }
@@ -387,16 +391,18 @@ export default function TaskCalendarControl({task,userId,fileExport,review,onAdd
 
  if (receipt.state==='succeeded') {
   const readOnly=!eligible||!version
-  return <form className="storage-panel calendar-google-form" onSubmit={e=>{e.preventDefault();save()}} aria-label="Manage Google Calendar event">
+  return <form className="storage-panel calendar-google-form" noValidate onSubmit={e=>{e.preventDefault();save()}} aria-label="Manage Google Calendar event">
    {reviewShown&&review&&<p className="calendar-note" role="status">The task’s deadline is now {deadlineLabel(review.deadline)}. The schedule below was moved to match; nothing is saved until you choose Save changes.</p>}
    {unreadable&&<p className="calendar-note" role="status">Google Calendar could not be read, so these are the details the app saved.</p>}
    {changed&&<div className="calendar-note" role="alert"><p>This event changed in Google Calendar.</p>
     <button type="button" disabled={busy} onClick={()=>void loadLatest()}>Load latest details</button></div>}
    {fields(readOnly)}
+   {dirty&&missing.length>0&&<p className="calendar-note" role="status">Complete the {missing.map(field=>missingLabels[field]).join(', ')} to save this calendar change.</p>}
+   {!dirty&&!changed&&eligible&&version&&<p className="calendar-zone">Change an event detail to enable Save changes.</p>}
    {!eligible&&<p className="calendar-zone">This task is no longer open, so its event can’t be changed here. You can still open or remove it.</p>}
    {authPrompt}{errorLine}
    <div className="storage-actions">
-    {eligible&&<button className="manual-primary" disabled={busy||!version||!dirty||changed||missing.length>0}>{busy?'Working…':'Save changes'}</button>}
+    {eligible&&<button className="manual-primary" disabled={busy||!version||!dirty||changed}>{busy?'Working…':'Save changes'}</button>}
     {openLink}
     <button type="button" disabled={busy} onClick={()=>void remove(true)}>Remove from calendar</button>
     <button type="button" disabled={busy} onClick={cancel}>Cancel</button>

@@ -1,6 +1,6 @@
 // Sania's designed dashboard, fed by saved records for a signed-in account.
 // Backend calls are the ones ManualWorkspace already uses; nothing here is simulated.
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react"
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from "react"
 import inboxToTaskLogo from "./assets/inbox-to-task-logo.png"
 import { Icon, Modal } from "./designedUi"
 import { supabase } from "./supabase"
@@ -32,6 +32,15 @@ import "./real-dashboard.css"
 import "./calendar-cards.css"
 
 type View = "suggestions" | "active" | "completed" | "dismissed"
+function activateTabWithKeyboard(event: KeyboardEvent<HTMLButtonElement>) {
+  const tabs = [...(event.currentTarget.closest('[role="tablist"]')?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? [])]
+  const current = tabs.indexOf(event.currentTarget)
+  if (current < 0) return
+  const next = event.key === "ArrowRight" ? (current + 1) % tabs.length
+    : event.key === "ArrowLeft" ? (current - 1 + tabs.length) % tabs.length
+      : event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : -1
+  if (next >= 0) { event.preventDefault(); tabs[next].focus(); tabs[next].click() }
+}
 type SettingsTarget = "sources" | "processing" | "connections" | "retention"
 type Failure = { message: string }
 // passive: opened from Passive communication, with the email's read state from before
@@ -867,11 +876,11 @@ export default function RealDashboard({ userId, email, settings, initialNotice, 
           {activeTab === "tasks" && <div className="task-count"><strong>{loading ? "–" : model.active.length}</strong><span>Open tasks</span></div>}
         </div>
 
-        <nav aria-label="Inbox categories" className="tabs">
-          <button aria-selected={activeTab === "tasks"} className={activeTab === "tasks" ? "tab active" : "tab"} onClick={() => setActiveTab("tasks")} role="tab">
+        <nav aria-label="Inbox categories" className="tabs" role="tablist">
+          <button id="inbox-tab-tasks" aria-controls="inbox-panel-tasks" aria-selected={activeTab === "tasks"} tabIndex={activeTab === "tasks" ? 0 : -1} className={activeTab === "tasks" ? "tab active" : "tab"} onKeyDown={activateTabWithKeyboard} onClick={() => setActiveTab("tasks")} role="tab">
             Tasks<span className="tab-count">{reviewCount + model.active.length}</span>{newReviewCount > 0 && <NewCount n={newReviewCount} />}
           </button>
-          <button aria-selected={activeTab === "passive"} className={activeTab === "passive" ? "tab active" : "tab"} onClick={() => setActiveTab("passive")} role="tab">
+          <button id="inbox-tab-passive" aria-controls="inbox-panel-passive" aria-selected={activeTab === "passive"} tabIndex={activeTab === "passive" ? 0 : -1} className={activeTab === "passive" ? "tab active" : "tab"} onKeyDown={activateTabWithKeyboard} onClick={() => setActiveTab("passive")} role="tab">
             Passive communication<span className="tab-count">{model.information.length}</span>{newPassiveCount > 0 && <NewCount n={newPassiveCount} />}
           </button>
         </nav>
@@ -901,17 +910,18 @@ export default function RealDashboard({ userId, email, settings, initialNotice, 
         {links === null && !loadFailed && <div className="notice warning rd-notice" role="status"><span>Source emails could not be loaded. Tasks are shown without them.</span></div>}
 
         {activeTab === "tasks" ? (
-          <div className="content-grid">
+          <div className="content-grid" id="inbox-panel-tasks" role="tabpanel" aria-labelledby="inbox-tab-tasks" tabIndex={0}>
             <section className="task-section">
               <div className="review-tabs" role="tablist" aria-label="Task review status">
                 {(["suggestions", "active", "completed", "dismissed"] as const).map((v) => (
-                  <button aria-selected={view === v} className={view === v ? "review-tab active" : "review-tab"} key={v} onClick={() => { setView(v); setMenuId(null) }} role="tab">
+                  <button id={`review-tab-${v}`} aria-controls="review-panel-tasks" aria-selected={view === v} tabIndex={view === v ? 0 : -1} className={view === v ? "review-tab active" : "review-tab"} key={v} onKeyDown={activateTabWithKeyboard} onClick={() => { setView(v); setMenuId(null) }} role="tab">
                     {v[0].toUpperCase() + v.slice(1)}<span>{counts[v]}</span>
                     {v === "suggestions" && newReviewCount > 0 && <NewCount n={newReviewCount} />}
                     {v === "active" && pendingUpdates > 0 && <span className="pending-update-count">{pendingUpdates} update</span>}
                   </button>
                 ))}
               </div>
+              <div id="review-panel-tasks" role="tabpanel" aria-labelledby={`review-tab-${view}`} tabIndex={0}>
               <div className="section-head">
                 <h2>{view === "suggestions" ? "Needs your review" : view === "active" ? "Upcoming" : view === "completed" ? "Completed and cancelled" : "Dismissed suggestions"}</h2>
                 <span className="rd-sort-note">{view === "active" || view === "suggestions" ? "Sorted by deadline" : "Newest first"}</span>
@@ -931,6 +941,7 @@ export default function RealDashboard({ userId, email, settings, initialNotice, 
                           <RealTaskRow key={s.row.id} kind="suggestion" fields={s.fields} today={today} busy={busy}
                             isNew={fresh} unread={marks.isUnread(suggestionKey(s.row.id))}
                             context={s.source?.sender ?? "Source unavailable"} menuOpen={menuId === s.row.id}
+                            evidenceSubject={s.source?.subject ?? null} evidenceExcerpt={s.quote}
                             badges={<>{s.sibling && <span className="task-context">{s.sibling.index} of {s.sibling.of} from this email</span>}{s.edited && <span className="updated-badge">Edited by you</span>}{s.extraction?.needs_review && <span className="provisional-badge">Needs verification</span>}{!s.quote && <span className="updated-badge">Evidence expired</span>}</>}
                             onMenu={() => setMenuId((c) => (c === s.row.id ? null : s.row.id))}
                             onSource={() => { seen(); setSource(sourceForSuggestion(s, s.fields.action)) }}
@@ -1036,13 +1047,17 @@ export default function RealDashboard({ userId, email, settings, initialNotice, 
                   </>}
                 </>
               )}
+              </div>
             </section>
           </div>
         ) : (
-          loading ? <div className="empty-state" role="status"><span className="spinner" aria-hidden="true" /><h3>Loading summaries…</h3></div>
+          <div id="inbox-panel-passive" role="tabpanel" aria-labelledby="inbox-tab-passive" tabIndex={0}>
+          {loading ? <div className="empty-state" role="status"><span className="spinner" aria-hidden="true" /><h3>Loading summaries…</h3></div>
             : model.information.length ? <PassiveSection key={`info-${userId}`} userId={userId} readVersion={readVersion} items={model.information} sources={snapshot.sources} evidence={snapshot.evidence} onSource={setSource}
               isNew={(e) => marks.isNew("passive", e.created_at)} since={marks.lastVisit("passive")} />
               : <EmptyState title="No informational summaries" detail="Summaries of permitted emails that don’t need action appear here after a manual check." />
+          }
+          </div>
         )}
       </main>
 
@@ -1180,11 +1195,13 @@ function EmptyState({ title, detail }: { title: string; detail: string }) {
   return <div className="empty-state"><div className="empty-state-mark"><Icon name="check" /></div><h3>{title}</h3><p>{detail}</p></div>
 }
 
-function RealTaskRow({ kind, fields, today, busy, context, badges, menuOpen, onMenu, onSource, onComplete, primary, menu, isNew, unread, calendarLine, taskId, highlight }: {
+function RealTaskRow({ kind, fields, today, busy, context, badges, menuOpen, onMenu, onSource, onComplete, primary, menu, isNew, unread, calendarLine, taskId, highlight, evidenceSubject, evidenceExcerpt }: {
   kind: "suggestion" | "active" | "completed" | "cancelled" | "dismissed"
   // Task cards only: lets "View task" find, focus and outline the card.
   taskId?: string
   highlight?: boolean
+  evidenceSubject?: string | null
+  evidenceExcerpt?: string | null
   isNew?: boolean
   unread?: boolean
   fields: TaskFields
@@ -1219,6 +1236,10 @@ function RealTaskRow({ kind, fields, today, busy, context, badges, menuOpen, onM
           {badges}
         </div>
         {caption && <p className="task-caption">{caption}</p>}
+        {(evidenceSubject || evidenceExcerpt) && <div className="suggestion-evidence" aria-label="Supporting email evidence">
+          {evidenceSubject && <strong>{evidenceSubject}</strong>}
+          {evidenceExcerpt && <blockquote>“{evidenceExcerpt}”</blockquote>}
+        </div>}
         <div className="task-meta">
           <span className="date">{due.dateLabel}{due.timeLabel && <> · {due.timeLabel}</>}</span>
           {!done && <span className={`deadline ${due.tone}`}><span />{due.status}</span>}
@@ -1306,11 +1327,12 @@ function PassiveSection({ userId, readVersion, items, sources, evidence, onSourc
     <section className="task-section">
       <div className="review-tabs" role="tablist" aria-label="Read status">
         {(["unread", "read"] as const).map((v) => (
-          <button aria-selected={view === v} className={view === v ? "review-tab active" : "review-tab"} key={v} onClick={() => setView(v)} role="tab">
+          <button id={`passive-tab-${v}`} aria-controls="passive-panel-${v}" aria-selected={view === v} tabIndex={view === v ? 0 : -1} className={view === v ? "review-tab active" : "review-tab"} key={v} onKeyDown={activateTabWithKeyboard} onClick={() => setView(v)} role="tab">
             {v === "unread" ? "Unread" : "Read"}<span>{counts[v]}</span>
           </button>
         ))}
       </div>
+      <div id={`passive-panel-${view}`} role="tabpanel" aria-labelledby={`passive-tab-${view}`} tabIndex={0}>
       <p className="rd-sort-note">Newest first · read marks are remembered in this browser</p>
       {shown.length > 0 && isNew(shown[0].e) && <NewDivider since={since} />}
       {shown.length > 0 ? <div className="task-list">{shown.map(({ e, src, quote }, i) => {
@@ -1337,6 +1359,7 @@ function PassiveSection({ userId, readVersion, items, sources, evidence, onSourc
           </article>
         )
       })}</div> : <EmptyState title={view === "unread" ? "No unread summaries" : "No read summaries"} detail={view === "unread" ? "You’re caught up. Summaries you open or mark as read move to Read." : "Summaries you open or mark as read appear here."} />}
+      </div>
     </section>
   )
 }
@@ -1600,7 +1623,7 @@ function DeleteSourceModal({ source, busy, error, onCancel, onConfirm, onReload 
   source: SourceView; busy: boolean; error: string | null; onCancel: () => void; onConfirm: () => void; onReload: () => void
 }) {
   return (
-    <Modal onClose={onCancel} title="Delete this email from InboxToTask?">
+    <Modal closeDisabled={busy} onClose={onCancel} title="Delete this email from InboxToTask?">
       <div className="modal-copy">
         <p className="rd-followup-task">{source.subject || "(no subject)"}{source.sender ? ` · ${source.sender}` : ""}</p>
         <p><strong>Removed from InboxToTask:</strong> this email's suggestions (including dismissed ones), its summary and its saved excerpt, along with its sender and subject.</p>
@@ -1669,7 +1692,7 @@ function EditFieldsModal({ editing, email, busy, onSave, onRestore, onCancel }: 
     onSave(fields)
   }
   return (
-    <Modal className="rd-edit-modal" onClose={onCancel} title={adding ? "Review before adding" : editing.kind === "suggestion" ? "Edit suggestion" : "Edit task"}
+    <Modal closeDisabled={busy} className="rd-edit-modal" onClose={onCancel} title={adding ? "Review before adding" : editing.kind === "suggestion" ? "Edit suggestion" : "Edit task"}
       subtitle={adding ? "Check these values, then add the task. A task needs a due date." : undefined}>
       <form className="form-stack" onSubmit={(e) => { e.preventDefault(); submit() }}>
         {editing.context && <EmailContextBlock context={editing.context} wording={wording} email={email} />}
@@ -1713,7 +1736,7 @@ function ChangeModal({ item, email, busy, onClose, onApprove, onDismiss, onRebas
   const entry = [{ taskId: "", role: cancel ? "cancelled" as const : "updated" as const, threadId: "", messageId: item.messageId, earlierMessage: false,
     sender: item.source?.sender ?? null, subject: item.source?.subject ?? null, sentAt: item.source?.sent_at ?? null, quote: item.quote }]
   return (
-    <Modal className="rd-source-modal" onClose={onClose} title={cancel ? "Review proposed cancellation" : "Review proposed edit"} wide>
+    <Modal closeDisabled={busy} className="rd-source-modal" onClose={onClose} title={cancel ? "Review proposed cancellation" : "Review proposed edit"} wide>
       <div className="email-details">
         <div><span>Task</span><strong>{current?.action ?? c.baseline?.action ?? "Task unavailable"}</strong></div>
         <div><span>Change</span><strong>{cancel ? "Cancel this task" : "Edit task"}</strong></div>

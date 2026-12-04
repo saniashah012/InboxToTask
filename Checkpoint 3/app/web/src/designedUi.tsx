@@ -66,6 +66,7 @@ export function Modal({
   wide = false,
   className = "",
   subtitle,
+  closeDisabled = false,
 }: {
   children: ReactNode
   onClose: () => void
@@ -74,6 +75,8 @@ export function Modal({
   className?: string
   // Optional line under the title, read with the dialog's name.
   subtitle?: string
+  // Keep protected operations from being interrupted by Escape, backdrop, or Close.
+  closeDisabled?: boolean
 }) {
   const subtitleId = useId()
   const dialog = useRef<HTMLElement>(null)
@@ -86,6 +89,10 @@ export function Modal({
     return () => { if (opener?.isConnected) opener.focus() }
   }, [])
   const keepFocusInside = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === "Escape") {
+      if (!closeDisabled) { event.preventDefault(); event.stopPropagation(); onClose() }
+      return
+    }
     if (event.key !== "Tab" || !dialog.current) return
     const items = [...dialog.current.querySelectorAll<HTMLElement>(
       'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])',
@@ -96,7 +103,7 @@ export function Modal({
     else if (!event.shiftKey && active === last) { event.preventDefault(); first.focus() }
   }
   return (
-    <div className="overlay" role="presentation" onMouseDown={onClose}>
+    <div className="overlay" role="presentation" onMouseDown={() => { if (!closeDisabled) onClose() }}>
       <section
         aria-label={title}
         aria-describedby={subtitle ? subtitleId : undefined}
@@ -114,7 +121,7 @@ export function Modal({
             <h2>{title}</h2>
             {subtitle && <p className="modal-subtitle" id={subtitleId}>{subtitle}</p>}
           </div>
-          <button aria-label="Close" className="icon-button" onClick={onClose}>
+          <button aria-label="Close" className="icon-button" disabled={closeDisabled} onClick={onClose}>
             <Icon name="close" />
           </button>
         </div>

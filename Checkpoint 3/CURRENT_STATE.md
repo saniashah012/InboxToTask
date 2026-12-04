@@ -1335,3 +1335,66 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
 - **Review 9 (Fable, on 60e5dab): APPROVE.** No committed file contradicts the report, and §5.4 recomputed exactly. Its optional text items, none blocking, are left for the next iteration: firmer P05 wording (the log suggests about 4:44 visible), the Nielsen proceedings title, a note on the null cost fields, and trimming the Abstract toward 150 words. Its data and decision blockers are the list above.
 - **Landing (approved by Matthew on 2026-12-04: "once fable approves immediately get it onto main").** origin/main was already merged, so no re-check was needed. Opened a PR to main from mzheng/final-report-loop.
   - Local offline tests: five suites fail to load because `@electric-sql/pglite` is missing from this worktree's node_modules (ERR_MODULE_NOT_FOUND). All other suites pass. The PR's Offline tests check is the full run.
+- **Landed on main, 2026-12-04 09:08 UTC (approved by Matthew).** PR #168 merged with a merge commit (98de85f). All required checks passed (Offline tests, Frontend type-check and build, Vercel).
+- **Follow-up after #168 (Matthew's decisions, Dec 4, relayed from his review session):**
+  - §6.1: participants read the consent form and agreed verbally; no signatures were collected ("we had them read the consent form instead of sign it").
+  - §6.2: the de-identified click logs stay public until grading and are removed within 30 days after it, though they remain in git history ("delete them from main after grading"). consent.md was not touched.
+  - Review 9's optional items:
+    - Firmer P05 wording: its log suggests a longer round, with over 4:30 of activity excluding the hidden gap.
+    - The §5.4 note says why cost is computed by the chart script.
+    - The Nielsen proceedings title is now "INTERACT '93 and CHI '93".
+    - The Abstract is shortened.
+  - Trims for budget: the §6.2 disclosure detail, and the repeated not-built sentence in §7.
+  - The study-time chart waits for its own landing on main.
+  - Body: 4,488 words.
+- **Review 10 (Fable, on c4481ac): CHANGES NEEDED.** No new data blockers; §5.4 recomputed exactly. Text fixes:
+  - P05: the table and text now give its log-based figures, alongside the recorded 3:00. First suggestion at 189.6 s (seq 20), Active at 894.8 s (seq 55), tab hidden 440.9–869.8 s, which leaves 4:36 of activity: a saving of at most 1:24 against 6:00.
+  - The Abstract, §5.1, §5.3 and §7 now say only P03's time saving is supported by its log. "50.0%" and "both pairs favored the app" are removed.
+  - P07's cell shows that its facilitator marks span 8:35.
+  - §5.1 says the sheet records no timer rule, time limit or stop reason.
+  - The §5.4 note says the adjudication file's medians include failed calls.
+  - Body: 4,494 words.
+  - Left as housekeeping outside the report: the double-dot P03 CSV name, CLAUDE_HANDOFF lines 21–22 (Calendar), the results/README pointer to PR #157, and the consent.md placeholders.
+- **Review 11 (Fable, on f7cfad7): APPROVE.** No committed file contradicts the report, and §5.4 recomputed exactly. **Not landed:** the overseeing session asked, on Matthew's behalf, to hold the P05 correction until Matthew decides how to read P05's log against his timer. c4481ac sits beneath it and is held too.
+  - Review 11's text items are fixed:
+    - "four completed sessions" (the lists are ungraded).
+    - P05's daily use is attributed to the form answer and the facilitator note.
+    - The §6.2 disclosure sentence links `web/src/scanConsent.ts`.
+  - Body: 4,497 words.
+  - Housekeeping in other files, for their owners:
+    - themes.md still mentions P06.
+    - consent.md has placeholders and signature lines.
+    - results/README.md conflicts on raw data and points to PR #157.
+    - The adjudication JSON `method` field doesn't name the AI models.
+    - figures/README.md lists planned figures that were never made.
+    - The double-dot P03 CSV name.
+- **P05 timing decision (Matthew, 2026-12-04, relayed).** Asked whether he paused the timer while explaining the Scan button, he said "Don't remember". The report now shows both numbers:
+  - the recorded 3:00 from the facilitator's timer;
+  - 4:36 of visible activity in the click log, with the tab hidden from 440.9 to 869.8 s while the facilitator explained Scan.
+
+  P05's saving lies between 1:24 and 3:00. Only P03's 5:51 is claimed as log-supported, and satisfaction rose in both pairs. Updated: the Abstract, the §5.1 table and text. Trims for budget in §5.1, §5.2 and §5.3. Body: 4,498 words. Draft PR #169 was opened for group visibility while the report was held.
+- **Mark-press limitation (Matthew, 2026-12-04, relayed: "our keylogging was not necessarily perfect. We may have accidentally hit the mark button or didn't hit it").** §5.1 now says facilitator mark presses were manual and may be missing or extra, so mark-based spans are approximate; P07's cell now reads "about 8:35". Clicks and tab visibility are logged automatically. Trims for budget: the §1 Section 5 pointer, P01's repeat in §5.1, and the "final-state checks" sentence in §5.3 (§5.2 already says saved values are unverified). Body: 4,497 words.
+- **P05 log time recomputed to match the chart.** Endpoint rule: from the first suggestion opened (seq 20, 189.6 s) to the last task added (seq 54, 892.9 s) is 703.3 s. Subtracting every hidden-tab span (198.2–200.5 s and 440.9–869.8 s, 431.2 s in total) leaves 272.1 s, which is 4:32. The saving is 1:28–3:00 (was 4:36 and 1:24, which ran to the Active-tab click and subtracted only the long gap). §5.1 states the rule. Updated in the Abstract and §5.1. Trimmed the §5.2 sentence about unrecorded paired organization and mental-effort ratings to stay in budget. Body: 4,497 words.
+- **Review 12 (Fable, on 590781d): CHANGES NEEDED.** §5.4 recomputed exactly. Text fixes:
+  - §5.3 and §7: P03's saving is now "consistent with" its log (3:44–4:02 by clicks; no Task 1 marks).
+  - §5.1: P01's 2:10 ends before it acted at 3:59 (seq 44) on the suggestion it left pending.
+  - §6.1: "15 starting emails" (B16 and B17 are in-session replies; protocol line 422).
+  - §4.3: the recruitment reason is labeled as the team's report.
+  - §5.5: the verbatim P01 quote is paraphrased, pending a consent decision on quotes.
+  - Its §4.7 finding is wrong: `protocol.md` line 285 does exclude the in-class sessions.
+  - Body: 4,495 words.
+- **Open question for Matthew:** were the four December 3 sessions the in-class sessions? If so, §4.7 (in-class sessions are the pilot and excluded) contradicts §5, which reports them.
+- **Review 13 (Fable, on f7d6f18): CHANGES NEEDED.** §5.4 recomputed exactly. Its only blocker is §4.7.
+  - §4.7 now attributes the pilot exclusion to the protocol's analysis section (`protocol.md` line 285: "Pilot and practice sessions, including the in-class sessions, are excluded from scored results").
+  - §5.1 attributes the Scan explanation to the facilitator notes.
+  - Body: 4,494 words.
+  - **Still blocks merging #169:** Matthew's answer on whether the four December 3 sessions were the in-class sessions. The question was sent through the review session.
+- **Pilot sessions (Matthew, 2026-12-04, relayed: "No, after rework").** The four December 3 sessions were not the in-class pilot. §4.7 now says P01, P03, P05 and P07 ran later, under the reworked protocol. To stay in budget, the §5.3 sentence repeating that list quality and the AI-only baseline are unscored was cut; the Abstract and §5.1 still say it. Body: 4,497 words.
+- **Review 14 (Fable, on f30610e): CHANGES NEEDED.** §5.4 recomputed exactly. Text fixes:
+  - §4.7: the pilot exclusion is attributed to the protocol run sheet (line 285), and "ran later, under the reworked protocol" is labeled as the team's report.
+  - §4.5: the form used one Agree/Disagree organization and cognitive-load item instead of the two planned 1–7 items (`questionnaires.md` lines 35–38).
+  - §4.6: the Wilcoxon tests are attributed to the CP4 plan.
+  - §6.1: verbal consent is labeled as the team's report and as a departure from the form.
+  - §4.2: the AI-only baseline is "planned", and no snapshot is committed.
+  - §4.6's coding sentence was shortened to stay in budget.
+  - Body: 4,499 words.

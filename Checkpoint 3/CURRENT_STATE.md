@@ -1273,3 +1273,12 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
   - A committed Task 1 summary.
   - LICENSE.
   - Sample size (disclosed).
+- **Rubric review 5 (Fable, at `c824183`): changes needed.** Text fixes made in this commit:
+  - §5.2 Task 3 follows the logs: all four participants opened the event in Google Calendar (P07 seq 165), and P03 and P05 saved a change (P03 seq 117).
+  - §4.2 drops the uncommitted "December 2" date of the AI-only snapshot.
+  - Figure 1 draws Calendar as on, with solid nodes and arrows, matching its caption and §3.8. Only scanning with the app closed stays dashed.
+  - Whole file: 4,489 words.
+- **Still blocking, needs data or Matthew:**
+  - Task 1 times and ratings have no committed source.
+  - P07's 3:57 conflicts with its log, and P05's 3:00 spans an 8-minute window-focus gap in its log.
+  - Scored list accuracy, the AI-only baseline and coded themes are missing.

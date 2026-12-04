@@ -231,7 +231,7 @@ administer the ten SUS questions, so a SUS score cannot be calculated.
 ### 4.6 Analysis plan
 
 For each participant we compute paired differences between conditions in coverage, extras,
-deadline accuracy, satisfaction and time, and report individual differences, ties and timeouts. Faster time counts as better only alongside accuracy. The CP4 plan proposed exploratory Wilcoxon signed-rank tests with an effect size. Only two valid pairs (P03, P05) remain, so they are reported individually, with no median or significance test. Two-coder coding was not completed; open answers were coded provisionally with AI assistance (§5.5, Appendix F).
+deadline accuracy, satisfaction and time, and report individual differences, ties and timeouts. Faster time counts as better only alongside accuracy. The CP4 plan proposed exploratory Wilcoxon signed-rank tests with an effect size. Only two valid pairs (P03, P05) remain, so they are reported individually, with no median or significance test. Two provisional coding analyses support the same five themes; full human reconciliation remains pending (§5.5, Appendix F).
 
 ### 4.7 Pilot
 
@@ -315,11 +315,7 @@ set is too easy to separate the variants on accuracy; they differ in latency and
 
 ### 5.5 Qualitative themes
 
-The 16 open form answers (four per participant) were coded against a
-[codebook](study_materials/codebook.md) into five overlapping
-[themes](analysis/themes.md); counts are participants. The coding is provisional and
-AI-assisted, and review by human coders is pending. Facilitator notes add supporting
-observations.
+The 16 open form answers (four per participant) were coded against a [codebook](study_materials/codebook.md) into five overlapping [themes](analysis/themes.md). Both provisional analyses support identical participant-level theme counts, with 15 of 16 response-level code sets matching. Full human reconciliation remains pending. Facilitator notes add supporting observations.
 
 | Theme | Participants |
 | --- | ---: |
@@ -354,7 +350,7 @@ This informal class study had no IRB review. Participants read the consent form,
 With four sessions and two valid pairs (§5), against five to eight planned, this
 convenience sample is too small for causal or
 population claims and may not represent people with heavier email loads or less technical
-experience. Order may also be confounded with condition (§4.2). P05 reported using InboxToTask in daily studies (form answer and facilitator note), which may favor the app in that pair. The themes (§5.5) rest on short self-reports and notes, coded provisionally with AI assistance and not yet reviewed by human coders.
+experience. Order may also be confounded with condition (§4.2). P05 reported using InboxToTask in daily studies (form answer and facilitator note), which may favor the app in that pair. The themes (§5.5) rely on short self-reports and notes, with provisional AI-assisted coding and incomplete human reconciliation.
 
 Participants work only in fictional inboxes of 15 starting emails each and never connect their own
 Gmail. This protects privacy but does not test the volume, noise or personal content of
@@ -479,4 +475,4 @@ The interim interview guide is in [study_materials/interview_guide.md](study_mat
 
 ### Appendix F. Codebook
 
-The provisional codebook is in [study_materials/codebook.md](study_materials/codebook.md); themes and response-level coding are in [analysis/themes.md](analysis/themes.md) and [analysis/second_coder_analysis.md](analysis/second_coder_analysis.md).
+The provisional [codebook](study_materials/codebook.md), [themes](analysis/themes.md), [first-coder analysis](analysis/first_coder_analysis.md), [second-coder analysis](analysis/second_coder_analysis.md), and [coding comparison](analysis/coding_comparison.md) document the qualitative analysis. Full human reconciliation remains pending.

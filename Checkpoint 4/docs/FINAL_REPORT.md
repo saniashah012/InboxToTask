@@ -11,7 +11,17 @@
 
 ## Abstract
 
-TODO (~150 words): the problem, the system, the evaluation, the main numbers, the main lesson.
+Requests, promises and deadlines arrive by email mixed in with everything else, and the reader
+has to find them and decide whose they are. InboxToTask is a web application that reads a
+user's filtered Gmail messages with a large language model (Gemini) and suggests tasks with an
+owner, a deadline and an evidence quote. Each suggestion stays pending until the user accepts
+it, and backend checks reject quotes that are not in the email. An optional Calendar step writes
+one event only when the user confirms it. We designed a within-subject usability study with two
+matched fictional inboxes. It compares task lists made by hand in Gmail with lists made by
+reviewing InboxToTask's suggestions, and scores the model's unreviewed suggestions as an AI-only
+baseline. The scored sessions and the planned ablation had not been run when this report was
+submitted. The report therefore covers the system, the study design and materials, and the
+scoring tools, and it reports no results.
 
 ## 1. Introduction
 
@@ -49,7 +59,8 @@ This report makes three contributions:
    against an answer key. By default it makes no model calls and only prepares inputs; the answer-key
    check needs a live run. The test suites use fake Gmail and Google responses.
 
-TODO(data): headline finding from the scored sessions (#76)
+The scored sessions had not been run when this report was submitted, so it reports no findings
+from them (Section 5).
 
 Sections 2 to 7 cover related work, the system, the evaluation design, results, limitations
 and ethics, and conclusions.
@@ -294,13 +305,18 @@ thinking level (low or medium), and the current model against one alternative. E
 three times. The metrics are precision, recall and F1; deadline, ownership and update-target
 accuracy; tokens; latency; and cost per email and per accepted task.
 
-TODO(data): ablation runs (#75)
+The benchmark had not been run when this report was submitted.
 
 ## 5. Results & Discussion
 
-TODO (~1,100 words): statistical findings, charts from [figures](figures/), ablation table,
-error analysis, qualitative themes, and what they mean. Report failures and null results.
-Connect the findings back to the literature in Section 2.
+The scored sessions and the ablation runs had not been done when this report was submitted, so
+this section has no results. The in-class sessions were the pilot and are excluded (§4.7).
+Once sessions are graded, [`score-sessions.mjs`](figures/scripts/score-sessions.mjs) computes
+precision, recall, F1, deadline and owner correctness, time on task and paired differences,
+including the AI-only baseline, and [`score-charts.mjs`](figures/scripts/score-charts.mjs) draws
+the charts. The [results README](study_materials/results/README.md) defines their inputs.
+Questionnaire scores, interview themes (§4.6) and the ablation comparison (§4.8) are to be
+reported with them.
 
 ## 6. Limitations & Ethics
 
@@ -359,7 +375,17 @@ administrator.
 
 ## 7. Conclusion
 
-TODO (~200 words): key takeaways and future work.
+InboxToTask keeps a person between the model and the task list. The model only suggests;
+backend code checks its output and quotes, and only the user's approval creates a task or a
+Calendar event (§3.3, §3.4, §3.6). Whether this combined workflow is more accurate or faster
+than working by hand, and whether people catch the model's mistakes, stays open until the scored
+sessions are run (§4.1, §5).
+
+The design has known gaps. The checks confirm that a quote exists, not that its deadline or
+owner is right (§6.3). No step removes personal information before the model (§3.10).
+Scanning with the app closed, account deletion and data export are not built (§6.4). The next
+steps are to run the scored sessions and the ablation, and to use their results to choose which
+of these gaps to close first.
 
 ## References
 

@@ -1390,3 +1390,11 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
   - Body: 4,494 words.
   - **Still blocks merging #169:** Matthew's answer on whether the four December 3 sessions were the in-class sessions. The question was sent through the review session.
 - **Pilot sessions (Matthew, 2026-12-04, relayed: "No, after rework").** The four December 3 sessions were not the in-class pilot. §4.7 now says P01, P03, P05 and P07 ran later, under the reworked protocol. To stay in budget, the §5.3 sentence repeating that list quality and the AI-only baseline are unscored was cut; the Abstract and §5.1 still say it. Body: 4,497 words.
+- **Review 14 (Fable, on f30610e): CHANGES NEEDED.** §5.4 recomputed exactly. Text fixes:
+  - §4.7: the pilot exclusion is attributed to the protocol run sheet (line 285), and "ran later, under the reworked protocol" is labeled as the team's report.
+  - §4.5: the form used one Agree/Disagree organization and cognitive-load item instead of the two planned 1–7 items (`questionnaires.md` lines 35–38).
+  - §4.6: the Wilcoxon tests are attributed to the CP4 plan.
+  - §6.1: verbal consent is labeled as the team's report and as a departure from the form.
+  - §4.2: the AI-only baseline is "planned", and no snapshot is committed.
+  - §4.6's coding sentence was shortened to stay in budget.
+  - Body: 4,499 words.

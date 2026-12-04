@@ -193,8 +193,7 @@ reviews suggestions in the hosted InboxToTask app, and the saved Active tasks ar
 list. Financial mail is out of scope in both: InboxToTask excludes it through setup, and Gmail
 participants are told to leave it out.
 
-AI-only is a scored baseline, not a condition: each inbox's starting suggestions, recorded once
-from its first scan and restored for every session, are scored against the key.
+AI-only is a planned baseline, not a condition: each inbox's starting suggestions, recorded once from its first scan and restored for every session, are to be scored against the key; no snapshot is committed.
 
 ### 4.3 Participants
 
@@ -225,21 +224,18 @@ runs from "Begin" to completion, stop or timeout. Corrections count once per cha
 decision, and source checks once per deliberate verification. Each error in the starting
 snapshot is coded as caught, accepted or unresolved. Tasks 2 to 5 are coded as independent
 success, success with help, unsuccessful, or not applicable. Questionnaires collect a 1–5
-satisfaction rating after each Task 1, two exploratory 1–7 items on organization and mental
-effort, and UMUX-Lite (Lewis et al., 2013) once for InboxToTask. A post-task form repeats UMUX-Lite and an overall
+satisfaction rating after each Task 1, one Agree/Disagree item on organization and cognitive load (replacing two planned 1–7 items), and UMUX-Lite (Lewis et al., 2013) once for InboxToTask. A post-task form repeats UMUX-Lite and an overall
 satisfaction rating and adds four optional open questions (Appendix D). This study did not
 administer the ten SUS questions, so a SUS score cannot be calculated.
 
 ### 4.6 Analysis plan
 
 For each participant we compute paired differences between conditions in coverage, extras,
-deadline accuracy, satisfaction and time, and report individual differences, ties and timeouts. Faster time counts as better only alongside accuracy. Wilcoxon
-signed-rank tests on the paired scores were planned as exploratory, with an effect size
-reported. Only two valid pairs (P03, P05) remain, so they are reported individually, with no median or significance test. The planned two-coder coding was not completed: open form answers were coded provisionally with AI assistance, and review by human coders is pending (§5.5, Appendix F).
+deadline accuracy, satisfaction and time, and report individual differences, ties and timeouts. Faster time counts as better only alongside accuracy. The CP4 plan proposed exploratory Wilcoxon signed-rank tests with an effect size. Only two valid pairs (P03, P05) remain, so they are reported individually, with no median or significance test. Two-coder coding was not completed; open answers were coded provisionally with AI assistance (§5.5, Appendix F).
 
 ### 4.7 Pilot
 
-The [protocol](study_materials/protocol.md) (analysis section) excludes pilot and in-class sessions from scored results; P01, P03, P05 and P07 ran later, under the reworked protocol.
+The [protocol](study_materials/protocol.md) run sheet excludes pilot and in-class sessions from scored results; the team reports that P01, P03, P05 and P07 ran later, under the reworked protocol.
 
 ### 4.8 Ablation benchmark
 
@@ -353,7 +349,7 @@ P07 found waiting for the new email slow; and P07's reopened task went to Sugges
 
 ### 6.1 Study design
 
-This informal class study had no IRB review. Participants read the consent form, which uses participant IDs and makes the click log, screen recording and exploration separate opt-ins, and agreed verbally; no signatures were collected, given the course-project setting.
+This informal class study had no IRB review. Participants read the consent form, which uses participant IDs and makes the click log, screen recording and exploration separate opt-ins, and, the team reports, agreed verbally; collecting no signatures departs from the form.
 
 With four sessions and two valid pairs (§5), against five to eight planned, this
 convenience sample is too small for causal or

@@ -201,7 +201,7 @@ from its first scan and restored for every session, are scored against the key.
 The protocol planned to recruit five to eight college students from outside the team; consent
 requires participants to be 18 or older. The available December 3 recording sheet has four
 participant session rows (P01, P03, P05 and P07), and the post-task form has four responses
-(P01, P03, P05 and P07). No scored data are recorded for the other planned IDs. P01 used the same inbox in both rounds, so it is not a pair. Recruitment closed after four completed sessions (planned: five to eight) because the remaining sessions could not be scheduled before the course deadline, so the study is formative: results describe individual cases and usability problems. Nielsen and Landauer (1993) model the share of usability problems found as rising quickly over the first few users, so a small test can surface common problems but cannot estimate effects or catch rare problems.
+(P01, P03, P05 and P07). No scored data are recorded for the other planned IDs. P01 used the same inbox in both rounds, so it is not a pair. The team reports that recruitment closed after four completed sessions (planned: five to eight) because the remaining sessions could not be scheduled before the course deadline, so the study is formative: results describe individual cases and usability problems. Nielsen and Landauer (1993) model the share of usability problems found as rising quickly over the first few users, so a small test can surface common problems but cannot estimate effects or catch rare problems.
 
 ### 4.4 Tasks and answer keys
 
@@ -268,7 +268,7 @@ logs and questionnaire summary are committed. Saved lists have not been graded.
 | P05 | A | B | 6:00 | 3:00 timer; 4:32 log | 1:28–3:00 | 4/5 → 5/5 |
 | P07 | A | B | Missing | 3:57 (marks: about 8:35) | N/A | 2/5 → missing |
 
-P03 saved 5:51 (60.1%). P05's timer gave 3:00, but its log shows 4:32 of visible activity, from first suggestion opened to last task added, around a seven-minute hidden-tab gap when the facilitator explained the Scan button; whether the timer paused is not recorded, so the saving lies between 1:28 and 3:00. P07's 3:57 matches no log interval. The sheet records no time limit or stop reason. Facilitator mark presses were manual and may be missing or extra, so mark-based spans are approximate; clicks and tab visibility are logged automatically. Satisfaction rose +3 (P03) and +1 (P05). P01 is unpaired (§4.3); its app round left one suggestion in Suggestions by choice. List precision, recall and F1 remain unscored.
+P03 saved 5:51 (60.1%). P05's timer gave 3:00, but its log shows 4:32 of visible activity (first suggestion opened to last task added) around a seven-minute hidden-tab gap when the facilitator explained the Scan button; whether the timer paused is not recorded, so the saving lies between 1:28 and 3:00. P07's 3:57 matches no log interval. The sheet records no time limit or stop reason. Manual mark presses may be missing or extra; clicks and tab visibility are logged automatically. Satisfaction rose +3 (P03) and +1 (P05). P01 is unpaired (§4.3); its 2:10 ends before it acted at 3:59 on a suggestion it left pending by choice. List precision, recall and F1 remain unscored.
 
 ### 5.2 Questionnaire and follow-up tasks
 
@@ -289,7 +289,7 @@ converted "Study center holiday hours" instead, and P01 and P07 converted none. 
 
 ### 5.3 Interpretation
 
-Only P03's time saving is supported by its log; both pairs rated the app higher. List quality remains unscored. The AI-only baseline is unscored.
+Only P03's saving is consistent with its click log (3:44–4:02 by clicks; no Task 1 marks); both pairs rated the app higher. List quality and the AI-only baseline remain unscored.
 
 ### 5.4 Ablation benchmark
 
@@ -333,8 +333,7 @@ observations.
 | Timing, deadline and calendar-update concerns | 3/4 |
 | Requests for workflow improvements | 3/4 |
 
-- **Usefulness.** P01 expected the app to "cut down a lot of time and effort" in reviewing
-  emails; notes record P01 liking that tasks were consolidated and P03 valuing easy undo.
+- **Usefulness.** P01 expected less effort reviewing emails; notes record P01 liking that tasks were consolidated and P03 valuing easy undo.
 - **Verification.** P03 checked that a Calendar change saved, while P05 was certain other
   changes had saved. In the notes, P03 and P07 opened source emails to verify tasks, and P07
   found the Save change button disabled after a Calendar change.
@@ -361,7 +360,7 @@ convenience sample is too small for causal or
 population claims and may not represent people with heavier email loads or less technical
 experience. Order may also be confounded with condition (§4.2). P05 reported using InboxToTask in daily studies (form answer and facilitator note), which may favor the app in that pair. The themes (§5.5) rest on short self-reports and notes, coded provisionally with AI assistance and not yet reviewed by human coders.
 
-Participants work only in fictional inboxes of 15 emails each and never connect their own
+Participants work only in fictional inboxes of 15 starting emails each and never connect their own
 Gmail. This protects privacy but does not test the volume, noise or personal content of
 a real inbox.
 
@@ -404,7 +403,7 @@ administrator.
 
 InboxToTask keeps a person between the model and the task list. The model only suggests;
 backend code checks its output and quotes, and only the user's approval creates a task or a
-Calendar event (§3.3, §3.4, §3.6). In the two valid pairs, process satisfaction was higher with the app, but only P03's log supports a clear time saving (§5). Whether the combined workflow produces a more accurate list,
+Calendar event (§3.3, §3.4, §3.6). In the two valid pairs, process satisfaction was higher with the app, but only P03's saving is consistent with its log (§5). Whether the combined workflow produces a more accurate list,
 and whether people correct model mistakes, remains unmeasured with the available final lists
 and snapshots. On the fictional benchmark, every successful call found every expected task, and
 MEDIUM thinking added latency, cost and the only timeouts (§5.4).

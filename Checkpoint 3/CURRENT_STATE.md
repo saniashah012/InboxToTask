@@ -1375,3 +1375,12 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
   P05's saving lies between 1:24 and 3:00. Only P03's 5:51 is claimed as log-supported, and satisfaction rose in both pairs. Updated: the Abstract, the §5.1 table and text. Trims for budget in §5.1, §5.2 and §5.3. Body: 4,498 words. Draft PR #169 was opened for group visibility while the report was held.
 - **Mark-press limitation (Matthew, 2026-12-04, relayed: "our keylogging was not necessarily perfect. We may have accidentally hit the mark button or didn't hit it").** §5.1 now says facilitator mark presses were manual and may be missing or extra, so mark-based spans are approximate; P07's cell now reads "about 8:35". Clicks and tab visibility are logged automatically. Trims for budget: the §1 Section 5 pointer, P01's repeat in §5.1, and the "final-state checks" sentence in §5.3 (§5.2 already says saved values are unverified). Body: 4,497 words.
 - **P05 log time recomputed to match the chart.** Endpoint rule: from the first suggestion opened (seq 20, 189.6 s) to the last task added (seq 54, 892.9 s) is 703.3 s. Subtracting every hidden-tab span (198.2–200.5 s and 440.9–869.8 s, 431.2 s in total) leaves 272.1 s, which is 4:32. The saving is 1:28–3:00 (was 4:36 and 1:24, which ran to the Active-tab click and subtracted only the long gap). §5.1 states the rule. Updated in the Abstract and §5.1. Trimmed the §5.2 sentence about unrecorded paired organization and mental-effort ratings to stay in budget. Body: 4,497 words.
+- **Review 12 (Fable, on 590781d): CHANGES NEEDED.** §5.4 recomputed exactly. Text fixes:
+  - §5.3 and §7: P03's saving is now "consistent with" its log (3:44–4:02 by clicks; no Task 1 marks).
+  - §5.1: P01's 2:10 ends before it acted at 3:59 (seq 44) on the suggestion it left pending.
+  - §6.1: "15 starting emails" (B16 and B17 are in-session replies; protocol line 422).
+  - §4.3: the recruitment reason is labeled as the team's report.
+  - §5.5: the verbatim P01 quote is paraphrased, pending a consent decision on quotes.
+  - Its §4.7 finding is wrong: `protocol.md` line 285 does exclude the in-class sessions.
+  - Body: 4,495 words.
+- **Open question for Matthew:** were the four December 3 sessions the in-class sessions? If so, §4.7 (in-class sessions are the pilot and excluded) contradicts §5, which reports them.

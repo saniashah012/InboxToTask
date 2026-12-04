@@ -263,9 +263,7 @@ The in-class sessions are the pilot and are excluded from scored results.
 
 A small offline benchmark supplements the study. It runs the extraction pipeline on 15 labeled
 fictional emails written for evaluation and never used for prompt tuning
-([set 1](<../../Checkpoint 3/tests/fixtures/issue-73-set1/>)), not on the study inboxes. Each
-answer key gives the category, tasks, owner, deadline and any condition. A planned second set
-was not run.
+([set 1](<../../Checkpoint 3/tests/fixtures/issue-73-set1/>)), not on the study inboxes.
 
 Five variants each change one setting of the configured pipeline (§3.4): the current prompt
 (baseline), five stored few-shot examples added, the current message only, MEDIUM instead of
@@ -273,14 +271,11 @@ LOW thinking, and gemini-3.6-flash instead of gemini-3.8-flash. Each ran three t
 cases with one model attempt per call, 225 calls in all. No case has earlier thread messages, so
 the message-only variant received the baseline's input and cannot show a context effect.
 
-The [benchmark command](study_materials/benchmark/README.md) matches predicted tasks to the key
-by title words, which can score a reworded task as one miss and one extra. Claude Opus 5.5
-adjudicated the 21 flagged rows against the email and key under written rules, Claude Fable 5.2
-re-checked them, and a team member approved the three that needed judgment. We report
-precision, recall and F1, owner and deadline accuracy, failed calls (counted as misses),
-latency, tokens, and cost estimated at the provider's paid-tier prices. After a network
-interruption, the last two variants ran as six parallel batches with the same settings; 13
-interrupted calls were discarded.
+The [benchmark command](study_materials/benchmark/README.md) matches tasks to the key by title
+words. Claude Opus 5.5 adjudicated the 21 flagged rows under written rules, Claude Fable 5.2
+re-checked them, and a team member approved the three judgment calls. We report precision,
+recall and F1, owner and deadline accuracy, failed calls (counted as misses), latency, tokens,
+and cost estimated at paid-tier prices. The result file records how the run was executed.
 
 ## 5. Results & Discussion
 
@@ -370,11 +365,10 @@ The two MEDIUM-thinking failures were the run's only timeouts (case H06, over 60
 MEDIUM thinking also doubled latency and cost. gemini-3.6-flash was fastest, with no call over
 3.8 seconds. The few-shot examples added about 840 tokens per email without a measurable gain.
 
-Automatic matching gave F1 of 0.91 to 0.96 because, in case H13, the model moved "if the error
-persists" from the task title to its condition field. The real errors were deadlines: 14 of 15
-H13 runs set November 23, which the key treats as a conditional checkpoint; one run read "next
-Friday" as November 20 instead of November 27; and one added November 30 to "around the end of
-the month". The set is too easy to separate the variants on accuracy, so they differ only in
+The real errors were deadlines: 14 of 15 runs of one conditional case (H13) set November 23,
+which the key treats as a conditional checkpoint; one run read "next Friday" as November 20
+instead of November 27; and one added November 30 to "around the end of the month". Automatic
+matching scored F1 at 0.91 to 0.96 only because H13's condition moved out of the task title. The set is too easy to separate the variants on accuracy, so they differ only in
 latency and cost.
 
 ## 6. Limitations & Ethics
@@ -400,9 +394,9 @@ model runs with default sampling, so suggestions for the reply sent during Task 
 between participants. The AI-only baseline uses one recorded scan per inbox, which may not show
 the model's full range of errors.
 
-The benchmark (§4.8) has 15 fictional cases, no thread context and three runs per variant. A
-person checked only its three judgment calls; the other 18 adjudications may share the AI
-reviewers' blind spots.
+The benchmark (§4.8) has one set of 15 fictional cases, no thread context and three runs per
+variant. A person checked only its three judgment calls; the other 18 adjudications may share
+the AI reviewers' blind spots.
 
 ### 6.2 Privacy and data handling
 

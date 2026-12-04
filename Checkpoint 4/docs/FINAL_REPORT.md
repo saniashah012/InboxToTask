@@ -238,14 +238,11 @@ reviews suggestions in the hosted InboxToTask app, and the saved Active tasks ar
 list. Financial mail is out of scope in both: InboxToTask excludes it through setup, and Gmail
 participants are told to leave it out.
 
-AI-only is a scored baseline rather than a participant condition. Before each InboxToTask
-session, the facilitator saves the starting suggestions. This snapshot, the model's unreviewed
-output, is scored against the answer key with the same rules as the final lists: once per inbox
-if it is identical across sessions, otherwise per participant. No errors are planted or
-corrected.
-
-How the facilitator saves the snapshot is not yet decided: the protocol does not say, and the app
-has no export of suggestions.
+AI-only is a scored baseline rather than a participant condition. The team recorded each
+inbox's starting suggestions once, from its first scan on December 2. Every session is reset to
+that saved state rather than scanned again, so no per-session snapshot is taken. This record, the
+model's unreviewed output, is scored once per inbox against the answer key with the same rules
+as the final lists. No errors are planted or corrected.
 
 ### 4.3 Participants
 
@@ -332,10 +329,10 @@ Participants work only in fictional inboxes of about 15 to 20 emails and never c
 Gmail. This protects privacy but does not test the volume, noise or personal content of
 a real inbox.
 
-Suggestions are generated live. Automatic checks stay on during sessions and the model runs
-with default sampling, so participants given the same inbox may see different suggestions and
-different errors. The AI-only baseline is therefore scored per participant when snapshots differ
-(§4.2).
+Each session starts from the same saved suggestions (§4.2), but automatic checks stay on and the
+model runs with default sampling, so suggestions for the reply sent during Task 2 can differ
+between participants. The AI-only baseline uses one recorded scan per inbox, which may not show
+the model's full range of errors.
 
 ### 6.2 Privacy and data handling
 
@@ -350,9 +347,10 @@ stores no full bodies, but it keeps sender, subject, a summary of up to 500 char
 evidence excerpts of up to 600 characters, all as plain text. After 30 days, excerpts are hidden
 from the user, not deleted. Deletion needs a cleanup function that is off unless a deployment
 switch is set and a daily schedule is installed by hand; the team's records say cleanup is off
-and unscheduled. The shipped disclosure also differs from the code: it calls the 30-day limit
-expiry, mentions only manual scans although opt-in automatic checks also send content, and keeps
-some records "until account deletion", which the app does not offer.
+and unscheduled. Until December 3 the in-app disclosure differed from the code: it mentioned only
+manual scans, called the 30-day limit expiry, and kept some records "until account deletion",
+which the app does not offer. It now names automatic checks, says expired items are deleted only
+when cleanup is on, and says an administrator deletes accounts.
 
 ### 6.3 Model safety
 

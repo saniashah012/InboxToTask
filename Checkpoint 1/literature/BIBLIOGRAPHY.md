@@ -4,7 +4,7 @@ Azarbonyad, H., Sim, R., & White, R. W. (2019). Domain adaptation for commitment
 
 Bellotti, V., Ducheneaut, N., Howard, M., & Smith, I. (2003). Taking email to task: The design and evaluation of a task management centered email tool. Proceedings of the SIGCHI Conference on Human Factors in Computing Systems, 345–352. https://doi.org/10.1145/642611.642672
 
-Cossatin, A. G., Ferrero, F., Ardissono, L., & Mauro, N. (2026). The autonomy equation: How agentic AI reshapes trust and workload in routine productivity applications. Information Processing & Management, 63(5), 104681. https://doi.org/10.1016/j.ipm.2026.104681
+Geninatti Cossatin, A., Ferrero, F., Ardissono, L., & Mauro, N. (2026). The autonomy equation: How agentic AI reshapes trust and workload in routine productivity applications. Information Processing & Management, 63(5), 104681. https://doi.org/10.1016/j.ipm.2026.104681
 
 Faulring, A., Myers, B., Mohnkern, K., Schmerl, B., Steinfeld, A., Zimmerman, J., Smailagic, A., Hansen, J., & Siewiorek, D. (2010). Agent-assisted task management that reduces email overload. Proceedings of the 15th International Conference on Intelligent User Interfaces, 61–70. https://doi.org/10.1145/1719970.1719980
 

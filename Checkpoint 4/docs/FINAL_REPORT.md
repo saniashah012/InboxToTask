@@ -1,9 +1,5 @@
 # InboxToTask: Human-Reviewed Extraction of Tasks from Email with a Large Language Model
 
-> **Skeleton, not a report.** Nothing below is a finding yet. Delete this note and every
-> `TODO` before submission. Target: 3,500–4,500 words. Word budgets are suggestions that
-> add up to about 4,200.
-
 **Authors:** Matthew Zheng, Yuchen Zhang, Hua Tong, Sania Shah\
 **Course:** IS 492: Generative AI & Human-AI Systems, Fall 2026, University of Illinois Urbana-Champaign\
 **Repository:** <https://github.com/saniashah012/InboxToTask>\
@@ -131,7 +127,8 @@ Gemini. The settings file names `gemini-3.8-flash` with a low thinking level, on
 model call and an 8,192-token output limit; it calls these initial settings, not tuned for
 accuracy. An environment variable can override the model name.
 
-TODO(verify): whether the hosted project sets `GEMINI_MODEL`; the code allows it and the deployment records do not say.
+The team's deployment records do not say whether the hosted project sets that variable, so the
+model name on the live site is not confirmed.
 
 Figure 1 ([figures/architecture.md](figures/architecture.md)) shows the components and data flow.
 
@@ -200,7 +197,7 @@ Calendar code exists behind two switches, in the backend and the web build, and 
 otherwise the dashboard offers only a calendar file download. The backend switch was set on the
 hosted project on November 16, and the live site's published code, checked on December 3, has the
 web switch on, so the live site offers Calendar events. Event writes also need the Calendar API and
-scope in the production Google Cloud project; `TODO(verify)`: no team record says they were added.
+scope in the production Google Cloud project, which no team record confirms.
 
 ### 3.9 Usage limits
 
@@ -222,9 +219,8 @@ replaces sanitization: rules and private topics decide what is sent, and only se
 The study asks three questions from the team's CP4 plan. Does the combined workflow find tasks
 more accurately or faster than working by hand, and how does it compare with unreviewed AI
 output? Do people catch the model's mistakes, or do they over-trust it? Do people understand
-what the system can access? No questionnaire items exist yet for trust or access understanding.
-
-TODO(data): trust and access-understanding items (#61)
+what the system can access? The questionnaire items for trust and access understanding have not
+been written yet.
 
 ### 4.2 Design and conditions
 
@@ -247,7 +243,8 @@ output, is scored against the answer key with the same rules as the final lists:
 if it is identical across sessions, otherwise per participant. No errors are planted or
 corrected.
 
-TODO(verify): how the facilitator captures the starting snapshot (protocol.md does not say; the app has no export of suggestions)
+How the facilitator saves the snapshot is not yet decided: the protocol does not say, and the app
+has no export of suggestions.
 
 ### 4.3 Participants
 
@@ -288,9 +285,7 @@ reported. With five to eight participants, the results are evidence from a small
 proof. Two teammates will code the interviews for trust, usefulness and friction, then
 reconcile their codes.
 
-TODO(verify): which effect size (none named in protocol.md or CP4_PLAN.md)
-
-TODO(data): codebook (#79)
+Which effect size to report, and the codebook for the interviews, have not been decided yet.
 
 ### 4.7 Pilot
 

@@ -34,7 +34,7 @@ This report makes three contributions:
 2. A within-subject study design using matched fictional inboxes and an unreviewed AI baseline (§4).
 3. An ablation benchmark of five pipeline variants on labeled fictional emails (§4.8, §5.4).
 
-Section 5 reports the available study findings and outstanding outcome checks.
+
 
 ## 2. Related Work
 
@@ -266,9 +266,9 @@ logs and questionnaire summary are committed. Saved lists have not been graded.
 | P01 | A | A | 9:23 | 2:10 | Not paired | 2/5 → 5/5 |
 | P03 | B | A | 9:44 | 3:53 | 5:51 (60.1%) | 2/5 → 5/5 |
 | P05 | A | B | 6:00 | 3:00 timer; 4:36 log | 1:24–3:00 | 4/5 → 5/5 |
-| P07 | A | B | Missing | 3:57 (marks span 8:35) | N/A | 2/5 → missing |
+| P07 | A | B | Missing | 3:57 (marks: about 8:35) | N/A | 2/5 → missing |
 
-P03 saved 5:51 (60.1%). P05's timer gave 3:00, but its log shows 4:36 of visible activity around a seven-minute hidden-tab gap, when the facilitator explained the Scan button; whether the timer paused is not recorded, so the saving lies between 1:24 and 3:00. P07's 3:57 matches no log interval. The sheet records no time limit or stop reason. Satisfaction rose +3 (P03) and +1 (P05). P01 used Inbox A in both rounds, so its times are not paired; its app round left one suggestion in Suggestions by choice. List precision, recall and F1 remain unscored.
+P03 saved 5:51 (60.1%). P05's timer gave 3:00, but its log shows 4:36 of visible activity around a seven-minute hidden-tab gap, when the facilitator explained the Scan button; whether the timer paused is not recorded, so the saving lies between 1:24 and 3:00. P07's 3:57 matches no log interval. The sheet records no time limit or stop reason. Facilitator mark presses were manual and may be missing or extra, so mark-based spans are approximate; clicks and tab visibility are logged automatically. Satisfaction rose +3 (P03) and +1 (P05). P01 is unpaired (§4.3); its app round left one suggestion in Suggestions by choice. List precision, recall and F1 remain unscored.
 
 ### 5.2 Questionnaire and follow-up tasks
 
@@ -289,7 +289,7 @@ converted "Study center holiday hours" instead, and P01 and P07 converted none. 
 
 ### 5.3 Interpretation
 
-Only P03's time saving is supported by its log; both pairs rated the app higher. List quality remains unscored. The AI-only baseline is unscored. Final-state checks remain pending.
+Only P03's time saving is supported by its log; both pairs rated the app higher. List quality remains unscored. The AI-only baseline is unscored.
 
 ### 5.4 Ablation benchmark
 

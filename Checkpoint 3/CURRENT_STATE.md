@@ -1389,3 +1389,4 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
   - §5.1 attributes the Scan explanation to the facilitator notes.
   - Body: 4,494 words.
   - **Still blocks merging #169:** Matthew's answer on whether the four December 3 sessions were the in-class sessions. The question was sent through the review session.
+- **Pilot sessions (Matthew, 2026-12-04, relayed: "No, after rework").** The four December 3 sessions were not the in-class pilot. §4.7 now says P01, P03, P05 and P07 ran later, under the reworked protocol. To stay in budget, the §5.3 sentence repeating that list quality and the AI-only baseline are unscored was cut; the Abstract and §5.1 still say it. Body: 4,497 words.

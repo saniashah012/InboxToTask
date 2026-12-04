@@ -239,7 +239,7 @@ reported. Only two valid pairs (P03, P05) remain, so they are reported individua
 
 ### 4.7 Pilot
 
-The [protocol](study_materials/protocol.md) (analysis section) excludes pilot and in-class sessions from scored results.
+The [protocol](study_materials/protocol.md) (analysis section) excludes pilot and in-class sessions from scored results; P01, P03, P05 and P07 ran later, under the reworked protocol.
 
 ### 4.8 Ablation benchmark
 
@@ -289,7 +289,7 @@ converted "Study center holiday hours" instead, and P01 and P07 converted none. 
 
 ### 5.3 Interpretation
 
-Only P03's saving is consistent with its click log (3:44–4:02 by clicks; no Task 1 marks); both pairs rated the app higher. List quality and the AI-only baseline remain unscored.
+Only P03's saving is consistent with its click log (3:44–4:02 by clicks; no Task 1 marks); both pairs rated the app higher. 
 
 ### 5.4 Ablation benchmark
 

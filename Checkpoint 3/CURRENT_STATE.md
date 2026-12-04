@@ -1245,3 +1245,17 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
   - Removed: the untraceable 0:45 and 8:17 sheet values.
   - Whole file: 4,491 words; Abstract 168.
   - Verified: `node --test benchmark-score.test.mjs` passes 3 of 3. The full suite was not run locally (no `node_modules`) and is left to CI.
+- **Rubric review 3 (Fable, at `0eb38fb`): changes needed.** Every cell of the §5.4 ablation table recomputed exactly. Text fixes made in this commit:
+  - §4.8 says the last two variants ran as parallel batches after a network interruption, with 13 interrupted calls discarded, and "three judgment calls" is now "three decisions reviewed".
+  - The P07 Calendar sentence follows the log (closed Manage event without saving).
+  - The Abstract is 156 words.
+  - The adjudicator models are now recorded in `results/benchmark/README.md`.
+  - `figures/benchmark-design.md` no longer says "serial" or "human adjudication".
+  - `results/README.md` lists what is committed.
+  - The Google Sheets URL of the response sheet is removed from `questionnaire-summary-2026-12-04.json`. It is still in `main`'s history, so whether the sheet's sharing needs restricting is Matthew's call.
+  - Whole file: 4,493 words.
+- **Still blocking:**
+  - The Task 1 times and ratings have no committed source.
+  - P07's 3:57 and P05's 3:00 conflict with the logs.
+  - No list scoring, AI-only baseline or coded themes.
+  - The raw click-log policy and LICENSE decisions are still open.

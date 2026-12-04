@@ -1,6 +1,6 @@
 # Study results: inputs and scoring commands
 
-No results are committed here. This file defines the coded inputs the scoring scripts read,
+Committed here: four de-identified click logs, the questionnaire summary and the ablation results in `benchmark/`. This file defines the coded inputs the scoring scripts read,
 the commands that score them and the files they write. Keep raw notes, coded sheets and
 generated summaries in the team's private shared folder, never in this public repository.
 Use coded participant IDs (`P01`, `P02`, ...) only: no names, email addresses or quotes.

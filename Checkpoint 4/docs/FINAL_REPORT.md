@@ -7,8 +7,7 @@
 
 ## Abstract
 
-Requests, promises and deadlines arrive by email mixed in with everything else. InboxToTask is a
-web application that reads a user's filtered Gmail messages with a large language model (Gemini)
+InboxToTask is a web application that reads a user's filtered Gmail messages with a large language model (Gemini)
 and suggests tasks with an owner, a deadline and an evidence quote. Each suggestion stays pending
 until the user accepts it, backend checks reject quotes that are not in the email, and an optional
 Calendar step writes an event only on confirmation. A within-subject usability study with two
@@ -259,8 +258,9 @@ input, MEDIUM rather than LOW thinking, and gemini-3.6-flash rather than gemini-
 ran three times (225 calls). No case has thread history, so message-only cannot show a context
 effect. The [benchmark command](study_materials/benchmark/README.md) matches tasks by title
 words; Claude Opus 5.5 adjudicated the 21 flagged rows under written rules, Claude Fable 5.2
-re-checked them, and a team member approved the three judgment calls. Failed calls count as
-misses.
+re-checked them, and a team member reviewed three decisions. After a network interruption, the
+last two variants ran as parallel batches and 13 interrupted calls were discarded. Failed calls
+count as misses.
 
 ## 5. Results & Discussion
 
@@ -297,8 +297,8 @@ Paired organization and mental-effort ratings were not present in the available 
 
 All four logs show the deadline reply approved (Task 2); P05's 0:56 matches its log marks, and
 saved values are unverified. For Calendar (Task 3), all four added the event; P03
-opened it in Google Calendar, where its link reads Dec 17, 3:00–3:30 p.m., and P07 met a
-disabled Save control. P03 and P05 completed and reopened a task (Task 4); P07's reopen went
+opened it in Google Calendar, where its link reads Dec 17, 3:00–3:30 p.m., and P07 closed
+Manage event without saving. P03 and P05 completed and reopened a task (Task 4); P07's reopen went
 to Suggestions and P01 did not reopen. For Task 5, P03 converted the assigned email, P05
 converted "Study center holiday hours" instead, and P07 converted none. Forms and notes
 describe difficulty finding Passive communication or Create Task, understanding Scan and
@@ -357,7 +357,7 @@ between participants. The AI-only baseline uses one recorded scan per inbox, whi
 the model's full range of errors.
 
 The benchmark (§4.8) has one set of 15 fictional cases, no thread context and three runs per
-variant. A person checked only its three judgment calls; the other 18 adjudications may share
+variant. A person reviewed only three decisions; the other 18 adjudications may share
 the AI reviewers' blind spots.
 
 ### 6.2 Privacy and data handling

@@ -1,0 +1,22 @@
+{
+  "source": "https://docs.google.com/spreadsheets/d/1bobuuW2kZweHIkgO33F-rSZcZ272OyxnDcjVNtH1Tm4/edit?resourcekey=&gid=739499436#gid=739499436",
+  "as_of": "2026-12-04",
+  "scoring": "UMUX-Lite is the arithmetic mean of the two 1-7 items, as specified in the study protocol; no SUS items were administered.",
+  "response_count": 4,
+  "umux_lite": {
+    "participants": [
+      { "participant_id": "P01", "capabilities": 6, "ease": 7, "umux_mean_1_7": 6.5 },
+      { "participant_id": "P03", "capabilities": 7, "ease": 7, "umux_mean_1_7": 7 },
+      { "participant_id": "P05", "capabilities": 7, "ease": 7, "umux_mean_1_7": 7 },
+      { "participant_id": "P07", "capabilities": 7, "ease": 6, "umux_mean_1_7": 6.5 }
+    ],
+    "group_mean_1_7": 6.75,
+    "group_median_1_7": 6.75
+  },
+  "likert_items": {
+    "Capabilities": { "scale": [1, 7], "counts": { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 1, "7": 3 }, "missing": 0 },
+    "Ease": { "scale": [1, 7], "counts": { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 1, "7": 3 }, "missing": 0 },
+    "Overall satisfaction": { "scale": [1, 5], "counts": { "1": 0, "2": 0, "3": 0, "4": 0, "5": 4 }, "missing": 0 }
+  },
+  "organization_cognitive_load": { "agree": 4, "response_count": 4 }
+}

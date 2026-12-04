@@ -13,8 +13,7 @@ until the user accepts it, backend checks reject quotes that are not in the emai
 Calendar step writes an event only on confirmation. A within-subject usability study with two
 matched fictional inboxes compares task lists made by hand in Gmail with lists made by reviewing
 the app's suggestions. Four participants had session records and returned the post-task
-questionnaire. In three paired time records the app round was faster by a median 5:51, and
-process satisfaction rose by a median three points on a 1–5 scale. UMUX-Lite averaged 6.75/7.
+questionnaire. In the two valid pairs (P03, P05) the app round saved 5:51 and 3:00, and process satisfaction rose 3 and 1 points on a 1–5 scale. UMUX-Lite averaged 6.75/7.
 List accuracy and the AI-only baseline remain unscored. In a five-variant ablation on 15 fictional
 emails, F1 was 0.98–1.00, and MEDIUM thinking more than doubled latency and cost.
 
@@ -186,9 +185,7 @@ what the system can access.
 The study uses a within-subject design. Each participant
 completes two conditions, each with a different one of two matched fictional inboxes, A and B.
 An eight-row assignment table crosses condition order with inbox, so each of the four
-combinations appears twice. The sessions run departed from it: P01 and P07 used the app on the
-inbox the table gives to Gmail, and all four IDs are Gmail-first rows, so order may be
-confounded with condition. The [study protocol](study_materials/protocol.md) gives the full
+combinations appears twice. The sessions run departed from it: P01 used Inbox A in both rounds, P07 used the app on the inbox the table gives to Gmail, and all four IDs are Gmail-first rows, so order may be confounded with condition. The [study protocol](study_materials/protocol.md) gives the full
 procedure.
 
 In the human-only condition, the participant reads the inbox in Gmail and dictates each action.
@@ -206,7 +203,7 @@ from its first scan and restored for every session, are scored against the key.
 The protocol planned to recruit five to eight college students from outside the team; consent
 requires participants to be 18 or older. The available December 3 recording sheet has four
 participant session rows (P01, P03, P05 and P07), and the post-task form has four responses
-(P01, P03, P05 and P07). No scored data are recorded for the other planned IDs.
+(P01, P03, P05 and P07). No scored data are recorded for the other planned IDs. P01 used the same inbox in both rounds, so it is not a pair.
 
 ### 4.4 Tasks and answer keys
 
@@ -238,11 +235,9 @@ administer the ten SUS questions, so a SUS score cannot be calculated.
 ### 4.6 Analysis plan
 
 For each participant we compute paired differences between conditions in coverage, extras,
-deadline accuracy, satisfaction and time, and report group medians with the individual
-differences, ties and timeouts. Faster time counts as better only alongside accuracy. Wilcoxon
+deadline accuracy, satisfaction and time, and report individual differences, ties and timeouts. Faster time counts as better only alongside accuracy. Wilcoxon
 signed-rank tests on the paired scores were planned as exploratory, with an effect size
-reported. The currently available three complete time and satisfaction pairs support only
-descriptive comparisons; no significance test is reported. Two teammates will code the interviews for trust, usefulness and friction, then
+reported. Only two valid pairs (P03, P05) remain, so they are reported individually, with no median or significance test. Two teammates will code the interviews for trust, usefulness and friction, then
 reconcile their codes.
 
 ### 4.7 Pilot
@@ -264,22 +259,19 @@ count as misses.
 
 ## 5. Results & Discussion
 
-Four sessions (P01, P03, P05, P07) have app logs and post-task forms; three have complete paired
-Task 1 times. Times and ratings come from the facilitator's private recording sheet; the click
+Four sessions (P01, P03, P05, P07) have app logs and post-task forms; P03 and P05 are the only valid Task 1 pairs. Times and ratings come from the facilitator's private recording sheet; the click
 logs and questionnaire summary are committed. Saved lists have not been graded.
 
 ### 5.1 Task-list preparation
 
 | Participant | Gmail inbox | App inbox | Gmail | App | Time saved | Process satisfaction, Gmail → app |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
-| P01 | B | A | 9:23 | 2:10 | 7:13 (76.9%) | 2/5 → 5/5 |
+| P01 | A | A | 9:23 | 2:10 | Not paired | 2/5 → 5/5 |
 | P03 | B | A | 9:44 | 3:53 | 5:51 (60.1%) | 2/5 → 5/5 |
 | P05 | A | B | 6:00 | 3:00 | 3:00 (50.0%) | 4/5 → 5/5 |
 | P07 | A | B | Missing | 3:57 | N/A | 2/5 → missing |
 
-All three pairs favored the app: median Gmail time 9:23, app time 3:00, and **paired** saving
-5:51 (60.1%); satisfaction rose +3, +3 and +1 (median +3). P01's log shows eight Active tasks
-with one suggestion pending, so its 2:10 is not a complete nine-task list. Counts do not
+Both valid pairs favored the app: P03 saved 5:51 (60.1%) and P05 3:00 (50.0%), and satisfaction rose +3 and +1. P01 used Inbox A in both rounds, so its times are not paired; its app round left one suggestion in Suggestions by choice. Counts do not
 establish correct actions, deadlines or conditions; list precision, recall and F1 remain
 unscored.
 
@@ -304,7 +296,7 @@ confirming saved changes; these are observations, not coded themes.
 
 ### 5.3 Interpretation
 
-The pairs suggest faster preparation and higher satisfaction. List quality remains unanswered
+The two pairs suggest faster preparation and higher satisfaction. List quality remains unanswered
 until graders score the saved lists and suggestions against the December emails shown. The AI-only baseline is unscored; §5.4 covers only the fictional benchmark. Final-state checks and qualitative coding remain pending.
 
 ### 5.4 Ablation benchmark
@@ -340,7 +332,7 @@ set is too easy to separate the variants on accuracy; they differ in latency and
 This informal class study had no IRB review. Its consent sheet uses participant IDs, makes the
 click log, screen recording and exploration separate opt-ins, and keeps signed forms private.
 
-With four sessions and three complete pairs (§5), against five to eight planned, this
+With four sessions and two valid pairs (§5), against five to eight planned, this
 convenience sample is too small for causal or
 population claims and may not represent people with heavier email loads or less technical
 experience. Order may also be confounded with condition (§4.2).
@@ -391,8 +383,7 @@ administrator.
 
 InboxToTask keeps a person between the model and the task list. The model only suggests;
 backend code checks its output and quotes, and only the user's approval creates a task or a
-Calendar event (§3.3, §3.4, §3.6). In the three complete paired sessions, list preparation was faster with the app and process
-satisfaction was higher (§5). Whether the combined workflow produces a more accurate list,
+Calendar event (§3.3, §3.4, §3.6). In the two valid pairs, list preparation was faster with the app and process satisfaction was higher (§5). Whether the combined workflow produces a more accurate list,
 and whether people correct model mistakes, remains unmeasured with the available final lists
 and snapshots. On the fictional benchmark, every successful call found every expected task, and
 MEDIUM thinking added latency, cost and the only timeouts (§5.4).

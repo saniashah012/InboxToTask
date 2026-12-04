@@ -1294,3 +1294,10 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
   - Scored list accuracy and the AI-only baseline.
   - Coded themes.
   - LICENSE.
+- **P01 is not a pair (Matthew's decision, Dec 4; relayed from his rubric-review session in his words, "its not a pair in that session").**
+  - P01 used Inbox A in both rounds; the sheet's "Inbox B" cell is wrong.
+  - The valid Task 1 pairs are P03 and P05, reported individually with no median or test.
+  - P01's §5.1 row shows inbox A/A and "Not paired". Its app round is described as leaving one suggestion in Suggestions by choice.
+  - Updated: the Abstract, §4.2, §4.3, §4.6, §5, §5.1, §5.3, §6.1 and §7.
+  - P01 still counts for UMUX-Lite and observations.
+  - Whole file: 4,499 words. Trims are on hold while Matthew checks whether the 4,500 limit counts the whole file or only the body.

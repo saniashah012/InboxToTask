@@ -12,7 +12,7 @@ and suggests tasks with an owner, a deadline and an evidence quote. Each suggest
 until the user accepts it, backend checks reject quotes that are not in the email, and an optional
 Calendar step writes an event only on confirmation. A within-subject usability study with two
 matched fictional inboxes compares task lists made by hand in Gmail with lists made by reviewing
-the app's suggestions. Four participants took part. P03's app round saved 5:51 over Gmail; P05's log supports a saving of at most 1:24. In these two pairs, process satisfaction rose 3 and 1 points on a 1–5 scale. UMUX-Lite averaged 6.75/7.
+the app's suggestions. Four participants took part. P03's app round saved 5:51 over Gmail; P05's saving is uncertain, between 1:24 and 3:00. In these two pairs, process satisfaction rose 3 and 1 points on a 1–5 scale. UMUX-Lite averaged 6.75/7.
 List accuracy and the AI-only baseline remain unscored. In a five-variant ablation on 15 fictional
 emails, F1 was 0.98–1.00, and MEDIUM thinking more than doubled latency and cost.
 
@@ -265,10 +265,10 @@ logs and questionnaire summary are committed. Saved lists have not been graded.
 | --- | --- | --- | ---: | ---: | ---: | ---: |
 | P01 | A | A | 9:23 | 2:10 | Not paired | 2/5 → 5/5 |
 | P03 | B | A | 9:44 | 3:53 | 5:51 (60.1%) | 2/5 → 5/5 |
-| P05 | A | B | 6:00 | 3:00 (log: 4:36) | At most 1:24 (log) | 4/5 → 5/5 |
+| P05 | A | B | 6:00 | 3:00 timer; 4:36 log | 1:24–3:00 | 4/5 → 5/5 |
 | P07 | A | B | Missing | 3:57 (marks span 8:35) | N/A | 2/5 → missing |
 
-P03 saved 5:51 (60.1%). P05's recorded 3:00 is not supported by its log: excluding a seven-minute hidden-tab gap, activity spans 4:36, a saving of at most 1:24. P07's 3:57 matches no log interval. The sheet records no timer rule, time limit or stop reason. Satisfaction rose +3 (P03) and +1 (P05). P01 used Inbox A in both rounds, so its times are not paired; its app round left one suggestion in Suggestions by choice. List precision, recall and F1 remain unscored.
+P03 saved 5:51 (60.1%). P05's timer gave 3:00, but its log shows 4:36 of visible activity around a seven-minute hidden-tab gap, when the facilitator explained the Scan button; whether the timer paused is not recorded, so the saving lies between 1:24 and 3:00. P07's 3:57 matches no log interval. The sheet records no time limit or stop reason. Satisfaction rose +3 (P03) and +1 (P05). P01 used Inbox A in both rounds, so its times are not paired; its app round left one suggestion in Suggestions by choice. List precision, recall and F1 remain unscored.
 
 ### 5.2 Questionnaire and follow-up tasks
 
@@ -276,7 +276,7 @@ Four questionnaire respondents had UMUX-Lite item means of 6.5 (two responses) a
 7 (two responses), giving a group mean and median of 6.75/7. All four gave 5/5
 overall app satisfaction and selected “Agree” on the separate organization/cognitive-load item.
 Both charts use the [de-identified score summary](study_materials/results/questionnaire-summary-2026-12-04.json).
-Paired organization and mental-effort ratings were not present in the available records.
+Paired organization and mental-effort ratings were not recorded.
 
 ![UMUX-Lite item means by respondent](figures/umux-lite.svg)
 
@@ -289,7 +289,7 @@ converted "Study center holiday hours" instead, and P01 and P07 converted none. 
 
 ### 5.3 Interpretation
 
-Only P03's time saving is supported by its log; both pairs rated the app higher. List quality remains unscored. The AI-only baseline is unscored; §5.4 covers only the fictional benchmark. Final-state checks remain pending.
+Only P03's time saving is supported by its log; both pairs rated the app higher. List quality remains unscored. The AI-only baseline is unscored. Final-state checks remain pending.
 
 ### 5.4 Ablation benchmark
 

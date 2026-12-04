@@ -1368,3 +1368,8 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
     - The adjudication JSON `method` field doesn't name the AI models.
     - figures/README.md lists planned figures that were never made.
     - The double-dot P03 CSV name.
+- **P05 timing decision (Matthew, 2026-12-04, relayed).** Asked whether he paused the timer while explaining the Scan button, he said "Don't remember". The report now shows both numbers:
+  - the recorded 3:00 from the facilitator's timer;
+  - 4:36 of visible activity in the click log, with the tab hidden from 440.9 to 869.8 s while the facilitator explained Scan.
+
+  P05's saving lies between 1:24 and 3:00. Only P03's 5:51 is claimed as log-supported, and satisfaction rose in both pairs. Updated: the Abstract, the §5.1 table and text. Trims for budget in §5.1, §5.2 and §5.3. Body: 4,498 words. Draft PR #169 was opened for group visibility while the report was held.

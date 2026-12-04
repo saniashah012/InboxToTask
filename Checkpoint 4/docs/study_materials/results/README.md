@@ -173,7 +173,16 @@ node "Checkpoint 4/docs/figures/scripts/score-charts.mjs" \
 | `umux-lite.svg` | UMUX-Lite mean (1–7) per participant with the median | questionnaire summary |
 | `likert.svg` | Response counts per questionnaire item | questionnaire summary |
 
-`--questionnaire` is optional; without it the two questionnaire charts are skipped. Each SVG
+To regenerate the real questionnaire charts without a scored session summary, run:
+
+```sh
+node "Checkpoint 4/docs/figures/scripts/score-charts.mjs" \
+  --questionnaire "Checkpoint 4/docs/study_materials/results/questionnaire-summary-2026-12-04.json" \
+  --out-dir "Checkpoint 4/docs/figures" --force
+```
+
+The committed summary contains coded IDs, numeric responses, aggregate counts and source metadata, but no open-text answers.
+`--questionnaire` is optional when a session summary is provided; without it the two questionnaire charts are skipped. Each SVG
 has a title and a text description listing every plotted value, for screen readers and for
 checking the chart against the data. Write into `Checkpoint 4/docs/figures` only with real
 study data; for a trial run, use a folder outside the repository.

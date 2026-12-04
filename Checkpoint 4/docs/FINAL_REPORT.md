@@ -15,11 +15,11 @@ it, and backend checks reject quotes that are not in the email. An optional Cale
 one event only when the user confirms it. We designed a within-subject usability study with two
 matched fictional inboxes. It compares task lists made by hand in Gmail with lists made by
 reviewing InboxToTask's suggestions, and scores the model's unreviewed suggestions as an AI-only
-baseline. By December 3, four participants had session records and three had submitted the post-task
+baseline. By December 4, four participants had session records and all four had submitted the post-task
 questionnaire. In the three paired time records, the app round was faster by a median 5:51
 (60.1% within participant); paired process satisfaction improved by a median three points on
-the 1–5 scale. P01's log shows only eight Active tasks after its app round. Three questionnaire
-respondents averaged 6.83/7 on the protocol's UMUX-Lite items. Final list accuracy and verified Calendar
+the 1–5 scale. P01's log shows only eight Active tasks after its app round. Four questionnaire
+respondents averaged 6.75/7 on the protocol's UMUX-Lite items. Final list accuracy and verified Calendar
 outcomes remain unavailable.
 
 ## 1. Introduction
@@ -211,8 +211,8 @@ as the final lists. No errors are planted or corrected.
 
 The protocol planned to recruit five to eight college students from outside the team; consent
 requires participants to be 18 or older. The available December 3 recording sheet has four
-participant session rows (P01, P03, P05 and P07), and the post-task form has three responses
-(P03, P05 and P07). No scored data are recorded for the other planned IDs.
+participant session rows (P01, P03, P05 and P07), and the post-task form has four responses
+(P01, P03, P05 and P07). No scored data are recorded for the other planned IDs.
 
 ### 4.4 Tasks and answer keys
 
@@ -270,8 +270,8 @@ latency and estimated cost. Results were still running at this version.
 ## 5. Results & Discussion
 
 The December 3 records include four sessions, three complete paired Task 1 times
-and ratings, three post-task forms, and app logs for P01, P03, P05 and P07. The complete
-saved lists and starting-suggestion snapshots have not been graded.
+and ratings, four post-task forms received by December 4, and app logs for P01, P03, P05
+and P07. The complete saved lists and starting-suggestion snapshots have not been graded.
 
 ### 5.1 Task-list preparation
 
@@ -295,11 +295,12 @@ and paired list-accuracy scores remain unavailable.
 
 ### 5.2 Questionnaire and follow-up tasks
 
-The three respondents rated UMUX-Lite capabilities/ease 7/7, 7/7 and 7/6. The
-protocol's simple 1–7 item means are 7, 7 and 6.5 (group mean 6.83, median 7).
-All three gave 5/5 overall app satisfaction and selected “Agree” on the separate
-organization/cognitive-load item. Paired organization and mental-effort ratings were
-not present in the available records. SUS was not administered and cannot be scored.
+Four questionnaire respondents had UMUX-Lite item means of 6.5 (two responses) and
+7 (two responses), giving a group mean and median of 6.75/7. All four gave 5/5
+overall app satisfaction and selected “Agree” on the separate organization/cognitive-load item.
+The [UMUX-Lite chart](figures/umux-lite.svg) and [rating distribution](figures/likert.svg)
+use the [de-identified score summary](study_materials/results/questionnaire-summary-2026-12-04.json).
+Paired organization and mental-effort ratings were not present in the available records. SUS was not administered and cannot be scored.
 
 P01's log shows approval of a proposed storyboard deadline edit; its saved value needs
 checking. The sheet reports 0:45 for this activity. P05's deadline update took 0:56,
@@ -319,7 +320,7 @@ For Task 5, P03 converted the assigned informational
 email into an Active task, with saved fields unverified. P05 converted a different
 Passive message from the assigned source; P07's log shows no requested conversion.
 Form answers and notes describe difficulty finding Passive communication or Create
-Task, understanding Scan, and confirming saved changes. These are paraphrased
+Task, understanding Scan, locating updates across Active and Suggestions, and confirming saved changes. These are paraphrased
 observations, not reconciled interview themes.
 
 ### 5.3 Interpretation
@@ -339,7 +340,7 @@ recording and exploration separate opt-ins, and keeps signed forms outside the r
 
 The protocol planned five to eight college students from outside the team (§4.3). The
 available analysis has only four session rows, three complete paired time and satisfaction
-records, and three post-task forms (§5). This convenience sample is too small for causal or
+records, and four post-task forms (§5). This convenience sample is too small for causal or
 population claims and may not represent people with heavier email loads or less technical
 experience.
 

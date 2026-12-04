@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="224" viewBox="0 0 560 224" role="img" aria-labelledby="umux-title umux-desc" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title id="umux-title">UMUX-Lite per participant</title>
+<desc id="umux-desc">UMUX-Lite mean on the 1–7 scale per participant. P01: 6.5; P03: 7; P05: 7; P07: 6.5. Median 6.75.</desc>
+<rect width="560" height="224" fill="#ffffff"/>
+<text x="16" y="24" font-size="15" font-weight="600" fill="#191919">UMUX-Lite per participant</text>
+<line x1="80" x2="80" y1="54" y2="158" stroke="#e5e5e5"/>
+<text x="80" y="176" font-size="11" fill="#666666" text-anchor="middle">1</text>
+<line x1="153.33333333333331" x2="153.33333333333331" y1="54" y2="158" stroke="#e5e5e5"/>
+<text x="153.33333333333331" y="176" font-size="11" fill="#666666" text-anchor="middle">2</text>
+<line x1="226.66666666666666" x2="226.66666666666666" y1="54" y2="158" stroke="#e5e5e5"/>
+<text x="226.66666666666666" y="176" font-size="11" fill="#666666" text-anchor="middle">3</text>
+<line x1="300" x2="300" y1="54" y2="158" stroke="#e5e5e5"/>
+<text x="300" y="176" font-size="11" fill="#666666" text-anchor="middle">4</text>
+<line x1="373.3333333333333" x2="373.3333333333333" y1="54" y2="158" stroke="#e5e5e5"/>
+<text x="373.3333333333333" y="176" font-size="11" fill="#666666" text-anchor="middle">5</text>
+<line x1="446.6666666666667" x2="446.6666666666667" y1="54" y2="158" stroke="#e5e5e5"/>
+<text x="446.6666666666667" y="176" font-size="11" fill="#666666" text-anchor="middle">6</text>
+<line x1="520" x2="520" y1="54" y2="158" stroke="#e5e5e5"/>
+<text x="520" y="176" font-size="11" fill="#666666" text-anchor="middle">7</text>
+<text x="70" y="68" font-size="11" fill="#666666" text-anchor="end">P01</text>
+<circle cx="483.3333333333333" cy="64" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>P01: 6.5</title></circle>
+<text x="70" y="94" font-size="11" fill="#666666" text-anchor="end">P03</text>
+<circle cx="520" cy="90" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>P03: 7</title></circle>
+<text x="70" y="120" font-size="11" fill="#666666" text-anchor="end">P05</text>
+<circle cx="520" cy="116" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>P05: 7</title></circle>
+<text x="70" y="146" font-size="11" fill="#666666" text-anchor="end">P07</text>
+<circle cx="483.3333333333333" cy="142" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>P07: 6.5</title></circle>
+<line x1="501.6666666666667" x2="501.6666666666667" y1="46" y2="158" stroke="#191919" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="501.6666666666667" y="42" font-size="11" fill="#191919" text-anchor="middle">median 6.75</text>
+<text x="300" y="194" font-size="11" fill="#666666" text-anchor="middle">UMUX-Lite mean, 1–7 (InboxToTask)</text>
+</svg>

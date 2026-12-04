@@ -1,5 +1,7 @@
 # InboxToTask Gmail scanning handoff
 
+**December 4 survey update:** On branch `sania/cp4-fourth-survey-response`, based on fetched `origin/main` at `011d48e`, one new real post-task form response was added to the de-identified numeric summary (four distinct IDs total). The report and two questionnaire charts now use n=4 and UMUX-Lite mean/median 6.75/7; paired task-time data remain n=3. The report is 4,422 words. Raw free-text responses remain in Google Sheets. Chart tests (9), syntax, SVG XML and calculation checks passed; see [current state](<Checkpoint 3/CURRENT_STATE.md>). No merge or deployment.
+
 Updated November 5, 2026 (Central), after live local manual-scan testing and the merge of PR #22. Recheck Git,
 PR and runtime state before acting; this describes that moment, not today. Read
 [AGENTS.md](AGENTS.md), then [current state](<Checkpoint 3/CURRENT_STATE.md>), then this.

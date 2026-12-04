@@ -17,6 +17,7 @@ Planned figures:
 
 ## Current figures
 
+- [umux-lite.svg](umux-lite.svg) and [likert.svg](likert.svg): four real post-task responses through December 4, 2026. Regenerate both from the [de-identified score summary](../study_materials/results/questionnaire-summary-2026-12-04.json) with the [chart script](scripts/score-charts.mjs) and the command in the [results guide](../study_materials/results/README.md#command-draw-charts). No missing paired ratings or SUS answers are inferred.
 - [architecture.md](architecture.md): Figure 1, components and data flow as described in §3 of
   the report. The source is a Mermaid flowchart inside the file, with a table of the code path
   behind each component. To regenerate it, edit the Mermaid block. No install is needed to view

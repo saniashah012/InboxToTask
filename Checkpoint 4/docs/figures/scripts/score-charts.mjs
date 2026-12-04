@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // Draws the study charts as standalone SVG files.
-// Inputs: the JSON from score-sessions.mjs and, optionally, the questionnaire JSON
-// from score-questionnaire.mjs (open PR #157). A chart whose input is missing is skipped;
+// Inputs: session and/or questionnaire summary JSON. A chart whose input is missing is skipped;
 // nothing is drawn from placeholder numbers.
 // Node ESM, no dependencies.
 
@@ -10,11 +9,11 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const USAGE = `Usage:
-  node score-charts.mjs --sessions <summary.json> [--questionnaire <questionnaire-summary.json>]
+  node score-charts.mjs [--sessions <summary.json>] [--questionnaire <questionnaire-summary.json>]
                         --out-dir <folder> [--force]
 
-Writes time-on-task.svg and task-success.svg from the session summary, and umux-lite.svg and
-likert.svg from the questionnaire summary when it is given. Refuses to overwrite an existing
+Writes time-on-task.svg and task-success.svg from a session summary, and umux-lite.svg and
+likert.svg from a questionnaire summary. Supply at least one summary. Refuses to overwrite an existing
 SVG unless --force is given. Write to Checkpoint 4/docs/figures/ only for real study data.`;
 
 class InputError extends Error {}
@@ -243,13 +242,13 @@ function readJson(file, label) {
 export function main(argv) {
   const args = parseArgs(argv);
   if (args.help) { console.log(USAGE); return; }
-  if (!args.sessions || !args['out-dir']) throw new InputError(`--sessions and --out-dir are required.\n\n${USAGE}`);
-  const summary = readJson(args.sessions, 'sessions');
-  if (!Array.isArray(summary.lists)) throw new InputError('sessions: no "lists" array; pass the JSON written by score-sessions.mjs.');
+  if ((!args.sessions && !args.questionnaire) || !args['out-dir']) throw new InputError(`A summary and --out-dir are required.\n\n${USAGE}`);
+  const summary = args.sessions ? readJson(args.sessions, 'sessions') : null;
+  if (summary && !Array.isArray(summary.lists)) throw new InputError('sessions: no "lists" array; pass the JSON written by score-sessions.mjs.');
   const q = args.questionnaire ? readJson(args.questionnaire, 'questionnaire') : null;
   const charts = [
-    ['time-on-task.svg', timeChart(summary)],
-    ['task-success.svg', successChart(summary)],
+    ['time-on-task.svg', summary ? timeChart(summary) : null],
+    ['task-success.svg', summary ? successChart(summary) : null],
     ['umux-lite.svg', q ? umuxChart(q) : null],
     ['likert.svg', q ? likertChart(q) : null],
   ];

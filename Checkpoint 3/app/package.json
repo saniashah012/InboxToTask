@@ -22,7 +22,8 @@
     "test:benchmark": "node --test ../tests/benchmark-score.test.mjs",
     "diagnose": "node pipeline/diagnose.mjs",
     "fixtures:check": "node pipeline/check-fixtures.mjs",
-    "test:fixtures": "node --test ../tests/fixtures-check.test.mjs"
+    "test:fixtures": "node --test ../tests/fixtures-check.test.mjs",
+    "test:study-questionnaire": "node --test ../tests/score-questionnaire.test.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.15",

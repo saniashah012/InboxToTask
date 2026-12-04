@@ -198,7 +198,7 @@ export default function RealDashboard({ userId, email, settings, initialNotice, 
   const onReturn = useRef<() => void>(() => {})
   const [reminderFor, setReminderFor] = useState<StoredRow | null>(null)
   // "created": a task made from a Passive email (id is the task; revision as saved).
-  const [toast, setToast] = useState<{ kind: "dismissed" | "completed" | "moved" | "created"; id: string; from?: Category; to?: Category; note?: string; revision?: number } | null>(null)
+  const [toast, setToast] = useState<{ kind: "dismissed" | "completed" | "resolved" | "moved" | "created"; id: string; from?: Category; to?: Category; note?: string; revision?: number } | null>(null)
   // "Turn into task": the Passive email whose Create task form is open.
   const [creating, setCreating] = useState<SourceView | null>(null)
   // Bumped when a read mark is restored outside the Passive list, so the list rereads them.
@@ -991,11 +991,11 @@ export default function RealDashboard({ userId, email, settings, initialNotice, 
                           {moveItems("active", t.row, t.row.origin_suggestion_id)}
                           {passiveMoveItem(t)}</>}
                       />))}</div>}
-                    <WaitingSection items={model.waiting} openCount={openWaiting} busy={busy} today={today}
+                    <WaitingSection items={model.waiting.filter((w) => !w.row.resolved)} busy={busy} today={today}
                       onSource={(w) => setSource(sourceForSuggestion(w, w.row.action))}
-                      onToggle={(w) => void perform(() => reviewStoredRecord("waiting", w.row.id, w.row.resolved ? "reopen" : "resolve", w.row.revision), w.row.resolved ? "Marked as still waiting." : "Marked resolved. Its dashboard reminder was cleared.")}
+                      onToggle={(w) => void perform(() => reviewStoredRecord("waiting", w.row.id, "resolve", w.row.revision), "Marked resolved.", () => { setNotice(""); setToast({ kind: "resolved", id: w.row.id }) })}
                       onReminder={setReminderFor} />
-                    {!model.active.length && !model.waiting.length && <EmptyState title="No open tasks" detail="Tasks you add from Suggestions appear here." />}
+                    {!model.active.length && !openWaiting && <EmptyState title="No open tasks" detail="Tasks you add from Suggestions appear here." />}
                   </>}
 
                   {view === "completed" && <>
@@ -1016,7 +1016,11 @@ export default function RealDashboard({ userId, email, settings, initialNotice, 
                         })()}
                       />)
                     })}</div>}
-                    {!model.closed.length && <EmptyState title="No completed tasks" detail="Completed tasks are kept for 30 days, then removed." />}
+                    <WaitingSection resolved items={model.waiting.filter((w) => w.row.resolved)} busy={busy} today={today}
+                      onSource={(w) => setSource(sourceForSuggestion(w, w.row.action))}
+                      onToggle={(w) => void perform(() => reviewStoredRecord("waiting", w.row.id, "reopen", w.row.revision), "Moved back to Waiting for, under Active.")}
+                      onReminder={setReminderFor} />
+                    {!model.closed.length && !model.waiting.some((w) => w.row.resolved) && <EmptyState title="No completed tasks" detail="Completed tasks are kept for 30 days, then removed." />}
                   </>}
 
                   {view === "dismissed" && <>
@@ -1127,7 +1131,8 @@ export default function RealDashboard({ userId, email, settings, initialNotice, 
       {toast && (() => {
         const dismissedRow = toast.kind === "dismissed" ? model.dismissed.find((s) => s.row.id === toast.id)?.row : undefined
         const completedRow = toast.kind === "completed" ? model.closed.find((t) => t.row.id === toast.id)?.row : undefined
-        const row = dismissedRow ?? completedRow
+        const resolvedRow = toast.kind === "resolved" ? model.waiting.find((w) => w.row.id === toast.id && w.row.resolved)?.row : undefined
+        const row = dismissedRow ?? completedRow ?? resolvedRow
         if (toast.kind === "created") {
           // A task made from a Passive email. A repeat save returned the email's existing task: no Undo.
           const task = [...model.active, ...model.closed].find((t) => t.row.id === toast.id)
@@ -1146,7 +1151,7 @@ export default function RealDashboard({ userId, email, settings, initialNotice, 
         }
         return (
           <FadeAway aria-live="polite" className="undo-toast" key={`${toast.kind}-${toast.id}`} onDone={() => setToast(null)}>
-            <span>{toast.kind === "moved" ? `Moved to ${categoryLabel[toast.to ?? "suggestions"]}` : toast.kind === "dismissed" ? "Suggestion dismissed" : "Task completed"}{toast.note && `. ${toast.note}`}</span>
+            <span>{toast.kind === "moved" ? `Moved to ${categoryLabel[toast.to ?? "suggestions"]}` : toast.kind === "dismissed" ? "Suggestion dismissed" : toast.kind === "resolved" ? "Marked resolved and moved to Completed. Its dashboard reminder was cleared" : "Task completed"}{toast.note && `. ${toast.note}`}</span>
             {toast.kind === "moved" && toast.from && (() => {
               const here = locate(toast.id)
               const back = toast.from
@@ -1159,6 +1164,8 @@ export default function RealDashboard({ userId, email, settings, initialNotice, 
               setToast(null)
               void (toast.kind === "dismissed"
                 ? perform(() => reviewStoredRecord("suggestion", row.id, "restore", row.revision), "Suggestion restored.")
+                : toast.kind === "resolved"
+                ? perform(() => reviewStoredRecord("waiting", row.id, "reopen", row.revision), "Moved back to Waiting for.")
                 : perform(() => reviewStoredRecord("task", row.id, "undo", row.revision), "Completion undone."))
             }}>Undo</button>}
             <button aria-label="Close" className="toast-close" onClick={() => setToast(null)}><Icon name="close" size={16} /></button>
@@ -1496,9 +1503,10 @@ function RealScanStatus({ now, state, status, cooldownLeft, busy, scanning, sett
   )
 }
 
-function WaitingSection({ items, openCount, busy, today, onSource, onToggle, onReminder }: {
+// Open items sit under Active; resolved ones under Completed, where they can be moved back.
+function WaitingSection({ items, resolved = false, busy, today, onSource, onToggle, onReminder }: {
   items: WaitingItem[]
-  openCount: number
+  resolved?: boolean
   busy: boolean
   today: string
   onSource: (item: WaitingItem) => void
@@ -1509,8 +1517,8 @@ function WaitingSection({ items, openCount, busy, today, onSource, onToggle, onR
   return (
     <div className="waiting-section">
       <div className="section-head waiting-head">
-        <div><span className="waiting-label">Waiting for</span><h2>Pending replies</h2></div>
-        <span>{openCount} open</span>
+        <div><span className="waiting-label">Waiting for</span><h2>{resolved ? "Resolved replies" : "Pending replies"}</h2></div>
+        <span>{items.length} {resolved ? "resolved" : "open"}</span>
       </div>
       {items.map((w) => {
         const promised = w.row.promised_deadline as Deadline | null
@@ -1532,7 +1540,7 @@ function WaitingSection({ items, openCount, busy, today, onSource, onToggle, onR
             </div>
             <div className="rd-waiting-actions">
               {!w.row.resolved && followup && <button className="secondary-button" disabled={busy} onClick={() => onReminder(followup)}>{followup.confirmed_reminder_at ? "Edit reminder" : "Set reminder"}</button>}
-              <button className="secondary-button" disabled={busy} onClick={() => onToggle(w)}>{w.row.resolved ? "Reopen" : "Mark resolved"}</button>
+              <button className="secondary-button" disabled={busy} onClick={() => onToggle(w)}>{w.row.resolved ? "Move back to Waiting for" : "Mark resolved"}</button>
             </div>
           </div>
         )

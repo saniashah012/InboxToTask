@@ -5,7 +5,8 @@ and #35 merged to `main` (latest `6ae3356`), with hosted migrations and function
 recorded in [November 12](#november-12-2026-cp4-study-release) below. Older sections keep their
 dates and were not re-verified unless marked. Google Calendar events (PR #116) were merged to
 `main` on November 16, and their migration and functions reached hosted the same day, switched
-off, so the live site does not offer Calendar (see the November 16 entry below); their
+off (see the November 16 entry below); the live site offers Calendar as of December 3 (see the
+December 3 entries); their
 development is recorded under November 13 to 16 in
 [local migration and feature state](#local-migration-and-feature-state-last-observed). This is the resumption index, not a claim that services are running. Check Git status and local runtime/migration state before new work.
 
@@ -1282,3 +1283,14 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
   - Task 1 times and ratings have no committed source.
   - P07's 3:57 conflicts with its log, and P05's 3:00 spans an 8-minute window-focus gap in its log.
   - Scored list accuracy, the AI-only baseline and coded themes are missing.
+- **Rubric review 6 (Fable, at `cf6af76`): changes needed.** It found only three text items, fixed in this commit:
+  - §5.4 says the network-drop and timeout labels are inferred from latency, since all four failures share the code `NETWORK_OR_TIMEOUT`.
+  - §5.2 drops P05's isolated 0:56.
+  - The root `README.md` and this file's header now say the live site offers Calendar as of December 3.
+  - Whole file: 4,484 words.
+- **Every remaining blocker needs data or a decision from Matthew:**
+  - A committed Task 1 summary.
+  - P07's 3:57 and P05's 3:00 against the logs.
+  - Scored list accuracy and the AI-only baseline.
+  - Coded themes.
+  - LICENSE.

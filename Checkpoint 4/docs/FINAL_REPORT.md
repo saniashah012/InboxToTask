@@ -295,8 +295,7 @@ Paired organization and mental-effort ratings were not present in the available 
 
 ![Distribution of post-task ratings](figures/likert.svg)
 
-All four logs show the deadline reply approved (Task 2); P05's 0:56 matches its log marks, and
-saved values are unverified. For Calendar (Task 3), all four added the event and opened it in Google
+All four logs show the deadline reply approved (Task 2); saved values are unverified. For Calendar (Task 3), all four added the event and opened it in Google
 Calendar; P03 and P05 saved a change, and P07 closed Manage event without saving. P03 and P05 completed and reopened a task (Task 4); P07's reopen went
 to Suggestions and P01 did not reopen. For Task 5, P03 converted the assigned email, P05
 converted "Study center holiday hours" instead, and P01 and P07 converted none. Forms and notes
@@ -328,7 +327,7 @@ calls; owner accuracy 100% throughout. Data: [results](study_materials/results/b
 
 ![Estimated cost per email by variant](figures/ablation-cost.svg)
 
-All four misses are failed calls: two network drops (message-only) and the run's only timeouts
+All four misses are failed calls, which latency marks as two network drops (message-only) and two timeouts
 (MEDIUM thinking, case H06). MEDIUM thinking also more than doubled latency and cost; gemini-3.6-flash was
 fastest; few-shot examples added about 840 tokens per email for no gain. The remaining errors
 were deadlines, mostly one conditional case (H13) given its checkpoint date as a deadline. The

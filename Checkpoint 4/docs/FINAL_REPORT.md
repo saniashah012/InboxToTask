@@ -15,9 +15,12 @@ it, and backend checks reject quotes that are not in the email. An optional Cale
 one event only when the user confirms it. We designed a within-subject usability study with two
 matched fictional inboxes. It compares task lists made by hand in Gmail with lists made by
 reviewing InboxToTask's suggestions, and scores the model's unreviewed suggestions as an AI-only
-baseline. The scored sessions and the planned ablation had not been run when this report was
-submitted. The report therefore covers the system, the study design and materials, and the
-scoring tools, and it reports no results.
+baseline. By December 3, four participants had session records and three had submitted the post-task
+questionnaire. In the three complete timed pairs, the app round was faster by a median 5:51
+(60.1% within participant); paired process satisfaction improved by a median three points on
+the 1–5 scale. Three questionnaire respondents averaged 6.83/7 on the protocol's UMUX-Lite
+items. These are preliminary descriptive findings: final list accuracy, verified Calendar
+outcomes and the planned ablation remain unavailable.
 
 ## 1. Introduction
 
@@ -55,8 +58,8 @@ This report makes three contributions:
    against an answer key. By default it makes no model calls and only prepares inputs; the answer-key
    check needs a live run. The test suites use fake Gmail and Google responses.
 
-The scored sessions had not been run when this report was submitted, so it reports no findings
-from them (Section 5).
+Section 5 reports the available December 3 study findings and distinguishes them from
+unverified task outcomes and missing benchmark results.
 
 Sections 2 to 7 cover related work, the system, the evaluation design, results, limitations
 and ethics, and conclusions.
@@ -246,8 +249,10 @@ as the final lists. No errors are planted or corrected.
 
 ### 4.3 Participants
 
-The protocol plans to recruit five to eight college students from outside the team. Consent
-requires participants to be 18 or older.
+The protocol planned to recruit five to eight college students from outside the team; consent
+requires participants to be 18 or older. The available December 3 recording sheet has four
+participant session rows (P01, P03, P05 and P07), and the post-task form has three responses
+(P03, P05 and P07). No scored data are recorded for the other planned IDs.
 
 ### 4.4 Tasks and answer keys
 
@@ -258,7 +263,11 @@ into a task with a requested date. Task 3 uses Calendar on the live site (§3.8)
 unavailable, both Calendar activities are skipped and recorded as N/A. The inboxes include hard cases such as an ambiguous date, a
 conditional action, two actions in one email, someone else's promise and a prompt injection.
 Each answer key lists nine participant actions. The protocol requires the keys and matching
-rules to be locked before scored sessions.
+rules to be locked before scored sessions. The fictional inboxes were re-sent with December dates
+for the later sessions. Graders must compare each list with the email version actually visible
+during that round and keep the later deadline and meeting-change replies distinct from the
+re-sent starting packet. The facilitator reports that all nine app suggestions were moved to
+Active in each observed session; that count alone does not establish field correctness.
 
 ### 4.5 Metrics and scoring
 
@@ -272,19 +281,19 @@ snapshot is coded as caught, accepted or unresolved. Tasks 2 to 5 are coded as i
 success, success with help, unsuccessful, or not applicable. Questionnaires collect a 1–5
 satisfaction rating after each Task 1, two exploratory 1–7 items on organization and mental
 effort, and UMUX-Lite once for InboxToTask. A post-task form repeats UMUX-Lite and an overall
-satisfaction rating and adds four optional open questions (Appendix D).
+satisfaction rating and adds four optional open questions (Appendix D). This study did not
+administer the ten SUS questions, so a SUS score cannot be calculated.
 
 ### 4.6 Analysis plan
 
 For each participant we compute paired differences between conditions in coverage, extras,
 deadline accuracy, satisfaction and time, and report group medians with the individual
 differences, ties and timeouts. Faster time counts as better only alongside accuracy. Wilcoxon
-signed-rank tests on the paired scores are planned as exploratory, with an effect size
-reported. With five to eight participants, the results are evidence from a small study, not
-proof. Two teammates will code the interviews for trust, usefulness and friction, then
+signed-rank tests on the paired scores were planned as exploratory, with an effect size
+reported. The currently available three complete time and satisfaction pairs support only
+descriptive comparisons; no significance test is reported. Even a completed five-to-eight-person
+sample would be evidence from a small study, not proof. Two teammates will code the interviews for trust, usefulness and friction, then
 reconcile their codes.
-
-Which effect size to report, and the codebook for the interviews, have not been decided yet.
 
 ### 4.7 Pilot
 
@@ -299,18 +308,63 @@ thinking level (low or medium), and the current model against one alternative. E
 three times. The metrics are precision, recall and F1; deadline, ownership and update-target
 accuracy; tokens; latency; and cost per email and per accepted task.
 
-The benchmark had not been run when this report was submitted.
+No ablation run or scored benchmark output was available for this results update.
 
 ## 5. Results & Discussion
 
-The scored sessions and the ablation runs had not been done when this report was submitted, so
-this section has no results. The in-class sessions were the pilot and are excluded (§4.7).
-Once sessions are graded, [`score-sessions.mjs`](figures/scripts/score-sessions.mjs) computes
-precision, recall, F1, deadline and owner correctness, time on task and paired differences,
-including the AI-only baseline, and [`score-charts.mjs`](figures/scripts/score-charts.mjs) draws
-the charts. The [results README](study_materials/results/README.md) defines their inputs.
-Questionnaire scores, interview themes (§4.6) and the ablation comparison (§4.8) are to be
-reported with them.
+The December 3 records include four sessions, three complete paired Task 1 times
+and ratings, three post-task forms, and app logs for P03, P05 and P07. The complete
+saved lists and starting-suggestion snapshots have not been graded.
+
+### 5.1 Task-list preparation
+
+| Participant | Gmail inbox | App inbox | Gmail | App | Time saved | Process satisfaction, Gmail → app |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| P01 | B | A | 9:23 | 2:10 | 7:13 (76.9%) | 2/5 → 5/5 |
+| P03 | B | A | 9:44 | 3:53 | 5:51 (60.1%) | 2/5 → 5/5 |
+| P05 | A | B | 6:00 | 3:00 | 3:00 (50.0%) | 4/5 → 5/5 |
+| P07 | A | B | Missing | Unclear | N/A | 2/5 → missing |
+
+All three complete pairs favored the app on recorded time. Median Gmail time was 9:23,
+median app time 3:00, and median **paired** saving 5:51 (60.1%). The paired
+satisfaction gains were +3, +3 and +1 points (median +3). P07's “3:57.09” lacks a
+confirmed Task 1 timer and is excluded. The facilitator confirms that all nine starting
+suggestions moved to Active in each observed app round; this count does not establish
+correct actions, deadlines or conditions. P03's photographed Gmail list includes an
+informational gallery item and requires two-grader action and field adjudication against
+the emails visible during that round. Final precision, recall, F1, deadline accuracy
+and paired list-accuracy scores remain unavailable.
+
+### 5.2 Questionnaire and follow-up tasks
+
+The three respondents rated UMUX-Lite capabilities/ease 7/7, 7/7 and 7/6. The
+protocol's simple 1–7 item means are 7, 7 and 6.5 (group mean 6.83, median 7).
+All three gave 5/5 overall app satisfaction and selected “Agree” on the separate
+organization/cognitive-load item. Paired organization and mental-effort ratings were
+not present in the available records. SUS was not administered and cannot be scored.
+
+The sheet reports P05's deadline update in 0:56, Calendar add in 1:54 and Calendar
+update in 0:53; marked click-log intervals corroborate those times. P03 checked
+the source and approved a deadline edit in 1:03, but the saved deadline and duplicate
+state need verification. P07's 8:17 deadline row does not separate system waiting
+from handling. P03's Calendar add was not checked in Google Calendar; P07 encountered
+a disabled Save control. A verified Calendar success rate is unavailable.
+
+P03 and P05 completed and reopened a task (0:22/0:12 and 0:31/0:36,
+respectively). P07's reopening put the task in Suggestions rather than Active and
+did not meet that goal. For Task 5, P03 converted the assigned informational
+email into an Active task, with saved fields unverified. P05 converted a different
+Passive message from the assigned source; P07's log shows no requested conversion.
+Form answers and notes describe difficulty finding Passive communication or Create
+Task, understanding Scan, and confirming saved changes. These are paraphrased
+observations, not reconciled interview themes.
+
+### 5.3 Interpretation
+
+The pairs suggest faster preparation and higher satisfaction. List quality remains unanswered until graders score the saved lists and
+suggestions against the December emails shown. The AI-only baseline and planned ablation
+have no scored output, so model accuracy, latency, token cost and ablation effects
+cannot be reported. Final-state checks and qualitative coding remain pending.
 
 ## 6. Limitations & Ethics
 
@@ -320,10 +374,11 @@ This informal class study did not go through IRB review; the team used a consent
 The sheet identifies participants by an ID rather than a name, makes the click log, screen
 recording and exploration separate opt-ins, and keeps signed forms outside the repository.
 
-The protocol plans five to eight college students from outside the team (§4.3), enough for
-exploratory comparison only (§4.6). This convenience sample of college students is likely
-comfortable with new software, so the results may not transfer to people with heavier email
-loads or less technical experience.
+The protocol planned five to eight college students from outside the team (§4.3). The
+available analysis has only four session rows, three complete paired time and satisfaction
+records, and three post-task forms (§5). This convenience sample is too small for causal or
+population claims and may not represent people with heavier email loads or less technical
+experience.
 
 Participants work only in fictional inboxes of about 15 to 20 emails and never connect their own
 Gmail. This protects privacy but does not test the volume, noise or personal content of
@@ -372,15 +427,16 @@ administrator.
 
 InboxToTask keeps a person between the model and the task list. The model only suggests;
 backend code checks its output and quotes, and only the user's approval creates a task or a
-Calendar event (§3.3, §3.4, §3.6). Whether this combined workflow is more accurate or faster
-than working by hand, and whether people catch the model's mistakes, stays open until the scored
-sessions are run (§4.1, §5).
+Calendar event (§3.3, §3.4, §3.6). In the three complete paired sessions, list preparation was faster with the app and process
+satisfaction was higher (§5). Whether the combined workflow produces a more accurate list,
+and whether people correct model mistakes, remains unmeasured with the available final lists
+and snapshots.
 
 The design has known gaps. The checks confirm that a quote exists, not that its deadline or
 owner is right (§6.3). No step removes personal information before the model (§3.10).
-Scanning with the app closed, account deletion and data export are not built (§6.4). The next
-steps are to run the scored sessions and the ablation, and to use their results to choose which
-of these gaps to close first.
+Scanning with the app closed, account deletion and data export are not built (§6.4). The next evaluation steps are to grade the actual saved lists, verify follow-up final states,
+complete the planned qualitative coding, and run the ablation. Those results should guide
+which gaps to close first.
 
 ## References
 

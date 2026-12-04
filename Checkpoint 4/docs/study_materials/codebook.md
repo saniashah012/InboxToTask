@@ -1,21 +1,25 @@
-# Codebook
+# Qualitative codebook — Issue #79
 
-Assembled December 3 from existing text; not new material.
+**Status:** Proposed v1, prepared for second-coder review. Not yet jointly approved or committed before coding; the accompanying coding is provisional and must be revisited if the codebook changes.
 
-Sources: issue #79 ("Thematic analysis of interviews and open answers"), "What" and "Done when"
-sections. No codebook text exists in the repository or in the issue.
+## Scope and procedure
 
-> **Missing (owned by #79, open).** Codebook: not written yet (#79). #79 asks for a codebook
-> drafted and committed before coding starts, both coders coding all interview notes and open
-> answers with disagreements resolved and noted, and 3–6 themes on trust, usefulness and friction
-> written up in `Checkpoint 4/docs/analysis/themes.md`. Neither the codebook nor `themes.md` exists yet.
+Source: `IS 492 User Study (Responses) - Form Responses 1.csv`, four participants (P01, P03, P05, P07), 16 open answers. Interview and think-aloud notes were not supplied. Use the response as the recording unit and meaningful clauses as coding units. Multiple codes may apply. Code explicit statements rather than inferred behavior; count unique participants per theme, not mentions. Retain negative and neutral cases. Do not infer distrust merely from checking, or actual performance from perceived usefulness.
 
-## Scope stated in the sources
+| Code | Definition and inclusion | Exclusion |
+|---|---|---|
+| U1 | Perceived usefulness: email summarization, centralized tasks, deadlines, reduced review effort | Measured speed or accuracy not stated in answer |
+| U2 | Avoiding forgotten tasks or missed information | General usefulness without explicit memory/organization benefit |
+| T1 | Verification of timing, deadlines or updates | Interface navigation alone |
+| T2 | Verification of saved calendar changes or task transfer | General confidence without a check |
+| T3 | Explicit confidence in saved changes | Unstated confidence |
+| F1 | Discoverability, navigation, tab or control location difficulty | Conceptual confusion without navigation issue |
+| F2 | Feature purpose or guidance confusion | Pure feature request |
+| R1 | Request for clearer cross-tab updates | Existing navigation difficulty alone |
+| R2 | Request for approved direct calendar edits | Verification without a feature request |
+| R3 | Request for consolidated unfinished-task summary or export | General task management benefit |
+| N0 | No specific improvement requested | Explicit improvement request |
 
-Source: issue #79, "What".
+## Reconciliation procedure
 
-> Code the interview notes, the open questionnaire answers and any think-aloud notes into 3–6 themes on trust, usefulness and friction, for the report's qualitative Results (#83) and slide 5 (#92).
-
-Source: [protocol.md](protocol.md) l.203.
-
-> Record consented quotes and notes for later analysis of trust, usefulness, cognitive effort, and friction.
+Both human coders should independently code all available notes and open answers using the agreed version. Compare codes at response level, record disagreements, rationale and final decisions, and revise theme counts. Add interview/think-aloud notes if available and consented. Do not report agreement or consensus before comparison. Confirm consent for publication of verbatim quotations; use participant IDs only.

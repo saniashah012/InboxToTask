@@ -330,16 +330,12 @@ Facilitator notes and open form answers from the four sessions were grouped into
 - **Trust follows risk.** Simple suggestions were accepted quickly; checks came with higher
   stakes. P03 opened the email thread for a task whose date changed, P07 double-checked sources,
   and P03 valued being able to undo mistakes.
-- **Handle it now.** P01 completed quick tasks on the spot rather than moving them to Active, in
-  both rounds.
-- **Findability.** P05 needed help with Scan and struggled to find Create Task; P01 found the
-  tabs confusing; Passive items, the Scan button and an unlabeled checkbox were also hard to find.
-- **Calendar follow-through.** P03's Calendar event did not follow an approved date change, and
-  P07 met a disabled Save button after a Calendar change. P07's reopened task went to Suggestions,
-  not Active.
-- **Waiting on the scan.** P07 found the wait for a scan slow.
+- **Handle it now.** In both rounds P01 said they would simply reply to a quick request at once rather than track it as a task.
+- **Findability.** P05 needed help with Scan and struggled to find Create Task. P01 found the tabs confusing, did not know what an unlabeled checkbox did and could not find how to turn an email into a task. P03 looked under pending replies before finding Passive communication.
+- **Calendar follow-through.** After approving a date change, P03 had to move the Calendar event by hand, and P07 found the Save change button disabled after a Calendar change. P07's reopened task went to Suggestions, not Active.
+- **Waiting on the scan.** P07 found waiting for the new email to appear slow.
 
-Participants also asked to export unfinished tasks (P05) and to mark a suggestion done in place.
+P05 asked for a one-click export of unfinished tasks. P01's habit suggests to us letting users mark a suggestion done in place.
 
 ## 6. Limitations & Ethics
 
@@ -406,7 +402,7 @@ MEDIUM thinking added latency, cost and the only timeouts (§5.4).
 
 The design has known gaps. The checks confirm that a quote exists, not that its deadline or
 owner is right (§6.3). No step removes personal information before the model (§3.10).
-Scanning with the app closed, account deletion and data export are not built (§6.4). Future work should run scan calls in parallel and stream results, since a baseline call took a median 5.8 s per email (§5.4) and the scan wait felt slow (§5.5); mask names and addresses before Gemini while the full email is read in the app, fetched on demand and never stored; let users mark a suggestion done in place and turn Passive items into tasks more easily; add harder benchmark cases with thread context; and build closed-app scanning, account deletion and Google verification.
+Scanning with the app closed, account deletion and data export are not built (§6.4). Future work should run scan calls in parallel and stream results, since a baseline call took a median 5.8 s per email (§5.4) and waiting for new email felt slow (§5.5); mask names and addresses before Gemini while the full email is read in the app, fetched on demand and never stored; let users mark a suggestion done in place and turn Passive items into tasks more easily; add harder benchmark cases with thread context; and build closed-app scanning, account deletion and Google verification.
 
 ## References
 

@@ -1308,3 +1308,4 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
   - Formative framing in §4.3 with Nielsen & Landauer (1993), metadata checked on Crossref. Why recruitment ended at four is not recorded; the report says so.
   - §4.6 says the two-coder coding was not done. §6.1 adds P05's prior daily use. §7 future work lists only real next features. Appendix F points to codebook.md.
   - Body (Abstract–§7): 4,322 words.
+  - Theme sources re-checked against the recording sheet: P07 F8 (double-checked source emails) and I8 (slow wait for new email, disabled Save change button); P01 E2/F2 (would reply at once), H2, J2 (unlabeled checkbox), K2 and L2; P03 I4 (moved Calendar time by hand), K4 and L4; P05 L6; P07 J8 (reopen to Suggestions). All now trace to sheet cells. "Mark a suggestion done in place" was no participant's request; it is now a team design implication. Body: 4,343 words.

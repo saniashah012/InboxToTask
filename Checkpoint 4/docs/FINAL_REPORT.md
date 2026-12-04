@@ -237,7 +237,7 @@ administer the ten SUS questions, so a SUS score cannot be calculated.
 For each participant we compute paired differences between conditions in coverage, extras,
 deadline accuracy, satisfaction and time, and report individual differences, ties and timeouts. Faster time counts as better only alongside accuracy. Wilcoxon
 signed-rank tests on the paired scores were planned as exploratory, with an effect size
-reported. Only two valid pairs (P03, P05) remain, so they are reported individually, with no median or significance test. The planned two-coder interview coding was not done; facilitator notes and open form answers were instead grouped into themes without independent double coding (§5.5, Appendix F).
+reported. Only two valid pairs (P03, P05) remain, so they are reported individually, with no median or significance test. The planned two-coder coding was not completed: open form answers were coded provisionally with AI assistance, and review by human coders is pending (§5.5, Appendix F).
 
 ### 4.7 Pilot
 
@@ -324,18 +324,36 @@ set is too easy to separate the variants on accuracy; they differ in latency and
 
 ### 5.5 Qualitative themes
 
-Facilitator notes and open form answers from the four sessions were grouped into five themes
-(Appendix F). The notes are brief and were not double coded, so the themes are indicative.
+The 16 open form answers (four per participant) were coded against a
+[codebook](study_materials/codebook.md) into five overlapping
+[themes](analysis/themes.md); counts are participants. The coding is provisional and
+AI-assisted, and review by human coders is pending. Facilitator notes add supporting
+observations.
 
-- **Trust follows risk.** Simple suggestions were accepted quickly; checks came with higher
-  stakes. P03 opened the email thread for a task whose date changed, P07 double-checked sources,
-  and P03 valued being able to undo mistakes.
-- **Handle it now.** In both rounds P01 said they would simply reply to a quick request at once rather than track it as a task.
-- **Findability.** P05 needed help with Scan and struggled to find Create Task. P01 found the tabs confusing, did not know what an unlabeled checkbox did and could not find how to turn an email into a task. P03 looked under pending replies before finding Passive communication.
-- **Calendar follow-through.** After approving a date change, P03 had to move the Calendar event by hand, and P07 found the Save change button disabled after a Calendar change. P07's reopened task went to Suggestions, not Active.
-- **Waiting on the scan.** P07 found waiting for the new email to appear slow.
+| Theme | Participants |
+| --- | ---: |
+| Perceived usefulness and reduced organizational effort | 4/4 |
+| Verification and confidence in system state | 4/4 |
+| Discoverability and guidance friction | 4/4 |
+| Timing, deadline and calendar-update concerns | 3/4 |
+| Requests for workflow improvements | 3/4 |
 
-P05 asked for a one-click export of unfinished tasks. P01's habit suggests to us letting users mark a suggestion done in place.
+- **Usefulness.** P01 expected the app to "cut down a lot of time and effort" in reviewing
+  emails; notes record P01 liking that tasks were consolidated and P03 valuing easy undo.
+- **Verification.** P03 checked that a Calendar change saved, while P05 was certain other
+  changes had saved. In the notes, P03 and P07 opened source emails to verify tasks, and P07
+  found the Save change button disabled after a Calendar change.
+- **Discoverability.** P05 was confused by Scan, and P03 had overlooked Passive communication.
+  Notes add P05 struggling to find Create Task, P01 unsure what an unlabeled checkbox did, and
+  P03 searching pending replies before Passive.
+- **Timing.** P07 wanted ambiguous deadlines made clear; after approving a date change, P03
+  moved the Calendar event by hand.
+- **Requests.** P01 asked for updates on both Active and Suggestions, P03 for approved direct
+  Calendar edits, and P05 for an export of unfinished tasks.
+
+Three notes fit no theme: P01 said in both rounds they would reply to a quick request at once
+rather than track it, which suggests to us letting users mark a suggestion done in place;
+P07 found waiting for the new email slow; and P07's reopened task went to Suggestions.
 
 ## 6. Limitations & Ethics
 
@@ -347,7 +365,7 @@ click log, screen recording and exploration separate opt-ins, and keeps signed f
 With four sessions and two valid pairs (§5), against five to eight planned, this
 convenience sample is too small for causal or
 population claims and may not represent people with heavier email loads or less technical
-experience. Order may also be confounded with condition (§4.2). P05 already used InboxToTask daily for coursework before the study, which may favor the app in that pair.
+experience. Order may also be confounded with condition (§4.2). P05 already used InboxToTask daily for coursework before the study, which may favor the app in that pair. The themes (§5.5) rest on short self-reports and notes, coded provisionally with AI assistance and not yet reviewed by human coders.
 
 Participants work only in fictional inboxes of 15 emails each and never connect their own
 Gmail. This protects privacy but does not test the volume, noise or personal content of
@@ -476,4 +494,4 @@ The interim interview guide is in [study_materials/interview_guide.md](study_mat
 
 ### Appendix F. Codebook
 
-The theme definitions and the observations under each are in [study_materials/codebook.md](study_materials/codebook.md).
+The provisional codebook is in [study_materials/codebook.md](study_materials/codebook.md); themes and response-level coding are in [analysis/themes.md](analysis/themes.md) and [analysis/second_coder_analysis.md](analysis/second_coder_analysis.md).

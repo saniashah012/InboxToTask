@@ -178,7 +178,7 @@ export default function RealSettingsScreen({
         </button>
         <button
           className="primary-button"
-          disabled={saving || refreshing || Boolean(contextError)}
+          disabled={saving || refreshing}
           onClick={() => void save()}
           type="button"
         >
@@ -374,19 +374,19 @@ export default function RealSettingsScreen({
         </section>
       </main>
       {leaving && (
-        <Modal onClose={() => setLeaving(false)} title="Unsaved changes">
+        <Modal closeDisabled={saving} onClose={() => setLeaving(false)} title="Unsaved changes">
           <p className="rd-leave-text">Save your changes before leaving?</p>
           <div className="modal-actions">
             <button className="secondary-button" disabled={saving} onClick={() => setLeaving(false)} type="button">Cancel</button>
             <button className="secondary-button" disabled={saving} onClick={() => { setLeaving(false); onBack() }} type="button">Discard</button>
-            <button className="primary-button" disabled={saving || Boolean(contextError)} onClick={() => { setLeaving(false); void save() }} type="button">
+            <button className="primary-button" disabled={saving} onClick={() => { setLeaving(false); void save() }} type="button">
               Save
             </button>
           </div>
         </Modal>
       )}
       {confirmingRestart && (
-        <Modal onClose={closeRestart} title="Clear settings and run setup again?">
+        <Modal closeDisabled={restartState.saving} onClose={closeRestart} title="Clear settings and run setup again?">
           <div className="modal-copy">
             <p>
               <strong>Cleared:</strong> permitted and blocked senders and domains, skipped subjects,

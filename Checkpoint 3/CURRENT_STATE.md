@@ -1175,3 +1175,50 @@ Branch `mzheng/final-deliverable` (from `main` at `2246358`, merged with `main` 
 ## Fourth post-task response — December 4, 2026
 
 Branch `sania/cp4-fourth-survey-response` starts from fetched `origin/main` at `011d48e`, preserving the report uploaded to GitHub after the older `sania/cp4-final-report` branch. The post-task form now has four distinct coded responses (P01, P03, P05, P07). Their protocol-defined UMUX-Lite item means average 6.75/7, with median 6.75/7; all four selected 5/5 overall satisfaction and “Agree” on the separate organization item. The de-identified numeric summary is in `Checkpoint 4/docs/study_materials/results/questionnaire-summary-2026-12-04.json`; raw free-text answers remain in Google Sheets. The report counts and statements and two questionnaire SVG charts were updated. Three paired task-time records remain three; no missing answer or SUS score was inferred. The chart script now accepts questionnaire-only input. Verification: four unique IDs and item/group calculations checked from the response sheet; chart regeneration, `node --test` (9 passed), `node --check`, SVG XML validation, and report word count (4,422) passed. Documentation link and Git diff checks are part of the final branch verification. No merge, deployment or issue change was made.
+
+## CP4 final report loop — December 4
+
+Branch `mzheng/final-report-loop` (from `main` at `011d48e`), worktree `.claude/worktrees/final-report-loop`. Matthew approved on December 4 that each version a rubric reviewer (Claude Fable) approves goes straight to `main`.
+
+- **Rubric review 1 (Fable, at `011d48e`): changes needed.** Whole file 4,402 words. Gaps: no ablation section, no chart in the report, Appendices C–F pointing to the wrong files, proceedings titles abbreviated, and §5 claims that the committed click logs contradict or that have no committed source (the recording sheet and form export are private).
+- **Fixed in this commit:**
+  - §3.1 links Figure 1.
+  - §4.8 describes the ablation design from the benchmark runbook and the run header: 15 held-out cases, few-shot prompt, MEDIUM thinking, gemini-3.6-flash, three runs, and no context comparison because no case has thread history. It says the results were still running.
+  - §4.4 and §6.2 are shortened.
+  - §6.1 gives the inboxes as 15 emails each (`protocol.md`).
+  - Proceedings titles and the publisher are written in full, as in `Checkpoint 1/literature/BIBLIOGRAPHY.md`.
+  - Appendix A no longer repeats the settings.
+  - Appendices C–F link `task_prompts.md`, `questionnaires.md`, `interview_guide.md` and `codebook.md`, and the two false statements are gone.
+  - Whole file: 4,445 words.
+- **Held on purpose:** §5, the participant counts and the Abstract and Conclusion figures. A teammate is updating them on `main` after a new survey response is added.
+- **Open for Matthew** (from the review; not changed because the evidence is the private sheet):
+  - P07's app time (3:57) and deadline row (8:17), and P03's reopen time (0:12), disagree with the committed click logs.
+  - §5 says P03's Calendar event was not checked, but the log shows P03 opened it in Google Calendar.
+  - Every participant ID ran a "Manual first" row; two sessions ran a different inbox than `protocol.md` assigns.
+  - The UMUX-Lite citation (Lewis et al., 2013) is not added yet.
+  - There is no LICENSE file (D6).
+- **Ablation:** running uncommitted in `.claude/worktrees/issue-75` (96 of 225 calls at 00:24 Central). No results are in the report.
+- **Not run:** tests, because only Markdown changed.
+- **Merged `main` at `9000c20`** (the fourth post-task survey response) into the branch at `24d0e37`. The report edits survived the merge. Both new `CURRENT_STATE` entries are kept.
+- **Rubric review 2 (Fable, at `24d0e37`): changes needed.** Text fixes made in this commit:
+  - The Abstract is cut to about 150 words, and it now says the AI-only baseline and the ablation results are unavailable.
+  - Contribution 2 no longer says "counterbalanced".
+  - §4.2 and §6.1 say the sessions departed from the assignment table. P01 and P07 used the app on the inbox the table gives to Gmail, and all four IDs are Gmail-first rows, so order may be confounded with condition.
+  - §4.5 cites UMUX-Lite (Lewis et al., 2013), with a matching reference entry.
+  - §4.8 names all five variants.
+  - §5 says the times and ratings come from the private recording sheet.
+  - The two questionnaire charts are embedded.
+  - The P03 Calendar sentence follows the log: the event was opened in Google Calendar three times, and the link reads Dec 17, 3:00–3:30 p.m.
+  - P05's Task 5 sentence names "Study center holiday hours", checked in the log.
+  - The untraceable photographed-list sentence and repeated text are cut.
+  - Whole file: about 4,470 words.
+- **Still blocking approval, needs data or Matthew:**
+  - Ablation results; the run is at 128 of 225 calls with network timeouts.
+  - Graded list accuracy and the AI-only baseline.
+  - A committed de-identified Task 1 summary.
+  - P07's 3:57 and 8:17 and P05's 3:00 against the click logs.
+  - Thematic coding.
+  - Confirming the session order.
+  - LICENSE.
+  - Whether raw click logs may stay public: `results/README.md` and the study materials README say they are private.
+- **Sent to `main` by pull request (Dec 4, about 02:00 Central), approved by Matthew in chat ("this need to make it to the repo asap").** This was before a Fable APPROVE; both Fable reviews so far asked for changes, and the blockers above are still open. Direct pushes to `main` are rejected by branch protection. The loop continues on `mzheng/final-report-loop`.

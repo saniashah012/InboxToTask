@@ -1335,3 +1335,15 @@ Word count: the benchmark text was then condensed against the CP4 rubric (datase
 - **Review 9 (Fable, on 60e5dab): APPROVE.** No committed file contradicts the report, and §5.4 recomputed exactly. Its optional text items, none blocking, are left for the next iteration: firmer P05 wording (the log suggests about 4:44 visible), the Nielsen proceedings title, a note on the null cost fields, and trimming the Abstract toward 150 words. Its data and decision blockers are the list above.
 - **Landing (approved by Matthew on 2026-12-04: "once fable approves immediately get it onto main").** origin/main was already merged, so no re-check was needed. Opened a PR to main from mzheng/final-report-loop.
   - Local offline tests: five suites fail to load because `@electric-sql/pglite` is missing from this worktree's node_modules (ERR_MODULE_NOT_FOUND). All other suites pass. The PR's Offline tests check is the full run.
+- **Landed on main, 2026-12-04 09:08 UTC (approved by Matthew).** PR #168 merged with a merge commit (98de85f). All required checks passed (Offline tests, Frontend type-check and build, Vercel).
+- **Follow-up after #168 (Matthew's decisions, Dec 4, relayed from his review session):**
+  - §6.1: participants read the consent form and agreed verbally; no signatures were collected ("we had them read the consent form instead of sign it").
+  - §6.2: the de-identified click logs stay public until grading and are removed within 30 days after it, though they remain in git history ("delete them from main after grading"). consent.md was not touched.
+  - Review 9's optional items:
+    - Firmer P05 wording: its log suggests a longer round, with over 4:30 of activity excluding the hidden gap.
+    - The §5.4 note says why cost is computed by the chart script.
+    - The Nielsen proceedings title is now "INTERACT '93 and CHI '93".
+    - The Abstract is shortened.
+  - Trims for budget: the §6.2 disclosure detail, and the repeated not-built sentence in §7.
+  - The study-time chart waits for its own landing on main.
+  - Body: 4,488 words.
